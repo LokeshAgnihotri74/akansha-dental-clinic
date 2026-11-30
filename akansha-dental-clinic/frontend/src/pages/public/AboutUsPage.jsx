@@ -6,12 +6,12 @@ export default function AboutUsPage() {
   return (
     <div>
       {/* Banner */}
-      <section style={{ backgroundColor: 'var(--color-primary)', color: '#fff', padding: '4rem 0' }}>
+      <section className="public-page-hero" style={{ backgroundColor: 'var(--color-primary)', color: '#fff', padding: '4rem 0' }}>
         <div className="container" style={{ textAlign: 'center' }}>
           <span style={{ color: 'var(--color-accent)', fontWeight: 700, fontSize: '0.85rem', textTransform: 'uppercase', letterSpacing: '0.1em' }}>
             About Our Practice
           </span>
-          <h1 style={{ color: '#fff', fontSize: '3rem', margin: '0.5rem 0 1rem' }}>
+          <h1 className="public-page-title" style={{ color: '#fff', fontSize: '3rem', margin: '0.5rem 0 1rem' }}>
             Elevating Dental Care Standards
           </h1>
           <p style={{ maxWidth: '620px', margin: '0 auto', color: '#CBD5E1', fontSize: '1.1rem' }}>
@@ -23,7 +23,7 @@ export default function AboutUsPage() {
       {/* Founder & Clinic Story */}
       <section className="section-padding">
         <div className="container">
-          <div style={{ display: 'grid', gridTemplateColumns: '1.1fr 0.9fr', gap: '3.5rem', alignItems: 'center' }}>
+          <div className="about-story-grid" style={{ display: 'grid', gridTemplateColumns: '1.1fr 0.9fr', gap: '3.5rem', alignItems: 'center' }}>
             <div>
               <span className="section-tag">Our Philosophy</span>
               <h2 className="section-title">A New Era in Gentle, Modern Dentistry</h2>
@@ -34,7 +34,7 @@ export default function AboutUsPage() {
                 We refuse to adopt one-size-fits-all treatments. Whether performing single-visit root canal preservation or multi-stage full-mouth implant restorations, every procedure begins with 3D digital visualization so you understand each step before treatment begins.
               </p>
 
-              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '1rem', marginBottom: '2rem' }}>
+              <div className="about-highlights-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '1rem', marginBottom: '2rem' }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
                   <CheckCircle2 size={18} color="var(--color-accent-hover)" />
                   <span style={{ fontSize: '0.9rem', fontWeight: 600 }}>NABH Sterilization Protocols</span>

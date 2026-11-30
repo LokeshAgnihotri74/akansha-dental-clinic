@@ -48,12 +48,12 @@ export default function ContactUsPage() {
   return (
     <div>
       {/* Banner */}
-      <section style={{ backgroundColor: 'var(--color-primary)', color: '#fff', padding: '4rem 0' }}>
+      <section className="public-page-hero" style={{ backgroundColor: 'var(--color-primary)', color: '#fff', padding: '4rem 0' }}>
         <div className="container" style={{ textAlign: 'center' }}>
           <span style={{ color: 'var(--color-accent)', fontWeight: 700, fontSize: '0.85rem', textTransform: 'uppercase', letterSpacing: '0.1em' }}>
             Get in Touch
           </span>
-          <h1 style={{ color: '#fff', fontSize: '3rem', margin: '0.5rem 0 1rem' }}>
+          <h1 className="public-page-title" style={{ color: '#fff', fontSize: '3rem', margin: '0.5rem 0 1rem' }}>
             Contact Akansha Dental Clinic
           </h1>
           <p style={{ maxWidth: '600px', margin: '0 auto', color: '#CBD5E1', fontSize: '1.1rem' }}>
@@ -65,7 +65,7 @@ export default function ContactUsPage() {
       {/* Main Content */}
       <section className="section-padding">
         <div className="container">
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1.3fr', gap: '3.5rem', alignItems: 'flex-start' }}>
+          <div className="contact-page-grid" style={{ display: 'grid', gridTemplateColumns: '1fr 1.3fr', gap: '3.5rem', alignItems: 'flex-start' }}>
             {/* Left Info Column */}
             <div>
               <span className="section-tag">Direct Lines</span>
@@ -146,7 +146,7 @@ export default function ContactUsPage() {
             </div>
 
             {/* Right Contact Form */}
-            <div className="card" style={{ padding: '2.5rem' }}>
+            <div className="card contact-form-card" style={{ padding: '2.5rem' }}>
               <h3 style={{ fontSize: '1.5rem', marginBottom: '0.5rem', color: 'var(--color-primary)' }}>Send Us a Message</h3>
               <p style={{ fontSize: '0.875rem', color: 'var(--color-text-muted)', marginBottom: '1.75rem' }}>
                 Fill out the form below and a clinical coordinator will contact you within 2 business hours.
@@ -160,7 +160,7 @@ export default function ContactUsPage() {
               )}
 
               <form onSubmit={handleSubmit}>
-                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '1.25rem' }}>
+                <div className="contact-form-fields" style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '1.25rem' }}>
                   <div className="form-group">
                     <label className="form-label">Full Name *</label>
                     <input
@@ -186,7 +186,7 @@ export default function ContactUsPage() {
                   </div>
                 </div>
 
-                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '1.25rem' }}>
+                <div className="contact-form-fields" style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '1.25rem' }}>
                   <div className="form-group">
                     <label className="form-label">Phone Number (Optional)</label>
                     <input

@@ -39,7 +39,7 @@ export default function ServiceDetailPage() {
   return (
     <div>
       {/* Banner */}
-      <section style={{ backgroundColor: 'var(--color-primary)', color: '#fff', padding: '3.5rem 0' }}>
+      <section className="public-page-hero" style={{ backgroundColor: 'var(--color-primary)', color: '#fff', padding: '3.5rem 0' }}>
         <div className="container">
           <Link to="/services" style={{ color: 'var(--color-accent)', display: 'inline-flex', alignItems: 'center', gap: '0.4rem', fontSize: '0.85rem', fontWeight: 700, marginBottom: '1rem' }}>
             <ArrowLeft size={16} />
@@ -48,7 +48,7 @@ export default function ServiceDetailPage() {
           <span style={{ display: 'block', color: 'rgba(255,255,255,0.7)', textTransform: 'uppercase', fontSize: '0.8rem', fontWeight: 700 }}>
             {service.category}
           </span>
-          <h1 style={{ color: '#fff', fontSize: '2.5rem', margin: '0.25rem 0 1rem' }}>
+          <h1 className="public-page-title" style={{ color: '#fff', fontSize: '2.5rem', margin: '0.25rem 0 1rem' }}>
             {service.name}
           </h1>
           <div style={{ display: 'flex', gap: '2rem', flexWrap: 'wrap', alignItems: 'center' }}>
@@ -66,7 +66,7 @@ export default function ServiceDetailPage() {
       {/* Main Details */}
       <section className="section-padding">
         <div className="container">
-          <div style={{ display: 'grid', gridTemplateColumns: '1.6fr 1fr', gap: '3rem', alignItems: 'flex-start' }}>
+          <div className="service-detail-grid" style={{ display: 'grid', gridTemplateColumns: '1.6fr 1fr', gap: '3rem', alignItems: 'flex-start' }}>
             {/* Left Content */}
             <div>
               <h2 style={{ fontSize: '1.75rem', marginBottom: '1rem' }}>Treatment Overview</h2>

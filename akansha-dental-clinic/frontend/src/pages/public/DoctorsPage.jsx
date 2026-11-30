@@ -152,6 +152,59 @@ const DEFAULT_DOCTORS = [
   }
 ];
 
+const WEEK_DAYS = ['MONDAY', 'TUESDAY', 'WEDNESDAY', 'THURSDAY', 'FRIDAY', 'SATURDAY', 'SUNDAY'];
+
+function formatScheduleTime(value) {
+  if (!value) return '';
+  const match = String(value).match(/^(\d{1,2}):(\d{2})(?::\d{2})?$/);
+  if (!match) return value;
+
+  const hour = Number(match[1]);
+  const period = hour >= 12 ? 'PM' : 'AM';
+  return `${String(hour % 12 || 12).padStart(2, '0')}:${match[2]} ${period}`;
+}
+
+function getWeeklySchedule(doctor) {
+  const schedules = Array.isArray(doctor?.schedules) ? doctor.schedules : [];
+
+  return WEEK_DAYS.map((day) => ({
+    day,
+    shifts: schedules
+      .filter((schedule) => {
+        const scheduleDay = String(schedule.dayOfWeek || schedule.day_of_week || '').toUpperCase();
+        return scheduleDay === day && schedule.is_available !== false && schedule.available !== false;
+      })
+      .map((schedule) => {
+        const startTime = schedule.startTime || schedule.start_time;
+        const startHour = Number(String(startTime).match(/^(\d{1,2}):/)?.[1]);
+        return {
+          label: schedule.shift || schedule.shiftName || (startHour < 12 ? 'Morning OPD' : 'Evening OPD'),
+          time: [formatScheduleTime(startTime), formatScheduleTime(schedule.endTime || schedule.end_time)]
+            .filter(Boolean)
+            .join(' - ')
+        };
+      })
+      .filter((shift) => shift.time)
+  })).filter((schedule) => schedule.shifts.length > 0);
+}
+
+function addDoctorProfileDetails(doctor) {
+  const profile = DEFAULT_DOCTORS.find((defaultDoctor) => String(defaultDoctor.id) === String(doctor.id));
+  if (!profile) return doctor;
+
+  return {
+    ...profile,
+    ...doctor,
+    detailedBio: doctor.detailedBio || profile.detailedBio,
+    department: doctor.department || profile.department,
+    roomNo: doctor.roomNo || profile.roomNo,
+    languages: doctor.languages || profile.languages,
+    procedures: Array.isArray(doctor.procedures) && doctor.procedures.length > 0
+      ? doctor.procedures
+      : profile.procedures
+  };
+}
+
 export default function DoctorsPage() {
   const [doctors, setDoctors] = useState(DEFAULT_DOCTORS);
   const [loading, setLoading] = useState(false);
@@ -163,7 +216,7 @@ export default function DoctorsPage() {
       try {
         const res = await doctorService.getDoctors(true);
         if (res?.data && res.data.length > 0) {
-          setDoctors(res.data);
+          setDoctors(res.data.map(addDoctorProfileDetails));
         }
       } catch (err) {
         console.warn('Backend API warming up, using default roster:', err);
@@ -193,12 +246,12 @@ export default function DoctorsPage() {
   return (
     <div>
       {/* Banner */}
-      <section style={{ backgroundColor: 'var(--color-primary)', color: '#fff', padding: '4rem 0' }}>
+      <section className="public-page-hero" style={{ backgroundColor: 'var(--color-primary)', color: '#fff', padding: '4rem 0' }}>
         <div className="container" style={{ textAlign: 'center' }}>
           <span style={{ color: 'var(--color-accent)', fontWeight: 700, fontSize: '0.85rem', textTransform: 'uppercase', letterSpacing: '0.1em' }}>
             Dental Specialist Faculty & OPD Schedules
           </span>
-          <h1 style={{ color: '#fff', fontSize: '3rem', margin: '0.5rem 0 1rem' }}>
+          <h1 className="public-page-title" style={{ color: '#fff', fontSize: '3rem', margin: '0.5rem 0 1rem' }}>
             Meet Our Certified Dental Specialists
           </h1>
           <p style={{ maxWidth: '680px', margin: '0 auto', color: '#CBD5E1', fontSize: '1.05rem', lineHeight: 1.6 }}>
@@ -226,41 +279,21 @@ export default function DoctorsPage() {
                 const roomNo = doctor?.roomNo || 'Consultation Suite';
                 const fullBioParagraph = doctor?.detailedBio || doctor?.bio || 'Experienced dental specialist committed to providing gentle, high-standard oral care with computerized planning and compassionate patient attention.';
                 const proceduresList = doctor?.procedures || ['Dental Consultation', 'Preventative Care', 'Oral Examination', 'Aesthetic Smile Design'];
-                const scheduleText = doctor?.scheduleText || 'Monday to Saturday (Morning: 10:00 AM - 01:30 PM | Evening: 05:00 PM - 08:30 PM)';
+                const weeklySchedule = getWeeklySchedule(doctor);
+                const scheduleText = doctor?.scheduleText;
 
                 return (
                   <div
                     key={doctor.id}
                     id={`doctor-${doctor.id}`}
-                    className="card"
-                    style={{
-                      display: 'grid',
-                      gridTemplateColumns: '280px 1fr',
-                      gap: '2.5rem',
-                      padding: '2.5rem',
-                      alignItems: 'start',
-                      borderRadius: '16px',
-                      backgroundColor: '#ffffff',
-                      border: '1px solid #e2e8f0',
-                      transition: 'all 0.3s ease'
-                    }}
+                    className="card doctor-profile-card"
                   >
                     {/* Doctor Image and Quick Badges */}
                     <div>
-                      <div
-                        style={{
-                          height: '320px',
-                          borderRadius: '12px',
-                          overflow: 'hidden',
-                          backgroundColor: '#f1f5f9',
-                          marginBottom: '1rem',
-                          boxShadow: '0 8px 20px rgba(10, 37, 64, 0.08)'
-                        }}
-                      >
+                      <div className="doctor-profile-image">
                         <img
                           src={docImg}
                           alt={docName}
-                          style={{ width: '100%', height: '100%', objectFit: 'cover' }}
                           loading="lazy"
                         />
                       </div>
@@ -276,7 +309,7 @@ export default function DoctorsPage() {
                     </div>
 
                     {/* Detailed Doctor Information */}
-                    <div>
+                    <div className="doctor-profile-content">
                       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: '1rem', marginBottom: '1rem' }}>
                         <div>
                           <span style={{ fontSize: '0.85rem', fontWeight: 800, color: 'var(--color-accent-hover)', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
@@ -339,58 +372,46 @@ export default function DoctorsPage() {
                       </div>
 
                       {/* Schedule and Timings Block */}
-                      <div style={{ marginBottom: '1.75rem', backgroundColor: '#f8fafc', padding: '1.25rem', borderRadius: '12px', border: '1px solid #e2e8f0' }}>
+                      <div className="doctor-schedule-card">
                         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '0.5rem', marginBottom: '0.75rem' }}>
                           <div style={{ fontSize: '0.85rem', fontWeight: 800, color: 'var(--color-primary)', textTransform: 'uppercase', display: 'flex', alignItems: 'center', gap: '6px' }}>
                             <Clock size={16} color="#00875a" />
                             Weekly OPD Clinical Timings & Shifts:
                           </div>
-                          <span style={{ fontSize: '0.78rem', backgroundColor: '#e0f2fe', color: '#0369a1', padding: '0.2rem 0.6rem', borderRadius: '12px', fontWeight: 600 }}>
-                            Mon - Sat Active Roster
-                          </span>
+                          {weeklySchedule.length > 0 && (
+                            <span className="doctor-schedule-badge">
+                              {weeklySchedule.length} Days Available
+                            </span>
+                          )}
                         </div>
 
-                        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '0.75rem' }}>
-                          <div style={{ backgroundColor: '#ffffff', padding: '0.75rem 1rem', borderRadius: '8px', border: '1px solid #cbd5e1' }}>
-                            <div style={{ fontSize: '0.75rem', color: '#64748b', fontWeight: 600, textTransform: 'uppercase' }}>
-                              Morning OPD Shift
-                            </div>
-                            <div style={{ fontSize: '1rem', fontWeight: 700, color: '#0a2540', marginTop: '2px' }}>
-                              10:00 AM – 01:30 PM
-                            </div>
-                            <div style={{ fontSize: '0.75rem', color: '#00875a', fontWeight: 600, marginTop: '2px' }}>
-                              General Consultations & Diagnoses
-                            </div>
+                        {weeklySchedule.length > 0 ? (
+                          <div className="doctor-schedule-list">
+                            {weeklySchedule.map(({ day, shifts }) => (
+                              <div className="doctor-schedule-row" key={day}>
+                                <strong>{day.charAt(0) + day.slice(1).toLowerCase()}</strong>
+                                <div className="doctor-schedule-shifts">
+                                  {shifts.map((shift, index) => (
+                                    <span key={`${day}-${index}`}>
+                                      {shift.label}: {shift.time}
+                                    </span>
+                                  ))}
+                                </div>
+                              </div>
+                            ))}
                           </div>
-
-                          <div style={{ backgroundColor: '#ffffff', padding: '0.75rem 1rem', borderRadius: '8px', border: '1px solid #cbd5e1' }}>
-                            <div style={{ fontSize: '0.75rem', color: '#64748b', fontWeight: 600, textTransform: 'uppercase' }}>
-                              Evening OPD Shift
-                            </div>
-                            <div style={{ fontSize: '1rem', fontWeight: 700, color: '#0a2540', marginTop: '2px' }}>
-                              05:00 PM – 08:30 PM
-                            </div>
-                            <div style={{ fontSize: '0.75rem', color: '#00875a', fontWeight: 600, marginTop: '2px' }}>
-                              Procedures & Surgical Follow-ups
-                            </div>
-                          </div>
-
-                          <div style={{ backgroundColor: '#ffffff', padding: '0.75rem 1rem', borderRadius: '8px', border: '1px solid #cbd5e1' }}>
-                            <div style={{ fontSize: '0.75rem', color: '#64748b', fontWeight: 600, textTransform: 'uppercase' }}>
-                              Sunday Emergency
-                            </div>
-                            <div style={{ fontSize: '1rem', fontWeight: 700, color: '#0a2540', marginTop: '2px' }}>
-                              10:00 AM – 01:00 PM
-                            </div>
-                            <div style={{ fontSize: '0.75rem', color: '#b45309', fontWeight: 600, marginTop: '2px' }}>
-                              Prior Appointment / Urgent Cases
-                            </div>
-                          </div>
-                        </div>
+                        ) : (
+                          <p className="doctor-schedule-fallback">
+                            {scheduleText || 'Please call the clinic to confirm this doctor’s OPD timings.'}
+                          </p>
+                        )}
+                        {weeklySchedule.length > 0 && scheduleText && (
+                          <p className="doctor-schedule-note">{scheduleText}</p>
+                        )}
                       </div>
 
                       {/* Action Buttons */}
-                      <div style={{ display: 'flex', alignItems: 'center', gap: '1rem', flexWrap: 'wrap' }}>
+                      <div className="doctor-actions" style={{ display: 'flex', alignItems: 'center', gap: '1rem', flexWrap: 'wrap' }}>
                         <Link
                           to={`/book-appointment?doctorId=${doctor.id}`}
                           className="btn btn-primary"
@@ -534,42 +555,24 @@ export default function DoctorsPage() {
                 <h4 style={{ fontSize: '1rem', color: '#0a2540', marginBottom: '0.75rem', borderBottom: '2px solid #e2e8f0', paddingBottom: '0.4rem' }}>
                   Daily Clinical OPD Consultation Timings
                 </h4>
-                <div style={{ backgroundColor: '#f8fafc', borderRadius: '8px', border: '1px solid #e2e8f0', overflow: 'hidden' }}>
-                  <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.88rem' }}>
-                    <thead>
-                      <tr style={{ backgroundColor: '#f1f5f9', textAlign: 'left', color: '#475569' }}>
-                        <th style={{ padding: '0.65rem 1rem' }}>Day</th>
-                        <th style={{ padding: '0.65rem 1rem' }}>Morning Shift</th>
-                        <th style={{ padding: '0.65rem 1rem' }}>Evening Shift</th>
-                        <th style={{ padding: '0.65rem 1rem' }}>Status</th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      {['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'].map((day, idx) => (
-                        <tr key={idx} style={{ borderBottom: '1px solid #e2e8f0' }}>
-                          <td style={{ padding: '0.65rem 1rem', fontWeight: 700, color: '#0a2540' }}>{day}</td>
-                          <td style={{ padding: '0.65rem 1rem', color: '#334155' }}>10:00 AM – 01:30 PM</td>
-                          <td style={{ padding: '0.65rem 1rem', color: '#334155' }}>05:00 PM – 08:30 PM</td>
-                          <td style={{ padding: '0.65rem 1rem' }}>
-                            <span style={{ backgroundColor: '#dcfce7', color: '#15803d', padding: '0.2rem 0.5rem', borderRadius: '4px', fontSize: '0.75rem', fontWeight: 700 }}>
-                              AVAILABLE
-                            </span>
-                          </td>
-                        </tr>
-                      ))}
-                      <tr>
-                        <td style={{ padding: '0.65rem 1rem', fontWeight: 700, color: '#b45309' }}>Sunday</td>
-                        <td style={{ padding: '0.65rem 1rem', color: '#b45309' }} colSpan={2}>
-                          10:00 AM – 01:00 PM (Prior Emergency Appointment)
-                        </td>
-                        <td style={{ padding: '0.65rem 1rem' }}>
-                          <span style={{ backgroundColor: '#fef3c7', color: '#b45309', padding: '0.2rem 0.5rem', borderRadius: '4px', fontSize: '0.75rem', fontWeight: 700 }}>
-                            ON-CALL
+                <div className="doctor-schedule-list doctor-modal-schedule-list">
+                  {getWeeklySchedule(selectedDoctorModal).map(({ day, shifts }) => (
+                    <div className="doctor-schedule-row" key={day}>
+                      <strong>{day.charAt(0) + day.slice(1).toLowerCase()}</strong>
+                      <div className="doctor-schedule-shifts">
+                        {shifts.map((shift, index) => (
+                          <span key={`${day}-${index}`}>
+                            {shift.label}: {shift.time}
                           </span>
-                        </td>
-                      </tr>
-                    </tbody>
-                  </table>
+                        ))}
+                      </div>
+                    </div>
+                  ))}
+                  {getWeeklySchedule(selectedDoctorModal).length === 0 && (
+                    <p className="doctor-schedule-fallback">
+                      {selectedDoctorModal.scheduleText || 'Please call the clinic to confirm OPD timings.'}
+                    </p>
+                  )}
                 </div>
               </div>
 

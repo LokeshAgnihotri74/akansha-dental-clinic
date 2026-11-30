@@ -167,7 +167,8 @@ export const AdminLoginPage = () => {
         <div className="admin-auth-top-nav">
           <Link to="/" className="admin-back-btn">
             <ArrowLeft size={15} />
-            <span>Return to Clinic Website</span>
+            <span className="admin-back-label-desktop">Return to Clinic Website</span>
+            <span className="admin-back-label-mobile">Public Website</span>
           </Link>
         </div>
 
@@ -283,7 +284,7 @@ export const AdminLoginPage = () => {
           </form>
 
           {/* Secure Access Notice (Replaces unsafe 1-click bypass) */}
-          <div style={{
+          <div className="admin-access-policy" style={{
             marginTop: '1.75rem',
             padding: '14px',
             borderRadius: '10px',

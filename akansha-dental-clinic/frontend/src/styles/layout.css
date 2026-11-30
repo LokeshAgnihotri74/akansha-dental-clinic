@@ -2204,4 +2204,295 @@ a[href^="tel:"]:active {
   }
 }
 
+.admin-back-label-mobile {
+  display: none;
+}
+
+.doctor-profile-card {
+  display: grid;
+  grid-template-columns: minmax(220px, 280px) minmax(0, 1fr);
+  gap: 2rem;
+  padding: 2rem;
+  align-items: start;
+  border-radius: 16px;
+}
+
+.doctor-profile-image {
+  height: 300px;
+  overflow: hidden;
+  border-radius: 12px;
+  background-color: #f1f5f9;
+  margin-bottom: 1rem;
+  box-shadow: 0 8px 20px rgba(10, 37, 64, 0.08);
+}
+
+.doctor-profile-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.doctor-profile-content {
+  min-width: 0;
+}
+
+.doctor-schedule-card {
+  margin-bottom: 1.75rem;
+  padding: 1.25rem;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  background-color: #f8fafc;
+}
+
+.doctor-schedule-badge {
+  padding: 0.2rem 0.6rem;
+  border-radius: 12px;
+  background-color: #e0f2fe;
+  color: #0369a1;
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.doctor-schedule-list {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.doctor-schedule-row {
+  display: grid;
+  grid-template-columns: 100px minmax(0, 1fr);
+  gap: 0.75rem;
+  align-items: start;
+  padding: 0.65rem 0.75rem;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  background-color: #fff;
+}
+
+.doctor-schedule-row > strong {
+  color: var(--color-primary);
+}
+
+.doctor-schedule-shifts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.doctor-schedule-shifts span {
+  padding: 0.25rem 0.5rem;
+  border-radius: 6px;
+  background-color: #e6fbf7;
+  color: #0d766e;
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.doctor-schedule-fallback,
+.doctor-schedule-note {
+  margin-top: 0.75rem;
+  font-size: 0.82rem;
+}
+
+.doctor-modal-schedule-list {
+  padding: 0.75rem;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  background-color: #f8fafc;
+}
+
+@media (max-width: 768px) {
+  .container {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+
+  .nav-container {
+    padding-top: 0.75rem;
+    padding-bottom: 0.75rem;
+  }
+
+  .brand-text-title {
+    font-size: 1.05rem;
+  }
+
+  .brand-text-sub {
+    font-size: 0.64rem;
+  }
+
+  .public-page-hero {
+    padding: 2.5rem 0 !important;
+  }
+
+  .public-page-title {
+    font-size: clamp(1.8rem, 7vw, 2.35rem) !important;
+    line-height: 1.2 !important;
+  }
+
+  .public-page-hero p {
+    font-size: 0.95rem !important;
+    padding: 0 0.25rem;
+  }
+
+  .section-padding {
+    padding: 2rem 0;
+  }
+
+  .section-header {
+    margin-bottom: 1.25rem;
+  }
+
+  .section-title {
+    font-size: 1.6rem;
+  }
+
+  .mobile-horizontal-row {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    flex-direction: initial !important;
+    flex-wrap: initial !important;
+    overflow: visible !important;
+    scroll-snap-type: none !important;
+    gap: 1rem !important;
+    margin: 0 !important;
+    padding: 0 0 0.5rem !important;
+  }
+
+  .mobile-horizontal-row > * {
+    width: 100%;
+    min-width: 0 !important;
+    max-width: none !important;
+    flex: initial !important;
+    scroll-snap-align: none !important;
+  }
+
+  .about-story-grid,
+  .contact-page-grid,
+  .service-detail-grid {
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 1.75rem !important;
+  }
+
+  .about-highlights-grid,
+  .contact-form-fields,
+  .appointment-form-grid {
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 0.75rem !important;
+  }
+
+  .about-story-grid img {
+    height: 320px !important;
+  }
+
+  .contact-form-card {
+    padding: 1.25rem !important;
+  }
+
+  .doctor-profile-card {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.25rem;
+    padding: 1rem;
+  }
+
+  .doctor-profile-image {
+    height: 240px;
+    margin-bottom: 0.75rem;
+  }
+
+  .doctor-profile-content h2 {
+    font-size: 1.55rem !important;
+  }
+
+  .doctor-profile-content > div:first-child {
+    align-items: flex-start !important;
+  }
+
+  .doctor-profile-content > div:first-child > div:last-child {
+    text-align: left !important;
+    padding: 0.6rem 0.75rem !important;
+  }
+
+  .doctor-schedule-card {
+    padding: 0.9rem;
+  }
+
+  .doctor-schedule-row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.4rem;
+  }
+
+  .doctor-schedule-shifts span {
+    font-size: 0.76rem;
+  }
+
+  .doctor-actions {
+    align-items: stretch !important;
+    flex-direction: column;
+    gap: 0.65rem !important;
+  }
+
+  .doctor-actions > * {
+    width: 100%;
+  }
+
+  .admin-auth-wrapper {
+    min-height: 100vh !important;
+    min-height: 100dvh !important;
+  }
+
+  .admin-showcase-panel {
+    display: none !important;
+  }
+
+  .admin-auth-console {
+    min-height: 100vh !important;
+    min-height: 100dvh !important;
+    padding: 1rem !important;
+    justify-content: center !important;
+  }
+
+  .admin-auth-top-nav {
+    max-width: 440px !important;
+    margin-bottom: 0.75rem !important;
+  }
+
+  .admin-back-label-desktop {
+    display: none;
+  }
+
+  .admin-back-label-mobile {
+    display: inline;
+  }
+
+  .admin-login-card {
+    padding: 1.5rem 1.15rem !important;
+  }
+
+  .admin-login-header {
+    margin-bottom: 1.25rem;
+  }
+
+  .admin-login-header > div:last-child,
+  .admin-access-policy,
+  .admin-security-footer {
+    display: none !important;
+  }
+}
+
+@media (max-width: 380px) {
+  .logo-icon-box {
+    width: 38px;
+    height: 38px;
+  }
+
+  .logo-brand {
+    gap: 0.5rem;
+  }
+
+  .doctor-actions .btn {
+    padding-left: 0.75rem !important;
+    padding-right: 0.75rem !important;
+  }
+}
+
 

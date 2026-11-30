@@ -382,7 +382,7 @@ export default function AppointmentBookingPage() {
 
             <form onSubmit={handleSubmit} className="booking-body">
               {/* Step 1: Doctor & Service Pickers */}
-              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1.5rem', marginBottom: '1.5rem' }}>
+              <div className="appointment-form-grid" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1.5rem', marginBottom: '1.5rem' }}>
                 <div className="form-group">
                   <label className="form-label">
                     <User size={15} style={{ display: 'inline', marginRight: '6px', verticalAlign: 'text-bottom' }} />
@@ -539,7 +539,7 @@ export default function AppointmentBookingPage() {
                 Patient Contact Information
               </h3>
 
-              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '1.25rem' }}>
+              <div className="appointment-form-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '1.25rem' }}>
                 <div className="form-group">
                   <label className="form-label">First Name *</label>
                   <input
@@ -565,7 +565,7 @@ export default function AppointmentBookingPage() {
                 </div>
               </div>
 
-              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '1.25rem' }}>
+              <div className="appointment-form-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '1.25rem' }}>
                 <div className="form-group">
                   <label className="form-label">
                     <Phone size={14} style={{ display: 'inline', marginRight: '4px', verticalAlign: 'text-bottom' }} />
