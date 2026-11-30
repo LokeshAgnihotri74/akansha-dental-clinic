@@ -285,37 +285,37 @@ export default function HomePage() {
             <p>We believe going to the dentist should be reassuring, gentle, and transparent from first consultation to final restoration.</p>
           </div>
 
-          <div className="grid-4">
-            <div className="card" style={{ textAlign: 'center' }}>
-              <div style={{ width: '56px', height: '56px', borderRadius: 'var(--radius-full)', backgroundColor: 'var(--color-accent-soft)', color: 'var(--color-primary)', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 1.25rem' }}>
-                <Activity size={26} color="var(--color-accent-hover)" />
+          <div className="grid-4 mobile-horizontal-row">
+            <div className="card feature-card">
+              <div className="feature-icon-box">
+                <Activity size={24} color="var(--color-accent-hover)" />
               </div>
-              <h3 style={{ fontSize: '1.2rem', marginBottom: '0.75rem' }}>Digital Diagnostics</h3>
-              <p style={{ fontSize: '0.875rem' }}>Ultra-low-dose full mouth digital OPG and high-resolution intraoral cameras for accurate diagnosis.</p>
+              <h3 className="feature-title">Digital Diagnostics</h3>
+              <p className="feature-desc">Ultra-low-dose full mouth digital OPG and high-resolution intraoral cameras for accurate diagnosis.</p>
             </div>
 
-            <div className="card" style={{ textAlign: 'center' }}>
-              <div style={{ width: '56px', height: '56px', borderRadius: 'var(--radius-full)', backgroundColor: 'var(--color-accent-soft)', color: 'var(--color-primary)', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 1.25rem' }}>
-                <Sparkles size={26} color="var(--color-accent-hover)" />
+            <div className="card feature-card">
+              <div className="feature-icon-box">
+                <Sparkles size={24} color="var(--color-accent-hover)" />
               </div>
-              <h3 style={{ fontSize: '1.2rem', marginBottom: '0.75rem' }}>Painless Procedures</h3>
-              <p style={{ fontSize: '0.875rem' }}>Computerized local anesthesia and laser soft-tissue treatments minimize discomfort and accelerate healing.</p>
+              <h3 className="feature-title">Painless Procedures</h3>
+              <p className="feature-desc">Computerized local anesthesia and laser soft-tissue treatments minimize discomfort and accelerate healing.</p>
             </div>
 
-            <div className="card" style={{ textAlign: 'center' }}>
-              <div style={{ width: '56px', height: '56px', borderRadius: 'var(--radius-full)', backgroundColor: 'var(--color-accent-soft)', color: 'var(--color-primary)', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 1.25rem' }}>
-                <Award size={26} color="var(--color-accent-hover)" />
+            <div className="card feature-card">
+              <div className="feature-icon-box">
+                <Award size={24} color="var(--color-accent-hover)" />
               </div>
-              <h3 style={{ fontSize: '1.2rem', marginBottom: '0.75rem' }}>Certified Specialists</h3>
-              <p style={{ fontSize: '0.875rem' }}>Every procedure is carried out by MDS specialists holding advanced prosthodontic and endodontic credentials.</p>
+              <h3 className="feature-title">Certified Specialists</h3>
+              <p className="feature-desc">Every procedure is carried out by MDS specialists holding advanced prosthodontic and endodontic credentials.</p>
             </div>
 
-            <div className="card" style={{ textAlign: 'center' }}>
-              <div style={{ width: '56px', height: '56px', borderRadius: 'var(--radius-full)', backgroundColor: 'var(--color-accent-soft)', color: 'var(--color-primary)', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 1.25rem' }}>
-                <Clock size={26} color="var(--color-accent-hover)" />
+            <div className="card feature-card">
+              <div className="feature-icon-box">
+                <Clock size={24} color="var(--color-accent-hover)" />
               </div>
-              <h3 style={{ fontSize: '1.2rem', marginBottom: '0.75rem' }}>Punctual Scheduling</h3>
-              <p style={{ fontSize: '0.875rem' }}>Real-time automated slot reservation ensures you are attended on time with zero crowded waiting room delays.</p>
+              <h3 className="feature-title">Punctual Scheduling</h3>
+              <p className="feature-desc">Real-time automated slot reservation ensures you are attended on time with zero crowded waiting room delays.</p>
             </div>
           </div>
         </div>
@@ -335,7 +335,7 @@ export default function HomePage() {
             </Link>
           </div>
 
-          <div className="grid-3">
+          <div className="grid-3 mobile-horizontal-row">
             {featuredServices.map((service, index) => (
               <div
                 key={service.id}
@@ -405,7 +405,7 @@ export default function HomePage() {
             <p>Our team comprises senior dental consultants, prosthodontists, and orthodontists who prioritize gentle care and long-term oral health.</p>
           </div>
 
-          <div className="grid-4">
+          <div className="grid-4 mobile-horizontal-row">
             {featuredDoctors.map((doc) => {
               const docName = doc.fullName || doc.name || 'Doctor';
               const docSpec = doc.specialization || 'Dental Specialist';
@@ -462,7 +462,7 @@ export default function HomePage() {
             <p>Authentic feedback from patients who have undergone treatments at Akansha Dental Clinic.</p>
           </div>
 
-          <div className="grid-3">
+          <div className="grid-3 mobile-horizontal-row">
             <div className="testimonial-card">
               <div>
                 <div className="testimonial-stars">
@@ -551,8 +551,8 @@ export default function HomePage() {
             <p>Conveniently located at Raj Business Park, Minal Residency, Bhopal with parking and complete accessibility.</p>
           </div>
 
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1.5fr', gap: '2.5rem', alignItems: 'center' }}>
-            <div className="card">
+          <div className="contact-map-grid">
+            <div className="card contact-info-card">
               <h3 style={{ fontSize: '1.35rem', marginBottom: '1.25rem' }}>Clinic Information</h3>
 
               <div style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem', fontSize: '0.95rem' }}>
@@ -601,7 +601,7 @@ export default function HomePage() {
               </div>
             </div>
 
-            <div style={{ borderRadius: 'var(--radius-lg)', overflow: 'hidden', boxShadow: 'var(--shadow-md)', height: '420px', border: '1px solid var(--color-border)' }}>
+            <div className="contact-map-wrapper">
               <iframe
                 title="Akansha Dental Clinic Google Maps Location"
                 src="https://maps.google.com/maps?q=Raj+Business+Park,+RA-5,+Minal+Shopping+St,+Minal+Residency,+Bhopal,+Madhya+Pradesh+462041&t=&z=15&ie=UTF8&iwloc=&output=embed"

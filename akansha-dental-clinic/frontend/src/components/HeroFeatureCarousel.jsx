@@ -1,7 +1,6 @@
 import React, { useState, useEffect } from 'react';
-import { ChevronLeft, ChevronRight, Phone, Calendar, MessageSquare } from 'lucide-react';
+import { ChevronLeft, ChevronRight, Phone, Calendar } from 'lucide-react';
 import { Link } from 'react-router-dom';
-import MakeContactModal from './MakeContactModal';
 
 const SLIDES = [
   {
@@ -59,7 +58,6 @@ const SLIDES = [
 export default function HeroFeatureCarousel() {
   const [current, setCurrent] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
-  const [contactModalOpen, setContactModalOpen] = useState(false);
 
   // Auto-scroll every 3 seconds (3000ms)
   useEffect(() => {
@@ -108,24 +106,14 @@ export default function HeroFeatureCarousel() {
               <Phone size={14} />
               <span>Call {slide.phone}</span>
             </a>
-            <button
-              type="button"
-              onClick={() => setContactModalOpen(true)}
+            <Link
+              to="/book-appointment"
               className="hero-slide-book-btn"
-              title="Make direct contact regarding treatments, feedback, or inquiries"
-              style={{
-                cursor: 'pointer',
-                border: 'none',
-                background: '#00875a',
-                color: '#ffffff',
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: '6px'
-              }}
+              title="Book confirmed dental consultation online"
             >
-              <MessageSquare size={13} />
-              <span>Make Contact</span>
-            </button>
+              <Calendar size={13} />
+              <span>Book Appointment</span>
+            </Link>
           </div>
 
           <div className="hero-slide-location">
@@ -174,12 +162,6 @@ export default function HeroFeatureCarousel() {
           />
         ))}
       </div>
-
-      {/* Make Contact Interactive Dialog */}
-      <MakeContactModal
-        isOpen={contactModalOpen}
-        onClose={() => setContactModalOpen(false)}
-      />
     </div>
   );
 }
