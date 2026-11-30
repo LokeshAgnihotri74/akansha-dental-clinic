@@ -285,7 +285,7 @@ export default function HomePage() {
             <p>We believe going to the dentist should be reassuring, gentle, and transparent from first consultation to final restoration.</p>
           </div>
 
-          <div className="grid-4 mobile-horizontal-row">
+          <div className="grid-4 mobile-horizontal-row" role="region" aria-label="Clinical excellence highlights" tabIndex={0}>
             <div className="card feature-card">
               <div className="feature-icon-box">
                 <Activity size={24} color="var(--color-accent-hover)" />
@@ -335,7 +335,7 @@ export default function HomePage() {
             </Link>
           </div>
 
-          <div className="grid-3 mobile-horizontal-row">
+          <div className="grid-3 mobile-horizontal-row" role="region" aria-label="Specialized dental treatments" tabIndex={0}>
             {featuredServices.map((service, index) => (
               <div
                 key={service.id}
@@ -405,7 +405,7 @@ export default function HomePage() {
             <p>Our team comprises senior dental consultants, prosthodontists, and orthodontists who prioritize gentle care and long-term oral health.</p>
           </div>
 
-          <div className="grid-4 mobile-horizontal-row">
+          <div className="grid-4 mobile-horizontal-row" role="region" aria-label="Meet our dental team" tabIndex={0}>
             {featuredDoctors.map((doc) => {
               const docName = doc.fullName || doc.name || 'Doctor';
               const docSpec = doc.specialization || 'Dental Specialist';
@@ -462,7 +462,7 @@ export default function HomePage() {
             <p>Authentic feedback from patients who have undergone treatments at Akansha Dental Clinic.</p>
           </div>
 
-          <div className="grid-3 mobile-horizontal-row">
+          <div className="grid-3 mobile-horizontal-row" role="region" aria-label="Patient experiences" tabIndex={0}>
             <div className="testimonial-card">
               <div>
                 <div className="testimonial-stars">
