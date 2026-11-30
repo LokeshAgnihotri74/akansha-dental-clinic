@@ -90,6 +90,7 @@ export default function HeroFeatureCarousel() {
         {/* Left Side: Editorial Content */}
         <div className="hero-slide-content">
           <div className="hero-slide-tag-row">
+            <div className="hero-slide-tag-line"></div>
             <span className="hero-slide-tag">{slide.tag}</span>
             <div className="hero-slide-tag-line"></div>
           </div>
