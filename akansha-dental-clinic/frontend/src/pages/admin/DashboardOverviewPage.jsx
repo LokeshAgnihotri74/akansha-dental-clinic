@@ -77,7 +77,7 @@ export default function DashboardOverviewPage() {
   return (
     <div>
       {/* Page Title & Refresh */}
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.75rem' }}>
+      <div className="admin-page-heading" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.75rem' }}>
         <div>
           <h1 style={{ fontSize: '1.75rem', fontWeight: 800, color: '#0A2540', margin: 0 }}>
             Clinic Operations Dashboard
@@ -109,6 +109,7 @@ export default function DashboardOverviewPage() {
 
       {/* KPI Cards Grid */}
       <div
+        className="admin-kpi-row"
         style={{
           display: 'grid',
           gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))',
@@ -121,6 +122,7 @@ export default function DashboardOverviewPage() {
           return (
             <div
               key={idx}
+              className="admin-kpi-card"
               style={{
                 backgroundColor: '#fff',
                 borderRadius: '12px',
@@ -158,7 +160,7 @@ export default function DashboardOverviewPage() {
       </div>
 
       {/* Analytics & Shortcuts Section */}
-      <div style={{ display: 'grid', gridTemplateColumns: '2fr 1fr', gap: '1.5rem', marginBottom: '2rem' }}>
+      <div className="admin-analytics-grid" style={{ display: 'grid', gridTemplateColumns: '2fr 1fr', gap: '1.5rem', marginBottom: '2rem' }}>
         {/* 7-Day Trend Chart */}
         <div
           style={{
@@ -184,7 +186,7 @@ export default function DashboardOverviewPage() {
           </div>
 
           {/* Pure CSS/SVG Bar Chart */}
-          <div style={{ display: 'flex', alignItems: 'flex-end', height: '180px', gap: '1.5rem', padding: '0 1rem 1rem', borderBottom: '1px solid #E2E8F0' }}>
+          <div className="admin-trend-chart" style={{ display: 'flex', alignItems: 'flex-end', height: '180px', gap: '1.5rem', padding: '0 1rem 1rem', borderBottom: '1px solid #E2E8F0' }}>
             {(data?.sevenDayTrends || []).map((t, idx) => {
               const heightPercent = Math.max((t.count / maxTrend) * 100, 10);
               return (
@@ -213,6 +215,7 @@ export default function DashboardOverviewPage() {
 
         {/* Quick Management Shortcuts */}
         <div
+          className="admin-analytics-card"
           style={{
             backgroundColor: '#fff',
             borderRadius: '12px',
@@ -327,6 +330,7 @@ export default function DashboardOverviewPage() {
 
       {/* Recent Appointments Table */}
       <div
+        className="admin-recent-appointments"
         style={{
           backgroundColor: '#fff',
           borderRadius: '12px',
@@ -361,7 +365,7 @@ export default function DashboardOverviewPage() {
           </Link>
         </div>
 
-        <div style={{ overflowX: 'auto' }}>
+        <div className="admin-table-scroll" style={{ overflowX: 'auto' }}>
           <table style={{ width: '100%', borderCollapse: 'collapse', textAlign: 'left', fontSize: '0.88rem' }}>
             <thead>
               <tr style={{ backgroundColor: '#F8FAFC', borderBottom: '1px solid #E2E8F0', color: '#64748B' }}>

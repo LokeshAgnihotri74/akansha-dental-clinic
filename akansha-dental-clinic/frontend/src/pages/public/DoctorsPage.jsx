@@ -332,7 +332,7 @@ export default function DoctorsPage() {
                       </div>
 
                       {/* Detailed Paragraph Form Description */}
-                      <div style={{ marginBottom: '1.5rem', backgroundColor: '#fbfcfd', borderLeft: '4px solid #00d4b2', padding: '1.25rem', borderRadius: '0 8px 8px 0' }}>
+                      <div className="doctor-clinical-background" style={{ marginBottom: '1.5rem', backgroundColor: '#fbfcfd', borderLeft: '4px solid #00d4b2', padding: '1.25rem', borderRadius: '0 8px 8px 0' }}>
                         <h4 style={{ fontSize: '0.92rem', color: '#0a2540', marginBottom: '0.5rem', fontWeight: 700, display: 'flex', alignItems: 'center', gap: '6px' }}>
                           <FileText size={15} color="#00875a" />
                           Clinical Background & Medical Profile:

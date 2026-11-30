@@ -458,6 +458,10 @@
   background: #00A88F;
 }
 
+.admin-mobile-action-label {
+  display: none;
+}
+
 @media (max-width: 900px) {
   .hero-carousel-slide {
     flex-direction: column-reverse;
@@ -2418,6 +2422,25 @@ a[href^="tel:"]:active {
     font-size: 1.55rem !important;
   }
 
+  .doctor-clinical-background {
+    margin-bottom: 1rem !important;
+    padding: 0.85rem !important;
+  }
+
+  .doctor-clinical-background h4 {
+    font-size: 0.82rem !important;
+    margin-bottom: 0.35rem !important;
+  }
+
+  .doctor-clinical-background p {
+    display: -webkit-box;
+    overflow: hidden;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+    font-size: 0.83rem !important;
+    line-height: 1.45 !important;
+  }
+
   .doctor-profile-content > div:first-child {
     align-items: flex-start !important;
   }
@@ -2510,4 +2533,184 @@ a[href^="tel:"]:active {
   }
 }
 
+@media (max-width: 900px) {
+  .admin-sidebar {
+    width: 280px !important;
+    max-width: 86vw;
+    height: 100vh;
+    height: 100dvh;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
+  .admin-sidebar-brand {
+    padding: 1rem !important;
+  }
+
+  .admin-sidebar-nav {
+    padding: 0.6rem !important;
+  }
+
+  .admin-sidebar-nav a {
+    padding: 0.65rem 0.8rem !important;
+    font-size: 0.86rem !important;
+  }
+
+  .admin-sidebar-user {
+    padding: 0.8rem !important;
+  }
+
+  .admin-main {
+    width: 100%;
+    min-width: 0;
+    margin-left: 0 !important;
+  }
+
+  .admin-topbar {
+    height: 56px !important;
+    gap: 0.5rem;
+    padding: 0 0.85rem !important;
+  }
+
+  .admin-topbar-start {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .admin-topbar-title {
+    display: none;
+  }
+
+  .admin-desktop-action-label {
+    display: none;
+  }
+
+  .admin-mobile-action-label {
+    display: inline;
+  }
+
+  .admin-topbar-actions {
+    gap: 0.45rem !important;
+  }
+
+  .admin-topbar-action {
+    min-height: 36px;
+    padding: 0.4rem 0.55rem !important;
+    font-size: 0.75rem !important;
+    white-space: nowrap;
+  }
+
+  .admin-main-content {
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    padding: 1rem !important;
+  }
+}
+
+@media (max-width: 768px) {
+  .admin-main-content h1 {
+    font-size: 1.35rem !important;
+    line-height: 1.25;
+  }
+
+  .admin-main-content h2 {
+    font-size: 1rem !important;
+  }
+
+  .admin-page-heading {
+    align-items: flex-start !important;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin-bottom: 1rem !important;
+  }
+
+  .admin-page-heading button {
+    padding: 0.5rem 0.65rem !important;
+    font-size: 0.76rem !important;
+  }
+
+  .admin-kpi-row {
+    display: flex !important;
+    gap: 0.75rem !important;
+    margin: 0 -1rem 1rem !important;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding: 0 1rem 0.65rem;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: thin;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .admin-kpi-card {
+    flex: 0 0 min(74vw, 280px);
+    min-width: 220px;
+    min-height: 128px;
+    padding: 0.95rem !important;
+    scroll-snap-align: start;
+  }
+
+  .admin-kpi-card > div:first-child {
+    margin-bottom: 0.65rem !important;
+  }
+
+  .admin-kpi-card > div:last-child {
+    font-size: 1.55rem !important;
+  }
+
+  .admin-analytics-grid {
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 0.85rem !important;
+    margin-bottom: 1rem !important;
+  }
+
+  .admin-analytics-card {
+    min-width: 0;
+    padding: 1rem !important;
+  }
+
+  .admin-trend-chart {
+    height: 155px !important;
+    gap: 0.4rem !important;
+    padding: 0 0.2rem 0.6rem !important;
+  }
+
+  .admin-trend-chart > div {
+    min-width: 0;
+  }
+
+  .admin-trend-chart > div > span:first-child {
+    font-size: 0.66rem !important;
+  }
+
+  .admin-trend-chart > div > span:last-child {
+    overflow-wrap: anywhere;
+    font-size: 0.62rem !important;
+    line-height: 1.1;
+    text-align: center;
+  }
+
+  .admin-recent-appointments > div:first-child {
+    padding: 0.9rem !important;
+  }
+
+  .admin-table-scroll {
+    max-width: 100%;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .admin-table-scroll table {
+    min-width: 680px;
+  }
+
+  .admin-form-grid {
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 0.75rem !important;
+  }
+
+  .admin-doctor-card-grid {
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 0.85rem !important;
+  }
+}
 

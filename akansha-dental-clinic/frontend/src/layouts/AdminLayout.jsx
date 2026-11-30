@@ -60,7 +60,7 @@ export default function AdminLayout() {
   }
 
   return (
-    <div style={{ display: 'flex', minHeight: '100vh', backgroundColor: '#F8FAFC' }}>
+    <div className="admin-shell" style={{ display: 'flex', minHeight: '100vh', backgroundColor: '#F8FAFC' }}>
       {/* MANDATORY: Forced Password Change on First Login */}
       {mustChangePassword && <ForcePasswordChangeModal />}
 
@@ -75,6 +75,7 @@ export default function AdminLayout() {
       {/* Mobile Backdrop */}
       {mobileMenuOpen && (
         <div
+          className="admin-sidebar-backdrop"
           onClick={() => setMobileMenuOpen(false)}
           style={{
             position: 'fixed',
@@ -106,6 +107,7 @@ export default function AdminLayout() {
       >
         {/* Clinic Admin Brand */}
         <div
+          className="admin-sidebar-brand"
           style={{
             padding: '1.5rem 1.25rem',
             borderBottom: '1px solid rgba(255, 255, 255, 0.1)',
@@ -144,6 +146,7 @@ export default function AdminLayout() {
             <button
               onClick={() => setMobileMenuOpen(false)}
               style={{ background: 'none', border: 'none', color: '#fff', cursor: 'pointer' }}
+              aria-label="Close admin navigation"
             >
               <X size={20} />
             </button>
@@ -151,7 +154,7 @@ export default function AdminLayout() {
         </div>
 
         {/* Navigation Links */}
-        <nav style={{ flex: 1, padding: '1rem 0.75rem', overflowY: 'auto' }}>
+        <nav className="admin-sidebar-nav" style={{ flex: 1, padding: '1rem 0.75rem', overflowY: 'auto' }}>
           <div style={{ fontSize: '0.7rem', textTransform: 'uppercase', color: '#64748B', fontWeight: 700, padding: '0.5rem 0.75rem', letterSpacing: '0.08em' }}>
             Main Operations
           </div>
@@ -187,6 +190,7 @@ export default function AdminLayout() {
 
         {/* Current User Card */}
         <div
+          className="admin-sidebar-user"
           style={{
             padding: '1rem 1.25rem',
             borderTop: '1px solid rgba(255, 255, 255, 0.1)',
@@ -274,9 +278,10 @@ export default function AdminLayout() {
       </aside>
 
       {/* Main Body Area */}
-      <div style={{ flex: 1, marginLeft: '260px', display: 'flex', flexDirection: 'column', minHeight: '100vh', minWidth: 0 }}>
+      <div className="admin-main" style={{ flex: 1, marginLeft: '260px', display: 'flex', flexDirection: 'column', minHeight: '100vh', minWidth: 0 }}>
         {/* Top Header */}
         <header
+          className="admin-topbar"
           style={{
             height: '64px',
             backgroundColor: '#fff',
@@ -290,7 +295,7 @@ export default function AdminLayout() {
             zIndex: 1020,
           }}
         >
-          <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
+          <div className="admin-topbar-start" style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
             <button
               onClick={() => setMobileMenuOpen(true)}
               className="mobile-toggle"
@@ -301,17 +306,20 @@ export default function AdminLayout() {
                 color: '#0A2540',
                 cursor: 'pointer',
               }}
+              aria-label="Open admin navigation"
+              aria-expanded={mobileMenuOpen}
             >
               <Menu size={22} />
             </button>
-            <span style={{ fontSize: '0.85rem', color: '#64748B', fontWeight: 500 }}>
+            <span className="admin-topbar-title" style={{ fontSize: '0.85rem', color: '#64748B', fontWeight: 500 }}>
               Akansha Dental Clinic Management System
             </span>
           </div>
 
-          <div style={{ display: 'flex', alignItems: 'center', gap: '0.85rem' }}>
+          <div className="admin-topbar-actions" style={{ display: 'flex', alignItems: 'center', gap: '0.85rem' }}>
             <button
               onClick={() => setSecurityModalOpen(true)}
+              className="admin-topbar-action"
               style={{
                 display: 'flex',
                 alignItems: 'center',
@@ -327,13 +335,17 @@ export default function AdminLayout() {
               }}
             >
               <KeyRound size={14} color="#00BA9C" />
-              <span>Security Credentials</span>
+              <span className="admin-topbar-action-label">
+                <span className="admin-desktop-action-label">Security Credentials</span>
+                <span className="admin-mobile-action-label">Security</span>
+              </span>
             </button>
 
             <Link
               to="/"
               target="_blank"
               rel="noreferrer"
+              className="admin-topbar-action"
               style={{
                 display: 'flex',
                 alignItems: 'center',
@@ -348,14 +360,17 @@ export default function AdminLayout() {
                 backgroundColor: '#F8FAFC',
               }}
             >
-              <span>Public Website</span>
+              <span className="admin-topbar-action-label">
+                <span className="admin-desktop-action-label">Public Website</span>
+                <span className="admin-mobile-action-label">Public Site</span>
+              </span>
               <ExternalLink size={14} />
             </Link>
           </div>
         </header>
 
         {/* Content Outlet */}
-        <main style={{ flex: 1, padding: '2rem' }}>
+        <main className="admin-main-content" style={{ flex: 1, padding: '2rem' }}>
           <Outlet />
         </main>
       </div>
