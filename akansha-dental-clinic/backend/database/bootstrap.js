@@ -174,9 +174,9 @@ async function bootstrapDatabase(connection) {
         console.log(`🦷 [DB Bootstrap] Importing ${sourceData.services.length} services into MySQL...`);
         for (const srv of sourceData.services) {
           await connection.query(
-            `INSERT INTO services (id, name, category, base_price, duration_minutes, description, is_active)
-             VALUES (?, ?, ?, ?, ?, ?, ?)
-             ON DUPLICATE KEY UPDATE name=VALUES(name)`,
+            `INSERT INTO services (id, name, category, base_price, duration_minutes, description, image_url, is_active)
+             VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+             ON DUPLICATE KEY UPDATE name=VALUES(name), image_url=COALESCE(image_url, VALUES(image_url))`,
             [
               srv.id,
               srv.name,
@@ -184,6 +184,7 @@ async function bootstrapDatabase(connection) {
               srv.price !== undefined ? srv.price : (srv.base_price || 399),
               srv.durationMinutes || srv.duration_minutes || 30,
               srv.description || '',
+              srv.imageUrl || srv.image_url || null,
               srv.isActive !== false && srv.is_active !== false && srv.active !== false
             ]
           );

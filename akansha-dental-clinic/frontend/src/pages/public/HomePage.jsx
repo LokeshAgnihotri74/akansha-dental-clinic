@@ -4,6 +4,45 @@ import { Calendar, Shield, Sparkles, Award, Clock, ArrowRight, Star, CheckCircle
 import doctorService from '../../services/doctorService';
 import catalogService from '../../services/catalogService';
 import HeroFeatureCarousel from '../../components/HeroFeatureCarousel';
+import { getTreatmentImage } from '../../utils/treatmentImages';
+
+const HERO_BG_TEMPLATES = [
+  {
+    id: 'digital-smile',
+    badge: '3D Digital Smile Design',
+    caption: 'Precision Esthetic Planning',
+    imageUrl: 'https://images.unsplash.com/photo-1606811841689-23dfddce3e95?auto=format&fit=crop&q=80&w=1000',
+    accent: '#00D4B2'
+  },
+  {
+    id: 'guided-implants',
+    badge: 'Immediate Dental Implants',
+    caption: 'Minimally Invasive Restoration',
+    imageUrl: 'https://images.unsplash.com/photo-1576765608535-5f04d1e3f289?auto=format&fit=crop&q=80&w=1000',
+    accent: '#0E9F6E'
+  },
+  {
+    id: 'clear-aligners',
+    badge: 'Invisible Clear Aligners',
+    caption: 'Custom 3D Scanned Fit',
+    imageUrl: 'https://images.unsplash.com/photo-1609840114035-3c981b782dfe?auto=format&fit=crop&q=80&w=1000',
+    accent: '#00BA9C'
+  },
+  {
+    id: 'microscopic-rct',
+    badge: 'Microscopic Endodontics',
+    caption: 'Single-Visit Painless RCT',
+    imageUrl: 'https://images.unsplash.com/photo-1516549655169-df83a0774514?auto=format&fit=crop&q=80&w=1000',
+    accent: '#0EA5E9'
+  },
+  {
+    id: 'sterile-suite',
+    badge: 'Class-B Sterile Suites',
+    caption: 'Hospital-Grade Hygiene',
+    imageUrl: 'https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&q=80&w=1000',
+    accent: '#00D4B2'
+  }
+];
 
 function ToothIcon({ size = 24, color = "currentColor" }) {
   return (
@@ -166,6 +205,14 @@ export default function HomePage() {
   const [featuredDoctors, setFeaturedDoctors] = useState(DEFAULT_DOCTORS);
   const [featuredServices, setFeaturedServices] = useState(DEFAULT_SERVICES.slice(0, 6));
   const [loading, setLoading] = useState(true);
+  const [activeHeroTpl, setActiveHeroTpl] = useState(0);
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setActiveHeroTpl((prev) => (prev + 1) % HERO_BG_TEMPLATES.length);
+    }, 3400);
+    return () => clearInterval(interval);
+  }, []);
 
   useEffect(() => {
     async function loadData() {
@@ -195,48 +242,70 @@ export default function HomePage() {
       <section className="hero-section">
         <div className="container">
           <div className="hero-grid">
-            <div className="hero-text-content">
-              <div className="hero-badge">
-                <Sparkles size={14} color="var(--color-accent-hover)" />
-                <span>Next-Generation Digital Dental Care</span>
-              </div>
-              <h1 className="hero-title">
-                Exceptional Smiles Crafted with <span className="text-teal">Gentle Precision</span>.
-              </h1>
-              <p className="hero-subtitle">
-                At Akansha Dental Clinic, we merge certified specialist expertise with microscopic endodontics, painless laser dentistry, and 3D digital smile design in a tranquil, sterile setting.
-              </p>
-
-              <div className="hero-actions" style={{ display: 'flex', alignItems: 'center', gap: '1.25rem', flexWrap: 'wrap' }}>
-                {/* 100% Hospital Sterility - Positioned in place of Book Appointment */}
-                <div className="hero-sterility-left-card" style={{ margin: 0 }}>
-                  <div className="sterility-icon-box">
-                    <Shield size={18} />
-                  </div>
-                  <div>
-                    <div className="sterility-title">100% Hospital Sterility</div>
-                    <div className="sterility-sub">Class-B Autoclave & UV Sanitized Protocol</div>
-                  </div>
-                </div>
-
-                <Link to="/services" className="btn btn-outline btn-lg">
-                  Explore Treatments
-                  <ArrowRight size={18} />
-                </Link>
+            <div className="hero-text-content hero-animated-box">
+              {/* Rotating Background Dental Templates */}
+              <div className="hero-bg-templates" aria-hidden="true">
+                {HERO_BG_TEMPLATES.map((tpl, idx) => (
+                  <div
+                    key={tpl.id}
+                    className={`hero-bg-template-layer ${idx === activeHeroTpl ? 'is-active' : ''}`}
+                    style={{ backgroundImage: `url(${tpl.imageUrl})` }}
+                  />
+                ))}
+                <div className="hero-bg-scrim" />
+                <div className="hero-bg-orb hero-bg-orb-1" />
+                <div className="hero-bg-orb hero-bg-orb-2" />
               </div>
 
-              <div className="hero-stats-ribbon">
-                <div className="stat-item">
-                  <h4>12+</h4>
-                  <p>Years Clinical Mastery</p>
+              <div className="hero-text-foreground">
+                <div className="hero-top-row">
+                  <div className="hero-badge">
+                    <Sparkles size={14} color="var(--color-accent-hover)" />
+                    <span>Next-Generation Digital Dental Care</span>
+                  </div>
+                  <div key={HERO_BG_TEMPLATES[activeHeroTpl].id} className="hero-template-pill" aria-hidden="true">
+                    <span className="hero-template-dot" style={{ backgroundColor: HERO_BG_TEMPLATES[activeHeroTpl].accent }} />
+                    <span>{HERO_BG_TEMPLATES[activeHeroTpl].badge}</span>
+                  </div>
                 </div>
-                <div className="stat-item">
-                  <h4>15,000+</h4>
-                  <p>Patients Restored</p>
+                <h1 className="hero-title">
+                  Exceptional Smiles Crafted with <span className="text-teal">Gentle Precision</span>.
+                </h1>
+                <p className="hero-subtitle">
+                  At Akansha Dental Clinic, we merge certified specialist expertise with microscopic endodontics, painless laser dentistry, and 3D digital smile design in a tranquil, sterile setting.
+                </p>
+
+                <div className="hero-actions" style={{ display: 'flex', alignItems: 'center', gap: '1.25rem', flexWrap: 'wrap' }}>
+                  {/* 100% Hospital Sterility - Positioned in place of Book Appointment */}
+                  <div className="hero-sterility-left-card" style={{ margin: 0 }}>
+                    <div className="sterility-icon-box">
+                      <Shield size={18} />
+                    </div>
+                    <div>
+                      <div className="sterility-title">100% Hospital Sterility</div>
+                      <div className="sterility-sub">Class-B Autoclave & UV Sanitized Protocol</div>
+                    </div>
+                  </div>
+
+                  <Link to="/services" className="btn btn-outline btn-lg">
+                    Explore Treatments
+                    <ArrowRight size={18} />
+                  </Link>
                 </div>
-                <div className="stat-item">
-                  <h4>99.4%</h4>
-                  <p>Clinical Satisfaction</p>
+
+                <div className="hero-stats-ribbon">
+                  <div className="stat-item">
+                    <h4>12+</h4>
+                    <p>Years Clinical Mastery</p>
+                  </div>
+                  <div className="stat-item">
+                    <h4>15,000+</h4>
+                    <p>Patients Restored</p>
+                  </div>
+                  <div className="stat-item">
+                    <h4>99.4%</h4>
+                    <p>Clinical Satisfaction</p>
+                  </div>
                 </div>
               </div>
             </div>
@@ -308,12 +377,14 @@ export default function HomePage() {
           </div>
 
           <div className="grid-3 mobile-horizontal-row" role="region" aria-label="Specialized dental treatments" tabIndex={0}>
-            {featuredServices.map((service, index) => (
+            {featuredServices.map((service, index) => {
+              const serviceImg = getTreatmentImage(service, index);
+              return (
               <div
                 key={service.id}
                 className="service-image-card"
                 style={{
-                  backgroundImage: `linear-gradient(rgba(255, 255, 255, 0.93), rgba(255, 255, 255, 0.97)), url(${service.imageUrl || 'https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&q=80&w=800'})`,
+                  backgroundImage: `linear-gradient(rgba(255, 255, 255, 0.93), rgba(255, 255, 255, 0.97)), url(${serviceImg})`,
                   backgroundSize: 'cover',
                   backgroundPosition: 'center',
                   backgroundRepeat: 'no-repeat'
@@ -321,7 +392,7 @@ export default function HomePage() {
               >
                 <div className="service-card-media">
                   <img
-                    src={service.imageUrl || 'https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&q=80&w=800'}
+                    src={serviceImg}
                     alt={service.name}
                     className="service-card-img"
                     loading="lazy"
@@ -351,7 +422,8 @@ export default function HomePage() {
                   </div>
                 </div>
               </div>
-            ))}
+              );
+            })}
           </div>
 
           <div style={{ marginTop: '1.75rem', textAlign: 'center' }}>

@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { Calendar, Clock, ArrowRight, ShieldCheck, CheckCircle2 } from 'lucide-react';
 import catalogService from '../../services/catalogService';
 import Spinner from '../../components/Spinner';
+import { getTreatmentImage } from '../../utils/treatmentImages';
 
 const DEFAULT_SERVICES = [
   {
@@ -186,12 +187,14 @@ export default function ServicesPage() {
             <Spinner message="Loading dental treatments..." />
           ) : (
             <div className="grid-3">
-              {filteredServices.map((service, index) => (
+              {filteredServices.map((service, index) => {
+                const serviceImg = getTreatmentImage(service, index);
+                return (
                 <div
                   key={service.id}
                   className="service-image-card"
                   style={{
-                    backgroundImage: `linear-gradient(rgba(255, 255, 255, 0.93), rgba(255, 255, 255, 0.97)), url(${service.imageUrl || 'https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&q=80&w=800'})`,
+                    backgroundImage: `linear-gradient(rgba(255, 255, 255, 0.93), rgba(255, 255, 255, 0.97)), url(${serviceImg})`,
                     backgroundSize: 'cover',
                     backgroundPosition: 'center',
                     backgroundRepeat: 'no-repeat'
@@ -199,7 +202,7 @@ export default function ServicesPage() {
                 >
                   <div className="service-card-media">
                     <img
-                      src={service.imageUrl || 'https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&q=80&w=800'}
+                      src={serviceImg}
                       alt={service.name}
                       className="service-card-img"
                       loading="lazy"
@@ -258,7 +261,8 @@ export default function ServicesPage() {
                     </div>
                   </div>
                 </div>
-              ))}
+                );
+              })}
             </div>
           )}
         </div>

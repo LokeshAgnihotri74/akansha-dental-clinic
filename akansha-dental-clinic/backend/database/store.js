@@ -899,7 +899,7 @@ const INITIAL_DATA = {
         "durationMinutes": 60,
         "duration_minutes": 60,
         "description": "Ultra-thin custom porcelain laminate veneers correcting gap closures, tooth chipping, and aesthetic Hollywood smile symmetry.",
-        "imageUrl": "https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&q=80&w=800",
+        "imageUrl": "https://images.unsplash.com/photo-1607613009820-a29f7bb81c04?auto=format&fit=crop&q=80&w=800",
         "is_active": true,
         "active": true
     }
