@@ -4,16 +4,16 @@ import { ShieldCheck, Lock, FileText } from 'lucide-react';
 export default function PrivacyPolicyPage() {
   return (
     <div>
-      <section style={{ backgroundColor: 'var(--color-primary)', color: '#fff', padding: '3.5rem 0' }}>
+      <section className="public-page-hero" style={{ backgroundColor: 'var(--color-primary)', color: '#fff', padding: '3.5rem 0' }}>
         <div className="container" style={{ textAlign: 'center' }}>
-          <h1 style={{ color: '#fff', fontSize: '2.5rem', marginBottom: '0.5rem' }}>Privacy & Data Protection Policy</h1>
+          <h1 className="public-page-title" style={{ color: '#fff', fontSize: '2.5rem', marginBottom: '0.5rem' }}>Privacy & Data Protection Policy</h1>
           <p style={{ color: '#CBD5E1', fontSize: '1rem' }}>Last Updated: November 2026 • Akansha Dental Clinic</p>
         </div>
       </section>
 
       <section className="section-padding">
         <div className="container" style={{ maxWidth: '850px' }}>
-          <div className="card" style={{ padding: '3rem', lineHeight: 1.8 }}>
+          <div className="card legal-doc-card" style={{ padding: '3rem', lineHeight: 1.8 }}>
             <h2 style={{ fontSize: '1.5rem', color: 'var(--color-primary)', marginBottom: '1rem' }}>1. Patient Information Privacy</h2>
             <p>
               Akansha Dental Clinic is strictly committed to safeguarding the privacy and confidentiality of your personal, demographic, and medical health records. We collect only information essential to your diagnostic evaluation, dental treatment planning, and appointment scheduling.

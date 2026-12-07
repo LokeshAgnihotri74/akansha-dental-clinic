@@ -59,15 +59,34 @@ const getSlots = async (req, res, next) => {
       }, 'Clinic is closed on Sundays.');
     }
 
-    // Identify doctor or all doctors
+    // Identify doctor or all doctors (strictly active/available doctors only)
+    const DAY_NAMES_BY_NUM = ['', 'MONDAY', 'TUESDAY', 'WEDNESDAY', 'THURSDAY', 'FRIDAY', 'SATURDAY', 'SUNDAY'];
     let targetDoctor = null;
-    let allActiveDoctors = store.doctors.filter(d => d.active !== false && d.is_active !== false);
+    let allDoctors = store.doctors || [];
+    let allActiveDoctors = allDoctors.filter(d => d.active !== false && d.is_active !== false);
 
     if (getIsDbConnected()) {
       try {
-        const docRows = await query('SELECT * FROM doctors WHERE is_active = TRUE ORDER BY id ASC');
+        const docRows = await query('SELECT * FROM doctors ORDER BY id ASC');
         if (docRows && docRows.length > 0) {
-          allActiveDoctors = docRows;
+          const schedRows = await query('SELECT * FROM doctor_schedules WHERE is_available = TRUE ORDER BY id ASC');
+          const schedulesByDoc = {};
+          (schedRows || []).forEach(s => {
+            if (!schedulesByDoc[s.doctor_id]) schedulesByDoc[s.doctor_id] = [];
+            schedulesByDoc[s.doctor_id].push({
+              id: s.id,
+              dayOfWeek: DAY_NAMES_BY_NUM[s.day_of_week] || 'MONDAY',
+              day_of_week: DAY_NAMES_BY_NUM[s.day_of_week] || 'MONDAY',
+              startTime: s.start_time,
+              start_time: s.start_time,
+              endTime: s.end_time,
+              end_time: s.end_time,
+              is_available: Boolean(s.is_available),
+              available: Boolean(s.is_available)
+            });
+          });
+          allDoctors = docRows.map(d => ({ ...d, schedules: schedulesByDoc[d.id] || [] }));
+          allActiveDoctors = allDoctors.filter(d => d.is_active !== false && d.active !== false);
         }
       } catch (err) {
         // fallback to store
@@ -75,13 +94,32 @@ const getSlots = async (req, res, next) => {
     }
 
     if (doctorId > 0) {
-      targetDoctor = allActiveDoctors.find(d => d.id === doctorId);
-      if (!targetDoctor) {
-        targetDoctor = store.doctors.find(d => d.id === doctorId);
-      }
-      if (!targetDoctor) {
+      const foundDoc = allDoctors.find(d => d.id === doctorId);
+      if (!foundDoc) {
         return error(res, `Doctor with ID #${doctorId} not found.`, 404);
       }
+      if (foundDoc.active === false || foundDoc.is_active === false) {
+        return success(res, {
+          clinicOpen: false,
+          dayOfWeek: dayOfWeek,
+          date: date,
+          totalSlots: 0,
+          availableCount: 0,
+          slots: [],
+          message: 'Selected doctor is currently unavailable for appointments.'
+        }, 'Selected doctor is currently unavailable.');
+      }
+      targetDoctor = foundDoc;
+    } else if (allActiveDoctors.length === 0) {
+      return success(res, {
+        clinicOpen: false,
+        dayOfWeek: dayOfWeek,
+        date: date,
+        totalSlots: 0,
+        availableCount: 0,
+        slots: [],
+        message: 'No doctors are currently available for online booking.'
+      }, 'No doctors currently available.');
     }
 
     // Determine booked slots for this date and doctor directly from MySQL when connected
@@ -268,15 +306,48 @@ const bookAppointment = async (req, res, next) => {
     const serviceName = srv.name;
     const serviceDuration = srv.durationMinutes || srv.duration_minutes || 30;
 
-    // 6. Validate Doctor Timetable & Working Shifts
+    // 6. Validate Doctor Availability, Timetable & Working Shifts
+    const DAY_NAMES_BY_NUM = ['', 'MONDAY', 'TUESDAY', 'WEDNESDAY', 'THURSDAY', 'FRIDAY', 'SATURDAY', 'SUNDAY'];
+    let allDoctors = store.doctors || [];
+    if (getIsDbConnected()) {
+      try {
+        const docRows = await query('SELECT * FROM doctors ORDER BY id ASC');
+        if (docRows && docRows.length > 0) {
+          const schedRows = await query('SELECT * FROM doctor_schedules WHERE is_available = TRUE ORDER BY id ASC');
+          const schedulesByDoc = {};
+          (schedRows || []).forEach(s => {
+            if (!schedulesByDoc[s.doctor_id]) schedulesByDoc[s.doctor_id] = [];
+            schedulesByDoc[s.doctor_id].push({
+              id: s.id,
+              dayOfWeek: DAY_NAMES_BY_NUM[s.day_of_week] || 'MONDAY',
+              day_of_week: DAY_NAMES_BY_NUM[s.day_of_week] || 'MONDAY',
+              startTime: s.start_time,
+              start_time: s.start_time,
+              endTime: s.end_time,
+              end_time: s.end_time,
+              is_available: Boolean(s.is_available),
+              available: Boolean(s.is_available)
+            });
+          });
+          allDoctors = docRows.map(d => ({ ...d, schedules: schedulesByDoc[d.id] || [] }));
+        }
+      } catch (err) {
+        // fallback to store
+      }
+    }
+    const activeDoctors = allDoctors.filter(d => d.active !== false && d.is_active !== false);
+
     let doctorFee = 0;
     let doctorName = 'Any Available Doctor';
     let doctorSpec = 'First Available Specialist on Duty';
 
     if (parsedDoctorId > 0) {
-      const doc = store.doctors.find(d => d.id === parsedDoctorId);
+      const doc = allDoctors.find(d => d.id === parsedDoctorId);
       if (!doc) {
         return error(res, `Selected doctor with ID #${parsedDoctorId} does not exist.`, 404);
+      }
+      if (doc.active === false || doc.is_active === false) {
+        return error(res, `Selected doctor (${doc.fullName || doc.name}) is currently unavailable for appointments.`, 400);
       }
 
       const rawDocName = doc.fullName || doc.name || 'Specialist';
@@ -297,7 +368,6 @@ const bookAppointment = async (req, res, next) => {
       doctorSpec = doc.specialization;
     } else {
       // For "Any doctor" (id 0), ensure the slot belongs to at least one active doctor's timetable
-      const activeDoctors = store.doctors.filter(d => d.active !== false && d.is_active !== false);
       const doctorsWithSlot = activeDoctors.filter(d => getDoctorDaySlots(d, dayOfWeek).includes(rawSlot));
       if (doctorsWithSlot.length === 0) {
         return error(res, `Time slot '${rawSlot}' is not a valid clinic OPD slot for ${dayOfWeek}s.`, 400);
@@ -322,9 +392,8 @@ const bookAppointment = async (req, res, next) => {
         return error(res, `This time slot (${rawSlot}) is already booked for ${rawDate}. Please select another slot.`, 409);
       }
 
-      // If Any Doctor (0), assign first free doctor
+      // If Any Doctor (0), assign first free active doctor
       if (parsedDoctorId === 0) {
-        const activeDoctors = store.doctors.filter(d => d.active !== false && d.is_active !== false);
         const freeDoctor = activeDoctors.find(d => {
           const docSlots = getDoctorDaySlots(d, dayOfWeek);
           if (!docSlots.includes(rawSlot)) return false;

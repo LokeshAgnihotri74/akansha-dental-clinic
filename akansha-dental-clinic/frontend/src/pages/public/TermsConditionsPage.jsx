@@ -3,16 +3,16 @@ import React from 'react';
 export default function TermsConditionsPage() {
   return (
     <div>
-      <section style={{ backgroundColor: 'var(--color-primary)', color: '#fff', padding: '3.5rem 0' }}>
+      <section className="public-page-hero" style={{ backgroundColor: 'var(--color-primary)', color: '#fff', padding: '3.5rem 0' }}>
         <div className="container" style={{ textAlign: 'center' }}>
-          <h1 style={{ color: '#fff', fontSize: '2.5rem', marginBottom: '0.5rem' }}>Terms & Conditions of Service</h1>
+          <h1 className="public-page-title" style={{ color: '#fff', fontSize: '2.5rem', marginBottom: '0.5rem' }}>Terms & Conditions of Service</h1>
           <p style={{ color: '#CBD5E1', fontSize: '1rem' }}>Clinical Treatment Guidelines • Akansha Dental Clinic</p>
         </div>
       </section>
 
       <section className="section-padding">
         <div className="container" style={{ maxWidth: '850px' }}>
-          <div className="card" style={{ padding: '3rem', lineHeight: 1.8 }}>
+          <div className="card legal-doc-card" style={{ padding: '3rem', lineHeight: 1.8 }}>
             <h2 style={{ fontSize: '1.5rem', color: 'var(--color-primary)', marginBottom: '1rem' }}>1. Appointment Reservations & Scheduling</h2>
             <p>
               Submitting an online appointment reservation reserves a clinical time slot with the selected dentist. Our reception will contact you by telephone or messaging to re-confirm your attendance. Please arrive 10 minutes prior to your designated slot for diagnostic preparation.

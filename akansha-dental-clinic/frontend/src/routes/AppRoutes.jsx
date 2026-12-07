@@ -235,7 +235,7 @@ export default function AppRoutes() {
             element={
               <PageMeta
                 title="Home | Leading Dental Implants & Cosmetic Dentistry"
-                description="NABH & ISO 9001:2015 certified dental clinic in Minal Residency, Bhopal. Painless immediate dental implants, microscopic root canals, and digital smile makeover by Dr. Akansha Sharma."
+                description="NABH & ISO 9001:2015 certified dental clinic in Minal Residency, Bhopal. Painless immediate dental implants, microscopic root canals, and digital smile makeover by Dr. Akansha Mishra."
               >
                 <HomePage />
               </PageMeta>
@@ -257,7 +257,7 @@ export default function AppRoutes() {
             element={
               <PageMeta
                 title="Our Specialist Dentists & Surgeons"
-                description="Meet Dr. Akansha Sharma and our specialist team of orthodontists, endodontists, and oral surgeons in Bhopal."
+                description="Meet Dr. Akansha Mishra and our specialist team of orthodontists, endodontists, and oral surgeons in Bhopal."
               >
                 <DoctorsPage />
               </PageMeta>
@@ -290,7 +290,7 @@ export default function AppRoutes() {
             element={
               <PageMeta
                 title="Book Dental Appointment Online"
-                description="Reserve a confirmed OPD appointment with Dr. Akansha Sharma. Real-time slot availability, instant SMS confirmation, and no waiting time."
+                description="Reserve a confirmed OPD appointment with Dr. Akansha Mishra. Real-time slot availability, instant SMS confirmation, and no waiting time."
               >
                 <AppointmentBookingPage />
               </PageMeta>

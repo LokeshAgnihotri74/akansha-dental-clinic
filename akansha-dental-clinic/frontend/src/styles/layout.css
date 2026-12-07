@@ -2305,6 +2305,49 @@ a[href^="tel:"]:active {
   background-color: #f8fafc;
 }
 
+.doctor-single-showcase {
+  max-width: 360px;
+  margin: 0 auto;
+}
+
+.doctor-img-placeholder,
+.doctor-avatar-placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  padding: 1rem;
+  text-align: center;
+  background: linear-gradient(145deg, #f1f5f9 0%, #e2e8f0 100%);
+  color: #475569;
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+
+.doctor-avatar-placeholder small {
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: #64748b;
+}
+
+.doctor-profile-unavailable {
+  opacity: 0.9;
+  border-color: #cbd5e1 !important;
+  background-color: #fbfcfd !important;
+}
+
+.btn-disabled {
+  background-color: #e2e8f0 !important;
+  color: #64748b !important;
+  border-color: #cbd5e1 !important;
+  cursor: not-allowed !important;
+  box-shadow: none !important;
+  transform: none !important;
+}
+
 @media (max-width: 768px) {
   .container {
     padding-left: 1rem;
@@ -2317,37 +2360,83 @@ a[href^="tel:"]:active {
   }
 
   .brand-text-title {
-    font-size: 1.05rem;
+    font-size: 1rem;
   }
 
   .brand-text-sub {
-    font-size: 0.64rem;
+    font-size: 0.62rem;
+  }
+
+  .hero-section {
+    padding: 2rem 0 1.5rem;
+  }
+
+  .hero-title {
+    font-size: 1.85rem;
+    line-height: 1.2;
+    margin-bottom: 0.9rem;
+  }
+
+  .hero-subtitle {
+    font-size: 0.92rem;
+    margin-bottom: 1.35rem;
+  }
+
+  .hero-stats-ribbon {
+    gap: 1.25rem;
+    padding-top: 1.15rem;
+  }
+
+  .stat-item h4 {
+    font-size: 1.35rem;
   }
 
   .public-page-hero {
-    padding: 2.5rem 0 !important;
+    padding: 2rem 0 !important;
   }
 
   .public-page-title {
-    font-size: clamp(1.8rem, 7vw, 2.35rem) !important;
-    line-height: 1.2 !important;
+    font-size: clamp(1.45rem, 5.5vw, 1.85rem) !important;
+    line-height: 1.22 !important;
   }
 
   .public-page-hero p {
-    font-size: 0.95rem !important;
+    font-size: 0.88rem !important;
     padding: 0 0.25rem;
   }
 
   .section-padding {
-    padding: 2rem 0;
+    padding: 1.75rem 0;
   }
 
   .section-header {
-    margin-bottom: 1.25rem;
+    margin-bottom: 1.15rem;
   }
 
   .section-title {
-    font-size: 1.6rem;
+    font-size: 1.38rem;
+  }
+
+  .legal-doc-card {
+    padding: 1.35rem !important;
+    line-height: 1.65 !important;
+  }
+
+  .legal-doc-card h2 {
+    font-size: 1.2rem !important;
+    margin: 1.35rem 0 0.6rem !important;
+  }
+
+  .booking-header h2 {
+    font-size: 1.35rem;
+  }
+
+  .booking-body {
+    padding: 1.25rem;
+  }
+
+  .doctor-single-showcase {
+    max-width: 100%;
   }
 
   .mobile-horizontal-row {

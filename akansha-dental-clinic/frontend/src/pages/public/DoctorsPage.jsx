@@ -20,8 +20,8 @@ import Spinner from '../../components/Spinner';
 const DEFAULT_DOCTORS = [
   {
     id: 1,
-    name: 'Dr. Akansha Sharma',
-    fullName: 'Dr. Akansha Sharma',
+    name: 'Dr. Akansha Mishra',
+    fullName: 'Dr. Akansha Mishra',
     qualification: 'BDS, MDS - Oral & Maxillofacial Implantology (Gold Medalist)',
     specialization: 'Senior Implantologist & Cosmetic Surgeon',
     experienceYears: 14,
@@ -31,9 +31,11 @@ const DEFAULT_DOCTORS = [
     languages: 'English, Hindi',
     email: 'dr.akansha@akanshadental.com',
     phone: '+91 8130 406 405',
-    imageUrl: 'https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&q=80&w=600',
+    imageUrl: '/images/dr-akansha-mishra.jpg',
+    active: true,
+    is_active: true,
     bio: 'Specialist in immediate dental implants, full-arch restorations, and advanced bone grafting with over 14 years of surgical mastery.',
-    detailedBio: 'Dr. Akansha Sharma is the Chief Medical Director and Senior Implantologist at Akansha Dental Clinic. With over 14 years of clinical excellence and international fellowship in computer-guided implantology, she has successfully performed more than 4,500 dental implant surgeries and full-mouth rehabilitations. Her clinical practice focuses on immediate-load implants, sinus lifts, piezo-bone surgery, and smile redesigning. She believes in empathetic, evidence-based dentistry, ensuring that every patient receives minimally invasive surgical care within an ultra-sterile, Class-B autoclave operating room.',
+    detailedBio: 'Dr. Akansha Mishra is the Chief Medical Director and Senior Implantologist at Akansha Dental Clinic. With over 14 years of clinical excellence and international fellowship in computer-guided implantology, she has successfully performed more than 4,500 dental implant surgeries and full-mouth rehabilitations. Her clinical practice focuses on immediate-load implants, sinus lifts, piezo-bone surgery, and smile redesigning. She believes in empathetic, evidence-based dentistry, ensuring that every patient receives minimally invasive surgical care within an ultra-sterile, Class-B autoclave operating room.',
     procedures: ['Immediate Dental Implants', 'Full-Arch All-on-4 / All-on-6', 'Sinus Lift & Bone Grafting', 'Digital Smile Design (DSD)', 'Cosmetic Gum Contouring'],
     scheduleText: 'Monday to Saturday (Morning: 10:00 AM - 01:30 PM | Evening: 05:00 PM - 08:30 PM). Sunday by prior appointment.',
     schedules: [
@@ -64,7 +66,9 @@ const DEFAULT_DOCTORS = [
     languages: 'English, Hindi, Marathi',
     email: 'dr.rajesh@akanshadental.com',
     phone: '+91 8130 406 405',
-    imageUrl: 'https://images.unsplash.com/photo-1622253692010-333f2da6031d?auto=format&fit=crop&q=80&w=600',
+    imageUrl: '',
+    active: false,
+    is_active: false,
     bio: 'Expert in painless single-sitting root canal treatments, smile redesigns, and tooth-colored composite restorations.',
     detailedBio: 'Dr. Rajesh Deshmukh is our Senior Endodontist recognized for his delicate touch and expertise in high-magnification dental microscopy. Having treated over 6,000 complex root canal cases, he specializes in single-visit painless RCTs, re-treatments of failed canals, separated instrument retrieval, and vital pulp therapy. His clinical philosophy centers on tooth conservation, avoiding unnecessary extractions wherever natural dentition can be biologically preserved.',
     procedures: ['Single-Sitting Microscopic RCT', 'Rotary Endodontics & Apex Locators', 'Bio-Ceramic Root Canal Sealing', 'Tooth Colored Nano-Hybrid Fillings', 'Inlays & Onlays Restorations'],
@@ -97,7 +101,9 @@ const DEFAULT_DOCTORS = [
     languages: 'English, Hindi, Punjabi',
     email: 'dr.neha@akanshadental.com',
     phone: '+91 8130 406 405',
-    imageUrl: 'https://images.unsplash.com/photo-1594824813589-805f15905d4b?auto=format&fit=crop&q=80&w=600',
+    imageUrl: '',
+    active: false,
+    is_active: false,
     bio: 'Certified invisalign and self-ligating braces specialist transforming patient smiles with discreet modern aligners.',
     detailedBio: 'Dr. Neha Kapoor is a certified invisible aligner practitioner and specialist in dentofacial orthopedics. Over the past 9 years, she has corrected hundreds of complex malocclusions, deep bites, and open bites in teens and adults. Utilizing advanced 3D intraoral digital scanners, she provides patients with simulated before-and-after smile projections before treatment even starts, achieving discreet and predictable teeth alignment.',
     procedures: ['Invisible Clear Aligners', 'Damon Self-Ligating Metal/Ceramic Braces', 'Lingual Braces', 'Child Habit Breaking Appliances', 'Orthognathic Surgical Planning'],
@@ -130,7 +136,9 @@ const DEFAULT_DOCTORS = [
     languages: 'English, Hindi, Gujarati',
     email: 'dr.amit@akanshadental.com',
     phone: '+91 8130 406 405',
-    imageUrl: 'https://images.unsplash.com/photo-1537368910025-700350fe46c7?auto=format&fit=crop&q=80&w=600',
+    imageUrl: '',
+    active: false,
+    is_active: false,
     bio: 'Laser gum surgery, dental bone regeneration, deep periodontal therapy, and aesthetic crown lengthening.',
     detailedBio: 'Dr. Amit Patel is an accomplished Periodontist specializing in minimally invasive diode laser surgery and bone regenerative therapy. He treats bleeding gums, severe pyorrhea, tooth mobility, and peri-implantitis. He emphasizes preventive periodontal therapy and uses fine ultrasonic piezo scalers and dental lasers that eliminate bacteria without requiring painful traditional gum incisions.',
     procedures: ['Laser Flap Surgery (LANAP)', 'Aesthetic Crown Lengthening', 'Gum Depigmentation for Dark Gums', 'Guided Bone Regeneration (GBR)', 'Deep Subgingival Scaling & Root Planing'],
@@ -195,6 +203,10 @@ function addDoctorProfileDetails(doctor) {
   return {
     ...profile,
     ...doctor,
+    imageUrl: doctor.imageUrl !== undefined ? doctor.imageUrl : (doctor.image_url !== undefined ? doctor.image_url : profile.imageUrl),
+    image_url: doctor.image_url !== undefined ? doctor.image_url : (doctor.imageUrl !== undefined ? doctor.imageUrl : profile.imageUrl),
+    active: doctor.active !== undefined ? doctor.active : (doctor.is_active !== undefined ? doctor.is_active : profile.active),
+    is_active: doctor.is_active !== undefined ? doctor.is_active : (doctor.active !== undefined ? doctor.active : profile.is_active),
     detailedBio: doctor.detailedBio || profile.detailedBio,
     department: doctor.department || profile.department,
     roomNo: doctor.roomNo || profile.roomNo,
@@ -214,9 +226,11 @@ export default function DoctorsPage() {
   useEffect(() => {
     async function fetchDoctors() {
       try {
-        const res = await doctorService.getDoctors(true);
+        const res = await doctorService.getDoctors(false);
         if (res?.data && res.data.length > 0) {
-          setDoctors(res.data.map(addDoctorProfileDetails));
+          const enriched = res.data.map(addDoctorProfileDetails);
+          enriched.sort((a, b) => Number(b.active !== false && b.is_active !== false) - Number(a.active !== false && a.is_active !== false));
+          setDoctors(enriched);
         }
       } catch (err) {
         console.warn('Backend API warming up, using default roster:', err);
@@ -273,7 +287,8 @@ export default function DoctorsPage() {
                 const docQual = doctor?.qualification || 'BDS, MDS';
                 const docExp = doctor?.experienceYears || doctor?.experience_years || 5;
                 const docFee = doctor?.consultationFee !== undefined ? doctor.consultationFee : (doctor?.consultation_fee || 500);
-                const docImg = doctor?.imageUrl || doctor?.image_url || 'https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&q=80&w=600';
+                const docImg = doctor?.imageUrl || doctor?.image_url || '';
+                const isDoctorAvailable = doctor?.active !== false && doctor?.is_active !== false;
                 const firstName = docName.includes(' ') ? (docName.split(' ')[1] || docName) : docName;
                 const department = doctor?.department || 'Department of General Dentistry';
                 const roomNo = doctor?.roomNo || 'Consultation Suite';
@@ -286,24 +301,41 @@ export default function DoctorsPage() {
                   <div
                     key={doctor.id}
                     id={`doctor-${doctor.id}`}
-                    className="card doctor-profile-card"
+                    className={`card doctor-profile-card ${isDoctorAvailable ? '' : 'doctor-profile-unavailable'}`}
                   >
                     {/* Doctor Image and Quick Badges */}
                     <div>
                       <div className="doctor-profile-image">
-                        <img
-                          src={docImg}
-                          alt={docName}
-                          loading="lazy"
-                        />
+                        {docImg ? (
+                          <img
+                            src={docImg}
+                            alt={docName}
+                            style={{ objectPosition: 'top center' }}
+                            loading="lazy"
+                          />
+                        ) : (
+                          <div className="doctor-avatar-placeholder" aria-label={`${docName} photo not uploaded`}>
+                            <Stethoscope size={44} />
+                            <span>{docName}</span>
+                            <small>{isDoctorAvailable ? 'Clinic Specialist' : 'Currently Unavailable'}</small>
+                          </div>
+                        )}
                       </div>
 
-                      <div style={{ backgroundColor: '#f0fdf4', border: '1px solid #bbf7d0', borderRadius: '8px', padding: '0.75rem', textAlign: 'center' }}>
-                        <div style={{ fontSize: '0.8rem', fontWeight: 700, color: '#166534', textTransform: 'uppercase' }}>
-                          Verified Specialist
+                      <div
+                        style={{
+                          backgroundColor: isDoctorAvailable ? '#f0fdf4' : '#f1f5f9',
+                          border: `1px solid ${isDoctorAvailable ? '#bbf7d0' : '#cbd5e1'}`,
+                          borderRadius: '8px',
+                          padding: '0.75rem',
+                          textAlign: 'center'
+                        }}
+                      >
+                        <div style={{ fontSize: '0.8rem', fontWeight: 700, color: isDoctorAvailable ? '#166534' : '#475569', textTransform: 'uppercase' }}>
+                          {isDoctorAvailable ? 'Available for OPD' : 'Currently Unavailable'}
                         </div>
-                        <div style={{ fontSize: '0.75rem', color: '#15803d', marginTop: '2px' }}>
-                          {docExp}+ Years Clinical Mastery
+                        <div style={{ fontSize: '0.75rem', color: isDoctorAvailable ? '#15803d' : '#64748b', marginTop: '2px' }}>
+                          {isDoctorAvailable ? `${docExp}+ Years Clinical Mastery` : 'Will be enabled by Clinic Admin'}
                         </div>
                       </div>
                     </div>
@@ -412,14 +444,26 @@ export default function DoctorsPage() {
 
                       {/* Action Buttons */}
                       <div className="doctor-actions" style={{ display: 'flex', alignItems: 'center', gap: '1rem', flexWrap: 'wrap' }}>
-                        <Link
-                          to={`/book-appointment?doctorId=${doctor.id}`}
-                          className="btn btn-primary"
-                          style={{ padding: '0.75rem 1.5rem', display: 'inline-flex', alignItems: 'center', gap: '8px' }}
-                        >
-                          <Calendar size={18} />
-                          Book Appointment with {firstName}
-                        </Link>
+                        {isDoctorAvailable ? (
+                          <Link
+                            to={`/book-appointment?doctorId=${doctor.id}`}
+                            className="btn btn-primary"
+                            style={{ padding: '0.75rem 1.5rem', display: 'inline-flex', alignItems: 'center', gap: '8px' }}
+                          >
+                            <Calendar size={18} />
+                            Book Appointment with {firstName}
+                          </Link>
+                        ) : (
+                          <button
+                            type="button"
+                            disabled
+                            className="btn btn-disabled"
+                            style={{ padding: '0.75rem 1.5rem', display: 'inline-flex', alignItems: 'center', gap: '8px' }}
+                          >
+                            <Clock size={18} />
+                            Currently Unavailable
+                          </button>
+                        )}
 
                         <button
                           type="button"
@@ -521,12 +565,31 @@ export default function DoctorsPage() {
 
             {/* Modal Body */}
             <div style={{ padding: '2rem' }}>
-              <div style={{ display: 'flex', gap: '1.5rem', alignItems: 'center', marginBottom: '1.5rem' }}>
-                <img
-                  src={selectedDoctorModal.imageUrl || selectedDoctorModal.image_url}
-                  alt={selectedDoctorModal.fullName}
-                  style={{ width: '100px', height: '100px', borderRadius: '50%', objectFit: 'cover', border: '3px solid #00d4b2' }}
-                />
+              <div style={{ display: 'flex', gap: '1.5rem', alignItems: 'center', marginBottom: '1.5rem', flexWrap: 'wrap' }}>
+                {(selectedDoctorModal.imageUrl || selectedDoctorModal.image_url) ? (
+                  <img
+                    src={selectedDoctorModal.imageUrl || selectedDoctorModal.image_url}
+                    alt={selectedDoctorModal.fullName}
+                    style={{ width: '96px', height: '96px', borderRadius: '50%', objectFit: 'cover', objectPosition: 'top center', border: '3px solid #00d4b2', flexShrink: 0 }}
+                  />
+                ) : (
+                  <div
+                    style={{
+                      width: '96px',
+                      height: '96px',
+                      borderRadius: '50%',
+                      backgroundColor: '#E2E8F0',
+                      color: '#475569',
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                      border: '3px solid #CBD5E1',
+                      flexShrink: 0
+                    }}
+                  >
+                    <Stethoscope size={36} />
+                  </div>
+                )}
                 <div>
                   <h4 style={{ margin: '0 0 4px 0', fontSize: '1.25rem', color: '#0a2540' }}>
                     {selectedDoctorModal.fullName}
@@ -577,7 +640,7 @@ export default function DoctorsPage() {
               </div>
 
               {/* Modal Actions */}
-              <div style={{ display: 'flex', gap: '1rem', justifyContent: 'flex-end', marginTop: '1.5rem' }}>
+              <div style={{ display: 'flex', gap: '1rem', justifyContent: 'flex-end', marginTop: '1.5rem', flexWrap: 'wrap' }}>
                 <button
                   type="button"
                   onClick={() => setSelectedDoctorModal(null)}
@@ -585,14 +648,21 @@ export default function DoctorsPage() {
                 >
                   Close
                 </button>
-                <Link
-                  to={`/book-appointment?doctorId=${selectedDoctorModal.id}`}
-                  className="btn btn-primary"
-                  onClick={() => setSelectedDoctorModal(null)}
-                >
-                  <Calendar size={16} style={{ marginRight: '6px' }} />
-                  Proceed to Book Appointment
-                </Link>
+                {(selectedDoctorModal.active !== false && selectedDoctorModal.is_active !== false) ? (
+                  <Link
+                    to={`/book-appointment?doctorId=${selectedDoctorModal.id}`}
+                    className="btn btn-primary"
+                    onClick={() => setSelectedDoctorModal(null)}
+                  >
+                    <Calendar size={16} style={{ marginRight: '6px' }} />
+                    Proceed to Book Appointment
+                  </Link>
+                ) : (
+                  <button type="button" disabled className="btn btn-disabled">
+                    <Clock size={16} style={{ marginRight: '6px' }} />
+                    Currently Unavailable
+                  </button>
+                )}
               </div>
             </div>
           </div>

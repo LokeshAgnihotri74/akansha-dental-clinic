@@ -3,8 +3,8 @@
   "doctors": [
     {
       "id": 1,
-      "name": "Dr. Akansha Sharma",
-      "fullName": "Dr. Akansha Sharma",
+      "name": "Dr. Akansha Mishra",
+      "fullName": "Dr. Akansha Mishra",
       "qualification": "BDS, MDS - Oral & Maxillofacial Implantology (Gold Medalist)",
       "specialization": "Senior Implantologist & Cosmetic Surgeon",
       "experienceYears": 14,
@@ -15,7 +15,7 @@
       "roomNo": "Executive Suite 101",
       "languages": "English, Hindi",
       "bio": "Specialist in immediate dental implants, full-arch restorations, and advanced bone grafting with over 14 years of surgical mastery.",
-      "detailedBio": "Dr. Akansha Sharma is the Chief Medical Director and Senior Implantologist at Akansha Dental Clinic. With over 14 years of clinical excellence and international fellowship in computer-guided implantology, she has successfully performed more than 4,500 dental implant surgeries and full-mouth rehabilitations. Her clinical practice focuses on immediate-load implants, sinus lifts, piezo-bone surgery, and smile redesigning. She believes in empathetic, evidence-based dentistry, ensuring that every patient receives minimally invasive surgical care within an ultra-sterile, Class-B autoclave operating room.",
+      "detailedBio": "Dr. Akansha Mishra is the Chief Medical Director and Senior Implantologist at Akansha Dental Clinic. With over 14 years of clinical excellence and international fellowship in computer-guided implantology, she has successfully performed more than 4,500 dental implant surgeries and full-mouth rehabilitations. Her clinical practice focuses on immediate-load implants, sinus lifts, piezo-bone surgery, and smile redesigning. She believes in empathetic, evidence-based dentistry, ensuring that every patient receives minimally invasive surgical care within an ultra-sterile, Class-B autoclave operating room.",
       "procedures": [
         "Immediate Dental Implants",
         "Full-Arch All-on-4 / All-on-6",
@@ -170,8 +170,8 @@
           "available": true
         }
       ],
-      "imageUrl": "https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&q=80&w=600",
-      "image_url": "https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&q=80&w=600",
+      "imageUrl": "/images/dr-akansha-mishra.jpg",
+      "image_url": "/images/dr-akansha-mishra.jpg",
       "is_active": true,
       "active": true,
       "email": "dr.akansha@akanshadental.com",
@@ -346,10 +346,10 @@
           "available": true
         }
       ],
-      "imageUrl": "https://images.unsplash.com/photo-1622253692010-333f2da6031d?auto=format&fit=crop&q=80&w=600",
-      "image_url": "https://images.unsplash.com/photo-1622253692010-333f2da6031d?auto=format&fit=crop&q=80&w=600",
-      "is_active": true,
-      "active": true,
+      "imageUrl": "",
+      "image_url": "",
+      "is_active": false,
+      "active": false,
       "email": "dr.rajesh@akanshadental.com",
       "phone": "+91 8130 406 405"
     },
@@ -522,10 +522,10 @@
           "available": true
         }
       ],
-      "imageUrl": "https://images.unsplash.com/photo-1594824813589-805f15905d4b?auto=format&fit=crop&q=80&w=600",
-      "image_url": "https://images.unsplash.com/photo-1594824813589-805f15905d4b?auto=format&fit=crop&q=80&w=600",
-      "is_active": true,
-      "active": true,
+      "imageUrl": "",
+      "image_url": "",
+      "is_active": false,
+      "active": false,
       "email": "dr.neha@akanshadental.com",
       "phone": "+91 8130 406 405"
     },
@@ -698,10 +698,10 @@
           "available": true
         }
       ],
-      "imageUrl": "https://images.unsplash.com/photo-1537368910025-700350fe46c7?auto=format&fit=crop&q=80&w=600",
-      "image_url": "https://images.unsplash.com/photo-1537368910025-700350fe46c7?auto=format&fit=crop&q=80&w=600",
-      "is_active": true,
-      "active": true,
+      "imageUrl": "",
+      "image_url": "",
+      "is_active": false,
+      "active": false,
       "email": "dr.amit@akanshadental.com",
       "phone": "+91 8130 406 405"
     }

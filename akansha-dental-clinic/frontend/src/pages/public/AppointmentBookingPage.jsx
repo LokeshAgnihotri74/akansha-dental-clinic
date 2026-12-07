@@ -30,10 +30,7 @@ const getTodayIST = () => {
 
 const DEFAULT_DOCTORS = [
   ANY_DOCTOR_OPTION,
-  { id: 1, fullName: 'Dr. Akansha Sharma', specialization: 'Senior Implantologist & Cosmetic Surgeon', consultationFee: 500 },
-  { id: 2, fullName: 'Dr. Rajesh Deshmukh', specialization: 'Chief Endodontist & Microscopic RCT', consultationFee: 400 },
-  { id: 3, fullName: 'Dr. Neha Kapoor', specialization: 'Chief Orthodontist & Clear Aligner Specialist', consultationFee: 450 },
-  { id: 4, fullName: 'Dr. Amit Patel', specialization: 'Periodontist & Gum Laser Surgeon', consultationFee: 350 }
+  { id: 1, fullName: 'Dr. Akansha Mishra', specialization: 'Senior Implantologist & Cosmetic Surgeon', consultationFee: 500 }
 ];
 
 const DEFAULT_SERVICES = [
@@ -355,12 +352,12 @@ export default function AppointmentBookingPage() {
   return (
     <div>
       {/* Banner */}
-      <section style={{ backgroundColor: 'var(--color-primary)', color: '#fff', padding: '3.5rem 0' }}>
+      <section className="public-page-hero" style={{ backgroundColor: 'var(--color-primary)', color: '#fff', padding: '3.5rem 0' }}>
         <div className="container" style={{ textAlign: 'center' }}>
           <span style={{ color: 'var(--color-accent)', fontWeight: 700, fontSize: '0.85rem', textTransform: 'uppercase', letterSpacing: '0.1em' }}>
             Online Booking System
           </span>
-          <h1 style={{ color: '#fff', fontSize: '2.75rem', margin: '0.5rem 0 0.75rem' }}>
+          <h1 className="public-page-title" style={{ color: '#fff', fontSize: '2.75rem', margin: '0.5rem 0 0.75rem' }}>
             Book Your Dental Visit
           </h1>
           <p style={{ maxWidth: '600px', margin: '0 auto', color: '#CBD5E1', fontSize: '1rem' }}>

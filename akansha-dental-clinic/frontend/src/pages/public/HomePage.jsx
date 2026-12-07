@@ -52,42 +52,14 @@ const DEFAULT_DOCTORS = [
   {
     id: 1,
     fullName: 'Dr. Akansha Mishra',
-    specialization: 'Chief Implantologist & Cosmetic Dentist',
-    qualification: 'BDS, MDS (Prosthodontics)',
-    experienceYears: 12,
-    consultationFee: 1000,
-    imageUrl: 'https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&q=80&w=600',
-    bio: 'Specializes in full-mouth rehabilitation, precision dental implants, and aesthetic smile design.'
-  },
-  {
-    id: 2,
-    fullName: 'Dr. Rajiv Mehta',
-    specialization: 'Senior Orthodontist',
-    qualification: 'BDS, MDS (Orthodontics)',
-    experienceYears: 10,
-    consultationFee: 1000,
-    imageUrl: 'https://images.unsplash.com/photo-1622253692010-333f2da6031d?auto=format&fit=crop&q=80&w=600',
-    bio: 'Expert in customized clear aligners, self-ligating braces, and complex bite corrections.'
-  },
-  {
-    id: 3,
-    fullName: 'Dr. Sneha Kulkarni',
-    specialization: 'Consultant Endodontist',
-    qualification: 'BDS, MDS (Conservative Dentistry)',
-    experienceYears: 8,
-    consultationFee: 1000,
-    imageUrl: 'https://images.unsplash.com/photo-1594824813589-805f15905d4b?auto=format&fit=crop&q=80&w=600',
-    bio: 'Pioneer in single-sitting microscopic root canal therapy and tooth preservation.'
-  },
-  {
-    id: 4,
-    fullName: 'Dr. Amitav Banerjee',
-    specialization: 'Pediatric Dental Specialist',
-    qualification: 'BDS, MDS (Pedodontics)',
-    experienceYears: 7,
-    consultationFee: 1000,
-    imageUrl: 'https://images.unsplash.com/photo-1537368910025-700350fe46c7?auto=format&fit=crop&q=80&w=600',
-    bio: 'Dedicated to child-friendly, anxiety-free preventative dental care and gentle treatments.'
+    specialization: 'Senior Implantologist & Cosmetic Surgeon',
+    qualification: 'BDS, MDS - Oral & Maxillofacial Implantology (Gold Medalist)',
+    experienceYears: 14,
+    consultationFee: 500,
+    imageUrl: '/images/dr-akansha-mishra.jpg',
+    bio: 'Specialist in immediate dental implants, full-arch restorations, and advanced bone grafting with over 14 years of surgical mastery.',
+    active: true,
+    is_active: true
   }
 ];
 
@@ -405,19 +377,26 @@ export default function HomePage() {
             <p>Our team comprises senior dental consultants, prosthodontists, and orthodontists who prioritize gentle care and long-term oral health.</p>
           </div>
 
-          <div className="grid-4 mobile-horizontal-row" role="region" aria-label="Meet our dental team" tabIndex={0}>
+          <div className={featuredDoctors.length === 1 ? 'doctor-single-showcase' : 'grid-4 mobile-horizontal-row'} role="region" aria-label="Meet our dental team" tabIndex={0}>
             {featuredDoctors.map((doc) => {
               const docName = doc.fullName || doc.name || 'Doctor';
               const docSpec = doc.specialization || 'Dental Specialist';
               const docQual = doc.qualification || 'BDS, MDS';
               const docExp = doc.experienceYears || doc.experience_years || 5;
               const docFee = doc.consultationFee !== undefined ? doc.consultationFee : (doc.consultation_fee || 500);
-              const docImg = doc.imageUrl || doc.image_url || 'https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&q=80&w=600';
+              const docImg = doc.imageUrl || doc.image_url || '';
 
               return (
                 <div key={doc.id} className="card doctor-card">
                   <div className="doctor-img-box">
-                    <img src={docImg} alt={docName} className="doctor-img" loading="lazy" />
+                    {docImg ? (
+                      <img src={docImg} alt={docName} className="doctor-img" style={{ objectPosition: 'top center' }} loading="lazy" />
+                    ) : (
+                      <div className="doctor-img-placeholder" aria-label={`${docName} photo unavailable`}>
+                        <User size={48} />
+                        <span>{docName}</span>
+                      </div>
+                    )}
                   </div>
                   <div className="doctor-info-box">
                     <div className="doctor-specialization">{docSpec}</div>

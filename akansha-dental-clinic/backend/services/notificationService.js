@@ -57,7 +57,7 @@ const getTransporter = () => {
 const generateBookingEmailHtml = (appt) => {
   const safeName = escapeHtml(appt.patient_name);
   const safeRef = escapeHtml(appt.booking_reference);
-  const safeDoctor = escapeHtml(appt.doctor_name || 'Dr. Akansha Sharma');
+  const safeDoctor = escapeHtml(appt.doctor_name || 'Dr. Akansha Mishra');
   const safeService = escapeHtml(appt.service_name);
   const safeDate = escapeHtml(appt.appointment_date);
   const safeSlot = escapeHtml(appt.time_slot);

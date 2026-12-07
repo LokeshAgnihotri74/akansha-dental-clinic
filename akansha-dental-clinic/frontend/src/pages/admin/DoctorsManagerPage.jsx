@@ -76,7 +76,7 @@ export default function DoctorsManagerPage() {
       consultationFee: 1000,
       email: '',
       phone: '+91 9399354201',
-      imageUrl: 'https://images.unsplash.com/photo-1622253692010-333f2da6031d?auto=format&fit=crop&q=80&w=600',
+      imageUrl: '',
       bio: '',
       active: true,
     });
@@ -230,16 +230,52 @@ export default function DoctorsManagerPage() {
               }}
             >
               <div style={{ display: 'flex', padding: '1.25rem', gap: '1rem', borderBottom: '1px solid #F1F5F9' }}>
-                <img
-                  src={doc.imageUrl || 'https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&q=80&w=600'}
-                  alt={doc.fullName}
-                  style={{ width: '70px', height: '70px', borderRadius: '10px', objectFit: 'cover', flexShrink: 0 }}
-                />
+                {doc.imageUrl ? (
+                  <img
+                    src={doc.imageUrl}
+                    alt={doc.fullName}
+                    style={{ width: '70px', height: '70px', borderRadius: '10px', objectFit: 'cover', objectPosition: 'top center', flexShrink: 0 }}
+                  />
+                ) : (
+                  <div
+                    style={{
+                      width: '70px',
+                      height: '70px',
+                      borderRadius: '10px',
+                      backgroundColor: '#F1F5F9',
+                      border: '1px solid #E2E8F0',
+                      color: '#64748B',
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                      flexShrink: 0,
+                      fontWeight: 800,
+                      fontSize: '0.95rem'
+                    }}
+                    title="No photo uploaded"
+                  >
+                    <UserCheck size={28} />
+                  </div>
+                )}
                 <div style={{ flex: 1, minWidth: 0 }}>
-                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: '0.5rem' }}>
                     <h3 style={{ fontSize: '1.05rem', fontWeight: 800, color: '#0A2540', margin: 0, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
                       {doc.fullName}
                     </h3>
+                    <span
+                      style={{
+                        fontSize: '0.68rem',
+                        fontWeight: 700,
+                        padding: '2px 8px',
+                        borderRadius: '999px',
+                        flexShrink: 0,
+                        backgroundColor: doc.active ? '#DCFCE7' : '#F1F5F9',
+                        color: doc.active ? '#166534' : '#64748B',
+                        border: `1px solid ${doc.active ? '#BBF7D0' : '#CBD5E1'}`
+                      }}
+                    >
+                      {doc.active ? 'Available' : 'Unavailable'}
+                    </span>
                   </div>
                   <div style={{ fontSize: '0.8rem', color: '#00BA9C', fontWeight: 600, margin: '2px 0 4px' }}>
                     {doc.specialization}

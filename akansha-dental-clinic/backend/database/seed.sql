@@ -16,13 +16,13 @@ ON DUPLICATE KEY UPDATE name=name;
 -- (ADMIN_INITIAL_EMAIL and ADMIN_INITIAL_PASSWORD) upon first startup.
 -- No static password hashes are stored in seed SQL files for zero-trust security compliance.
 
--- 3. Insert Doctors
-INSERT INTO doctors (id, name, qualification, specialization, experience_years, consultation_fee, bio, is_active) VALUES
-  (1, 'Dr. Akansha Sharma', 'BDS, MDS - Oral & Maxillofacial Implantology', 'Senior Implantologist & Cosmetic Surgeon', 14, 500.00, 'Specialist in immediate dental implants, full-arch restorations, and advanced bone grafting with over 14 years of surgical mastery.', TRUE),
-  (2, 'Dr. Rajesh Deshmukh', 'BDS, MDS - Endodontics & Conservative Dentistry', 'Chief Endodontist & Microscopic RCT', 12, 400.00, 'Expert in painless single-sitting root canal treatments, smile redesigns, and tooth-colored composite restorations.', TRUE),
-  (3, 'Dr. Neha Kapoor', 'BDS, MDS - Orthodontics & Dentofacial Orthopedics', 'Chief Orthodontist & Clear Aligner Specialist', 9, 450.00, 'Certified invisalign and self-ligating braces specialist transforming patient smiles with discreet modern aligners.', TRUE),
-  (4, 'Dr. Amit Patel', 'BDS, MDS - Periodontics & Oral Implantology', 'Periodontist & Gum Laser Surgeon', 10, 350.00, 'Laser gum surgery, dental bone regeneration, deep periodontal therapy, and aesthetic crown lengthening.', TRUE)
-ON DUPLICATE KEY UPDATE name=VALUES(name);
+-- 3. Insert Doctors (Only Dr. Akansha Mishra active initially; others can be activated by Admin)
+INSERT INTO doctors (id, name, qualification, specialization, experience_years, consultation_fee, bio, image_url, is_active) VALUES
+  (1, 'Dr. Akansha Mishra', 'BDS, MDS - Oral & Maxillofacial Implantology', 'Senior Implantologist & Cosmetic Surgeon', 14, 500.00, 'Specialist in immediate dental implants, full-arch restorations, and advanced bone grafting with over 14 years of surgical mastery.', '/images/dr-akansha-mishra.jpg', TRUE),
+  (2, 'Dr. Rajesh Deshmukh', 'BDS, MDS - Endodontics & Conservative Dentistry', 'Chief Endodontist & Microscopic RCT', 12, 400.00, 'Expert in painless single-sitting root canal treatments, smile redesigns, and tooth-colored composite restorations.', NULL, FALSE),
+  (3, 'Dr. Neha Kapoor', 'BDS, MDS - Orthodontics & Dentofacial Orthopedics', 'Chief Orthodontist & Clear Aligner Specialist', 9, 450.00, 'Certified invisalign and self-ligating braces specialist transforming patient smiles with discreet modern aligners.', NULL, FALSE),
+  (4, 'Dr. Amit Patel', 'BDS, MDS - Periodontics & Oral Implantology', 'Periodontist & Gum Laser Surgeon', 10, 350.00, 'Laser gum surgery, dental bone regeneration, deep periodontal therapy, and aesthetic crown lengthening.', NULL, FALSE)
+ON DUPLICATE KEY UPDATE name=VALUES(name), image_url=VALUES(image_url), is_active=VALUES(is_active);
 
 -- 4. Insert Doctor Schedules (OPD Duty Shifts: 10:00 - 13:30 & 17:00 - 20:30)
 INSERT INTO doctor_schedules (doctor_id, day_of_week, start_time, end_time, is_available) VALUES

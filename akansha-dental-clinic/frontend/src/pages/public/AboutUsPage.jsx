@@ -61,9 +61,9 @@ export default function AboutUsPage() {
 
             <div>
               <img
-                src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&q=80&w=900"
+                src="/images/dr-akansha-mishra.jpg"
                 alt="Dr. Akansha Mishra - Chief Dental Surgeon & Implantologist"
-                style={{ width: '100%', height: '480px', objectFit: 'cover', borderRadius: 'var(--radius-lg)', boxShadow: 'var(--shadow-xl)', border: '4px solid #fff' }}
+                style={{ width: '100%', height: '480px', objectFit: 'cover', objectPosition: 'top center', borderRadius: 'var(--radius-lg)', boxShadow: 'var(--shadow-xl)', border: '4px solid #fff' }}
                 loading="lazy"
               />
             </div>

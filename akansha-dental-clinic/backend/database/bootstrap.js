@@ -70,7 +70,7 @@ async function bootstrapDatabase(connection) {
         await connection.query(
           `INSERT INTO admins (full_name, username, email, password_hash, phone, role, is_active)
            VALUES (?, ?, ?, ?, ?, 'SUPER_ADMIN', TRUE)`,
-          ['Dr. Akansha Sharma (Chief Director)', email, email, hash, '+91 8130 406 405']
+          ['Dr. Akansha Mishra (Chief Director)', email, email, hash, '+91 8130 406 405']
         );
       } else if (process.env.ADMIN_INITIAL_PASSWORD) {
         console.log(`🛡️ [DB Bootstrap] Syncing Super Admin credentials from environment variables (${email})...`);

@@ -13,10 +13,10 @@ const normalizeDoctor = (d) => ({
   consultation_fee: d.consultation_fee !== undefined ? d.consultation_fee : (d.consultationFee || 500),
   consultationFee: d.consultationFee !== undefined ? d.consultationFee : (d.consultation_fee || 500),
   bio: d.bio || 'Compassionate oral healthcare specialist dedicated to clinical excellence.',
-  image_url: d.image_url || d.imageUrl || 'https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&q=80&w=600',
-  imageUrl: d.imageUrl || d.image_url || 'https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&q=80&w=600',
-  is_active: d.is_active !== undefined ? d.is_active : (d.active !== undefined ? d.active : true),
-  active: d.active !== undefined ? d.active : (d.is_active !== undefined ? d.is_active : true),
+  image_url: d.image_url || d.imageUrl || '',
+  imageUrl: d.imageUrl || d.image_url || '',
+  is_active: d.is_active !== undefined ? Boolean(d.is_active) : (d.active !== undefined ? Boolean(d.active) : true),
+  active: d.active !== undefined ? Boolean(d.active) : (d.is_active !== undefined ? Boolean(d.is_active) : true),
   email: d.email || `doctor${d.id}@akanshadental.com`,
   phone: d.phone || '+91 8130 406 405',
   schedules: d.schedules || []
@@ -131,7 +131,7 @@ const createDoctor = async (req, res, next) => {
 
     const exp = parseInt(experienceYears || experience_years || 5, 10);
     const fee = parseFloat(consultationFee !== undefined ? consultationFee : (consultation_fee || 500));
-    const img = imageUrl || image_url || 'https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&q=80&w=600';
+    const img = imageUrl || image_url || null;
 
     // 1. Authoritative MySQL Insert
     if (getIsDbConnected()) {
@@ -284,9 +284,16 @@ const getSchedules = async (req, res, next) => {
 const toggleStatus = async (req, res, next) => {
   try {
     const id = parseInt(req.params.id, 10);
+    const hasExplicitActive = req.query.active === 'true' || req.query.active === 'false';
+    const nextActive = req.query.active === 'true';
+
     if (getIsDbConnected()) {
       try {
-        await query('UPDATE doctors SET is_active = NOT is_active WHERE id = ?', [id]);
+        if (hasExplicitActive) {
+          await query('UPDATE doctors SET is_active = ? WHERE id = ?', [nextActive, id]);
+        } else {
+          await query('UPDATE doctors SET is_active = NOT is_active WHERE id = ?', [id]);
+        }
         const rows = await query('SELECT * FROM doctors WHERE id = ?', [id]);
         return success(res, normalizeDoctor(rows[0]), 'Doctor status toggled in MySQL.');
       } catch (dbErr) {
@@ -296,7 +303,7 @@ const toggleStatus = async (req, res, next) => {
     const store = getStore();
     const doc = store.doctors.find(d => d.id === id);
     if (!doc) return error(res, `Doctor #${id} not found`, 404);
-    doc.is_active = !doc.is_active;
+    doc.is_active = hasExplicitActive ? nextActive : !doc.is_active;
     doc.active = doc.is_active;
     saveStore();
     return success(res, normalizeDoctor(doc), 'Doctor status toggled.');
