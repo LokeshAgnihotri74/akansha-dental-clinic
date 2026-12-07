@@ -17,7 +17,7 @@ const HERO_BG_TEMPLATES = [
   {
     id: 'guided-implants',
     badge: 'Immediate Dental Implants',
-    caption: 'Minimally Invasive Restoration',
+    caption: 'Natural Zirconia Crowns',
     imageUrl: 'https://images.unsplash.com/photo-1576765608535-5f04d1e3f289?auto=format&fit=crop&q=80&w=1000',
     accent: '#0E9F6E'
   },
@@ -41,6 +41,27 @@ const HERO_BG_TEMPLATES = [
     caption: 'Hospital-Grade Hygiene',
     imageUrl: 'https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&q=80&w=1000',
     accent: '#00D4B2'
+  },
+  {
+    id: 'laser-whitening',
+    badge: 'Laser Teeth Whitening',
+    caption: '45-Min Brightening',
+    imageUrl: 'https://images.unsplash.com/photo-1607613009820-a29f7bb81c04?auto=format&fit=crop&q=80&w=1000',
+    accent: '#10B981'
+  },
+  {
+    id: 'ultrasonic-scaling',
+    badge: 'Ultrasonic Gum Care',
+    caption: 'Pain-Free Polishing',
+    imageUrl: 'https://images.unsplash.com/photo-1584515979956-d9f6e5d09982?auto=format&fit=crop&q=80&w=1000',
+    accent: '#06B6D4'
+  },
+  {
+    id: 'pediatric-care',
+    badge: 'Kids Gentle Dentistry',
+    caption: 'Anxiety-Free Checkups',
+    imageUrl: 'https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?auto=format&fit=crop&q=80&w=1000',
+    accent: '#14B8A6'
   }
 ];
 
@@ -243,7 +264,7 @@ export default function HomePage() {
         <div className="container">
           <div className="hero-grid">
             <div className="hero-text-content hero-animated-box">
-              {/* Rotating Background Dental Templates */}
+              {/* Rotating, Popping, Jumping & Scrolling Dental Care Templates */}
               <div className="hero-bg-templates" aria-hidden="true">
                 {HERO_BG_TEMPLATES.map((tpl, idx) => (
                   <div
@@ -253,6 +274,57 @@ export default function HomePage() {
                   />
                 ))}
                 <div className="hero-bg-scrim" />
+
+                {/* Top Scrolling Dental Care Mini-Templates Track */}
+                <div className="hero-bg-marquee hero-bg-marquee-top">
+                  <div className="hero-bg-marquee-track">
+                    {[...HERO_BG_TEMPLATES, ...HERO_BG_TEMPLATES].map((tpl, idx) => (
+                      <div key={`top-${tpl.id}-${idx}`} className="hero-mini-tpl-card">
+                        <img src={tpl.imageUrl} alt="" loading="lazy" />
+                        <div className="hero-mini-tpl-text">
+                          <span className="hero-mini-tpl-dot" style={{ backgroundColor: tpl.accent }} />
+                          <strong>{tpl.badge}</strong>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+
+                {/* Bottom Reverse-Scrolling Dental Care Mini-Templates Track */}
+                <div className="hero-bg-marquee hero-bg-marquee-bottom">
+                  <div className="hero-bg-marquee-track hero-bg-marquee-reverse">
+                    {[...HERO_BG_TEMPLATES.slice().reverse(), ...HERO_BG_TEMPLATES.slice().reverse()].map((tpl, idx) => (
+                      <div key={`bot-${tpl.id}-${idx}`} className="hero-mini-tpl-card">
+                        <img src={tpl.imageUrl} alt="" loading="lazy" />
+                        <div className="hero-mini-tpl-text">
+                          <span className="hero-mini-tpl-dot" style={{ backgroundColor: tpl.accent }} />
+                          <strong>{tpl.caption}</strong>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+
+                {/* Pop-Up, Jump & Pop-Out Floating Dental Spotlight Cards */}
+                <div key={`pop-left-${activeHeroTpl}`} className="hero-popup-card hero-popup-card-left">
+                  <img src={HERO_BG_TEMPLATES[activeHeroTpl].imageUrl} alt="" />
+                  <div>
+                    <span>{HERO_BG_TEMPLATES[activeHeroTpl].badge}</span>
+                    <small>{HERO_BG_TEMPLATES[activeHeroTpl].caption}</small>
+                  </div>
+                </div>
+
+                <div
+                  key={`pop-right-${(activeHeroTpl + 3) % HERO_BG_TEMPLATES.length}`}
+                  className="hero-popup-card hero-popup-card-right"
+                >
+                  <img src={HERO_BG_TEMPLATES[(activeHeroTpl + 3) % HERO_BG_TEMPLATES.length].imageUrl} alt="" />
+                  <div>
+                    <span>{HERO_BG_TEMPLATES[(activeHeroTpl + 3) % HERO_BG_TEMPLATES.length].badge}</span>
+                    <small>{HERO_BG_TEMPLATES[(activeHeroTpl + 3) % HERO_BG_TEMPLATES.length].caption}</small>
+                  </div>
+                </div>
+
                 <div className="hero-bg-orb hero-bg-orb-1" />
                 <div className="hero-bg-orb hero-bg-orb-2" />
               </div>
