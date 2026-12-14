@@ -370,6 +370,26 @@ export default function Hero3DSceneLayer({ pointerRef, variant = 'hero-tooth' })
           );
         }
         drawParticles(elapsed, px, py, '147, 197, 253');
+      } else if (variant === 'treatments-cube') {
+        // Variant (Home Specialized Treatments): Dual Rotating 3D Prism Diamonds + Cross Orbital Tracks
+        const cx = width * 0.84 + px * 16;
+        const cy = height * 0.28 + py * 12;
+        const scale = minDim * 0.20;
+        const prismVerts = [
+          [0, -1.3, 0], [0.95, -0.45, 0.95], [0.95, -0.45, -0.95], [-0.95, -0.45, -0.95], [-0.95, -0.45, 0.95],
+          [0.95, 0.45, 0.95], [0.95, 0.45, -0.95], [-0.95, 0.45, -0.95], [-0.95, 0.45, 0.95], [0, 1.3, 0]
+        ];
+        const prismEdges = [
+          [0, 1], [0, 2], [0, 3], [0, 4],
+          [1, 2], [2, 3], [3, 4], [4, 1],
+          [1, 5], [2, 6], [3, 7], [4, 8],
+          [5, 6], [6, 7], [7, 8], [8, 5],
+          [9, 5], [9, 6], [9, 7], [9, 8]
+        ];
+        drawPolyhedron(prismVerts, prismEdges, cx, cy, scale, elapsed * 0.38 - py * 0.3, elapsed * 0.62 + px * 0.4, 0.25, '56, 242, 209', 1.35);
+        drawRing3D(cx, cy, scale, 1.7, 1.25 - py * 0.2, elapsed * 0.35, -0.4, -elapsed * 0.9, 'rgba(255, 255, 255, 0.4)', 1.25);
+        drawRing3D(cx, cy, scale, 1.45, -0.85 + py * 0.2, -elapsed * 0.3, 0.65, elapsed * 0.8, 'rgba(56, 242, 209, 0.46)', 1.35);
+        drawParticles(elapsed, px, py, '167, 243, 208');
       } else if (variant === 'scanner-grid') {
         // Modal Variant A: 3D Sweeping Volumetric Scan Plane & Ribbed Arcs
         const cx = width * 0.72 + px * 14;

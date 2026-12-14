@@ -423,81 +423,88 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 3. Featured Dental Services (Optimized Compact Spacing) */}
+      {/* 3. Featured Dental Services (With Unique 3D Faceted Prism Animation Background) */}
       <section className="section-padding" style={{ backgroundColor: '#FAFBFB', paddingTop: '2.25rem', paddingBottom: '2.25rem' }}>
         <div className="container">
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', marginBottom: '1.75rem', flexWrap: 'wrap', gap: '1rem' }}>
-            <div>
-              <span className="section-tag">Comprehensive Care</span>
-              <h2 className="section-title" style={{ marginBottom: 0 }}>Specialized Treatments</h2>
-            </div>
-            <Link to="/services" className="btn-view-all-green" title="Explore all dental treatments">
-              <span>View All Treatments</span>
-              <ArrowRight size={17} />
-            </Link>
-          </div>
-
-          <div className="grid-3 mobile-horizontal-row" role="region" aria-label="Specialized dental treatments" tabIndex={0}>
-            {featuredServices.map((service, index) => {
-              const serviceImg = getTreatmentImage(service, index);
-              return (
-              <div
-                key={service.id}
-                className="service-image-card"
-                style={{
-                  backgroundImage: `linear-gradient(rgba(255, 255, 255, 0.93), rgba(255, 255, 255, 0.97)), url(${serviceImg})`,
-                  backgroundSize: 'cover',
-                  backgroundPosition: 'center',
-                  backgroundRepeat: 'no-repeat'
-                }}
-              >
-                <div className="service-card-media">
-                  <img
-                    src={serviceImg}
-                    alt={service.name}
-                    className="service-card-img"
-                    loading="lazy"
-                  />
-                </div>
-                <div className="service-card-body">
-                  <div className="service-card-num">
-                    {String(index + 1).padStart(2, '0')}
-                  </div>
-                  <h3 className="service-card-title">{service.name}</h3>
-                  <p className="service-card-desc">{service.description}</p>
-                  <div className="service-card-footer">
-                    <div className="service-price-block">
-                      <span className="service-price-label">STARTS FROM*</span>
-                      <span className="service-price-value">
-                        ₹{service.price?.toLocaleString('en-IN')}
-                      </span>
-                    </div>
-                    <Link
-                      to={`/book-appointment?serviceId=${service.id}`}
-                      className="btn-book-treatment"
-                      title={`Book ${service.name} appointment`}
-                    >
-                      <Calendar size={15} />
-                      <span>Book Appointment</span>
-                    </Link>
-                  </div>
-                </div>
+          <Clinic3DBox
+            imageUrl="/images/hero/hero-tpl-4.jpg"
+            canvasVariant="treatments-cube"
+            motionVariant="spiral"
+            className="treatments-3d-box"
+          >
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', marginBottom: '1.75rem', flexWrap: 'wrap', gap: '1rem' }}>
+              <div>
+                <span className="section-tag">Comprehensive Care</span>
+                <h2 className="section-title" style={{ marginBottom: 0 }}>Specialized Treatments</h2>
               </div>
-              );
-            })}
-          </div>
+              <Link to="/services" className="btn-view-all-green" title="Explore all dental treatments">
+                <span>View All Treatments</span>
+                <ArrowRight size={17} />
+              </Link>
+            </div>
 
-          <div style={{ marginTop: '1.75rem', textAlign: 'center' }}>
-            <Link
-              to="/services"
-              className="btn-view-all-green"
-              style={{ padding: '0.8rem 2rem', fontSize: '0.96rem' }}
-              title="View all 12 specialized dental treatments"
-            >
-              <span>Explore All 12 Dental Specializations</span>
-              <ArrowRight size={18} />
-            </Link>
-          </div>
+            <div className="grid-3 mobile-horizontal-row" role="region" aria-label="Specialized dental treatments" tabIndex={0}>
+              {featuredServices.map((service, index) => {
+                const serviceImg = getTreatmentImage(service, index);
+                return (
+                <div
+                  key={service.id}
+                  className="service-image-card"
+                  style={{
+                    backgroundImage: `linear-gradient(rgba(255, 255, 255, 0.93), rgba(255, 255, 255, 0.97)), url(${serviceImg})`,
+                    backgroundSize: 'cover',
+                    backgroundPosition: 'center',
+                    backgroundRepeat: 'no-repeat'
+                  }}
+                >
+                  <div className="service-card-media">
+                    <img
+                      src={serviceImg}
+                      alt={service.name}
+                      className="service-card-img"
+                      loading="lazy"
+                    />
+                  </div>
+                  <div className="service-card-body">
+                    <div className="service-card-num">
+                      {String(index + 1).padStart(2, '0')}
+                    </div>
+                    <h3 className="service-card-title">{service.name}</h3>
+                    <p className="service-card-desc">{service.description}</p>
+                    <div className="service-card-footer">
+                      <div className="service-price-block">
+                        <span className="service-price-label">STARTS FROM*</span>
+                        <span className="service-price-value">
+                          ₹{service.price?.toLocaleString('en-IN')}
+                        </span>
+                      </div>
+                      <Link
+                        to={`/book-appointment?serviceId=${service.id}`}
+                        className="btn-book-treatment"
+                        title={`Book ${service.name} appointment`}
+                      >
+                        <Calendar size={15} />
+                        <span>Book Appointment</span>
+                      </Link>
+                    </div>
+                  </div>
+                </div>
+                );
+              })}
+            </div>
+
+            <div style={{ marginTop: '1.75rem', textAlign: 'center' }}>
+              <Link
+                to="/services"
+                className="btn-view-all-green"
+                style={{ padding: '0.8rem 2rem', fontSize: '0.96rem' }}
+                title="View all 12 specialized dental treatments"
+              >
+                <span>Explore All 12 Dental Specializations</span>
+                <ArrowRight size={18} />
+              </Link>
+            </div>
+          </Clinic3DBox>
         </div>
       </section>
 
@@ -857,21 +864,21 @@ export default function HomePage() {
               </div>
 
               <div className="excellence-modal-footer">
-                <Link
-                  to="/book-appointment"
-                  className="btn btn-accent"
-                  onClick={() => setActiveExcellence(null)}
-                >
-                  <Calendar size={17} />
-                  <span>Book Consultation</span>
-                </Link>
                 <button
                   type="button"
-                  className="btn btn-outline"
+                  className="btn btn-outline excellence-modal-btn"
                   onClick={() => setActiveExcellence(null)}
                 >
                   Close Window
                 </button>
+                <Link
+                  to="/book-appointment"
+                  className="btn btn-accent excellence-modal-btn"
+                  onClick={() => setActiveExcellence(null)}
+                >
+                  <Calendar size={15} />
+                  <span>Book Consultation</span>
+                </Link>
               </div>
             </Clinic3DBox>
           </div>

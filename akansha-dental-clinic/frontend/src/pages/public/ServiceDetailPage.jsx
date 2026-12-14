@@ -3,6 +3,28 @@ import { useParams, Link } from 'react-router-dom';
 import { Calendar, Clock, ArrowLeft, CheckCircle2, ShieldCheck, HelpCircle } from 'lucide-react';
 import catalogService from '../../services/catalogService';
 import Spinner from '../../components/Spinner';
+import Clinic3DBox from '../../components/Clinic3DBox';
+import { getTreatmentImage } from '../../utils/treatmentImages';
+
+function getTreatment3DConfig(service) {
+  const txt = `${service?.name || ''} ${service?.category || ''}`.toLowerCase();
+  if (txt.includes('implant') || txt.includes('surgery') || txt.includes('extraction') || txt.includes('removal')) {
+    return { canvasVariant: 'implant-spiral', motionVariant: 'dolly' };
+  }
+  if (txt.includes('aligner') || txt.includes('brace') || txt.includes('smile') || txt.includes('cosmetic') || txt.includes('veneer') || txt.includes('whitening')) {
+    return { canvasVariant: 'smile-arc', motionVariant: 'sweep' };
+  }
+  if (txt.includes('root canal') || txt.includes('endodontic') || txt.includes('laser')) {
+    return { canvasVariant: 'laser-pulse', motionVariant: 'float-zoom' };
+  }
+  if (txt.includes('scan') || txt.includes('3d') || txt.includes('diagnostic') || txt.includes('crown') || txt.includes('bridge')) {
+    return { canvasVariant: 'scanner-grid', motionVariant: 'tilt-wave' };
+  }
+  if (txt.includes('cleaning') || txt.includes('scaling') || txt.includes('preventive') || txt.includes('pediatric')) {
+    return { canvasVariant: 'air-vortex', motionVariant: 'vortex' };
+  }
+  return { canvasVariant: 'chrono-rings', motionVariant: 'spiral' };
+}
 
 export default function ServiceDetailPage() {
   const { id } = useParams();
@@ -63,10 +85,20 @@ export default function ServiceDetailPage() {
         </div>
       </section>
 
-      {/* Main Details */}
+      {/* Main Details with Treatment-Specific 3D Animation Background */}
       <section className="section-padding">
         <div className="container">
-          <div className="service-detail-grid" style={{ display: 'grid', gridTemplateColumns: '1.6fr 1fr', gap: '3rem', alignItems: 'flex-start' }}>
+          {(() => {
+            const { canvasVariant, motionVariant } = getTreatment3DConfig(service);
+            const treatmentBg = getTreatmentImage(service, Number(id) || 0);
+            return (
+              <Clinic3DBox
+                imageUrl={treatmentBg}
+                canvasVariant={canvasVariant}
+                motionVariant={motionVariant}
+                className="service-detail-3d-box"
+              >
+                <div className="service-detail-grid" style={{ display: 'grid', gridTemplateColumns: '1.6fr 1fr', gap: '3rem', alignItems: 'flex-start' }}>
             {/* Left Content */}
             <div>
               <h2 style={{ fontSize: '1.75rem', marginBottom: '1rem' }}>Treatment Overview</h2>
@@ -180,7 +212,10 @@ export default function ServiceDetailPage() {
                 <span>Zero pre-payment required to book</span>
               </div>
             </div>
-          </div>
+                </div>
+              </Clinic3DBox>
+            );
+          })()}
         </div>
       </section>
     </div>

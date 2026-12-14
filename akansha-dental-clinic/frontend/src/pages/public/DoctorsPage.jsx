@@ -12,11 +12,12 @@ import {
   X,
   FileText,
   UserCheck,
-  Shield
+  Shield,
+  ChevronDown,
+  ChevronUp
 } from 'lucide-react';
 import doctorService from '../../services/doctorService';
 import Spinner from '../../components/Spinner';
-import Clinic3DBox from '../../components/Clinic3DBox';
 
 const DEFAULT_DOCTORS = [
   {
@@ -222,7 +223,12 @@ export default function DoctorsPage() {
   const [doctors, setDoctors] = useState(DEFAULT_DOCTORS);
   const [loading, setLoading] = useState(false);
   const [selectedDoctorModal, setSelectedDoctorModal] = useState(null);
+  const [expandedSchedules, setExpandedSchedules] = useState({});
   const location = useLocation();
+
+  const toggleSchedule = (docId) => {
+    setExpandedSchedules((prev) => ({ ...prev, [docId]: !prev[docId] }));
+  };
 
   useEffect(() => {
     async function fetchDoctors() {
@@ -275,19 +281,13 @@ export default function DoctorsPage() {
         </div>
       </section>
 
-      {/* Main Directory with Unique 3D Gyroscope Studio Background */}
+      {/* Main Directory */}
       <section className="section-padding" style={{ backgroundColor: '#f8fafc' }}>
         <div className="container">
-          <Clinic3DBox
-            imageUrl="/images/about/digital-opg-radiography.jpg"
-            canvasVariant="doctors-atom"
-            motionVariant="gyro"
-            className="doctors-page-3d-box"
-          >
-            {loading ? (
-              <Spinner message="Loading dental specialist profiles & clinical schedules..." />
-            ) : (
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '3rem' }}>
+          {loading ? (
+            <Spinner message="Loading dental specialist profiles & clinical schedules..." />
+          ) : (
+            <div className="doctors-directory-list">
               {doctors && doctors.filter(Boolean).map((doctor) => {
                 const docName = String(doctor?.fullName || doctor?.name || 'Doctor');
                 const docSpecialization = doctor?.specialization || 'Dental Specialist';
@@ -303,6 +303,7 @@ export default function DoctorsPage() {
                 const proceduresList = doctor?.procedures || ['Dental Consultation', 'Preventative Care', 'Oral Examination', 'Aesthetic Smile Design'];
                 const weeklySchedule = getWeeklySchedule(doctor);
                 const scheduleText = doctor?.scheduleText;
+                const isScheduleOpen = Boolean(expandedSchedules[doctor.id]);
 
                 return (
                   <div
@@ -311,7 +312,7 @@ export default function DoctorsPage() {
                     className={`card doctor-profile-card ${isDoctorAvailable ? '' : 'doctor-profile-unavailable'}`}
                   >
                     {/* Doctor Image and Quick Badges */}
-                    <div>
+                    <div className="doctor-media-column">
                       <div className="doctor-profile-image">
                         {docImg ? (
                           <img
@@ -322,87 +323,65 @@ export default function DoctorsPage() {
                           />
                         ) : (
                           <div className="doctor-avatar-placeholder" aria-label={`${docName} photo not uploaded`}>
-                            <Stethoscope size={44} />
+                            <Stethoscope size={36} />
                             <span>{docName}</span>
-                            <small>{isDoctorAvailable ? 'Clinic Specialist' : 'Currently Unavailable'}</small>
+                            <small>{isDoctorAvailable ? 'Clinic Specialist' : 'Unavailable'}</small>
                           </div>
                         )}
                       </div>
 
                       <div
-                        style={{
-                          backgroundColor: isDoctorAvailable ? '#f0fdf4' : '#f1f5f9',
-                          border: `1px solid ${isDoctorAvailable ? '#bbf7d0' : '#cbd5e1'}`,
-                          borderRadius: '8px',
-                          padding: '0.75rem',
-                          textAlign: 'center'
-                        }}
+                        className={`doctor-availability-chip ${isDoctorAvailable ? 'is-available' : 'is-unavailable'}`}
                       >
-                        <div style={{ fontSize: '0.8rem', fontWeight: 700, color: isDoctorAvailable ? '#166534' : '#475569', textTransform: 'uppercase' }}>
+                        <div className="doctor-avail-title">
                           {isDoctorAvailable ? 'Available for OPD' : 'Currently Unavailable'}
                         </div>
-                        <div style={{ fontSize: '0.75rem', color: isDoctorAvailable ? '#15803d' : '#64748b', marginTop: '2px' }}>
-                          {isDoctorAvailable ? `${docExp}+ Years Clinical Mastery` : 'Will be enabled by Clinic Admin'}
+                        <div className="doctor-avail-sub">
+                          {isDoctorAvailable ? `${docExp}+ Yrs Clinical Mastery` : 'Will be enabled by Clinic Admin'}
                         </div>
                       </div>
                     </div>
 
                     {/* Detailed Doctor Information */}
                     <div className="doctor-profile-content">
-                      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: '1rem', marginBottom: '1rem' }}>
-                        <div>
-                          <span style={{ fontSize: '0.85rem', fontWeight: 800, color: 'var(--color-accent-hover)', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
+                      <div className="doctor-header-bar">
+                        <div className="doctor-header-info">
+                          <span className="doctor-spec-label">
                             {docSpecialization}
                           </span>
-                          <h2 style={{ fontSize: '2rem', color: 'var(--color-primary)', margin: '0.25rem 0' }}>{docName}</h2>
-                          <div style={{ color: 'var(--color-text-muted)', fontSize: '0.95rem', fontWeight: 600 }}>
+                          <h2>{docName}</h2>
+                          <div className="doctor-qual-line">
                             {docQual} • {department}
                           </div>
-                          <div style={{ fontSize: '0.85rem', color: '#64748b', marginTop: '4px' }}>
+                          <div className="doctor-location-line">
                             <MapPin size={13} style={{ display: 'inline', marginRight: '4px', verticalAlign: '-1px' }} />
-                            {roomNo} • Spoken: {doctor.languages || 'English, Hindi'}
+                            {roomNo} • {doctor.languages || 'English, Hindi'}
                           </div>
                         </div>
 
-                        <div style={{ textAlign: 'right', backgroundColor: '#f8fafc', padding: '0.75rem 1.25rem', borderRadius: '10px', border: '1px solid #e2e8f0' }}>
-                          <div style={{ fontSize: '1.6rem', fontWeight: 800, color: 'var(--color-primary)' }}>₹{docFee}</div>
-                          <span style={{ fontSize: '0.75rem', fontWeight: 600, color: 'var(--color-text-muted)' }}>OPD Consultation Fee</span>
+                        <div className="doctor-fee-badge">
+                          <div className="doctor-fee-amount">₹{docFee}</div>
+                          <span>OPD Consultation</span>
                         </div>
                       </div>
 
                       {/* Detailed Paragraph Form Description */}
-                      <div className="doctor-clinical-background" style={{ marginBottom: '1.5rem', backgroundColor: '#fbfcfd', borderLeft: '4px solid #00d4b2', padding: '1.25rem', borderRadius: '0 8px 8px 0' }}>
-                        <h4 style={{ fontSize: '0.92rem', color: '#0a2540', marginBottom: '0.5rem', fontWeight: 700, display: 'flex', alignItems: 'center', gap: '6px' }}>
+                      <div className="doctor-clinical-background">
+                        <h4>
                           <FileText size={15} color="#00875a" />
-                          Clinical Background & Medical Profile:
+                          Clinical Background & Profile:
                         </h4>
-                        <p style={{ color: '#334155', lineHeight: 1.75, fontSize: '0.95rem', margin: 0 }}>
-                          {fullBioParagraph}
-                        </p>
+                        <p>{fullBioParagraph}</p>
                       </div>
 
                       {/* Procedures Performed */}
-                      <div style={{ marginBottom: '1.5rem' }}>
-                        <div style={{ fontSize: '0.8rem', fontWeight: 700, color: '#475569', textTransform: 'uppercase', letterSpacing: '0.05em', marginBottom: '0.5rem' }}>
+                      <div className="doctor-procedures-block">
+                        <div className="doctor-procedures-label">
                           Key Clinical Procedures:
                         </div>
-                        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem' }}>
+                        <div className="doctor-procedures-list">
                           {proceduresList.map((proc, pIdx) => (
-                            <span
-                              key={pIdx}
-                              style={{
-                                fontSize: '0.8rem',
-                                backgroundColor: '#f1f5f9',
-                                color: '#1e293b',
-                                padding: '0.35rem 0.75rem',
-                                borderRadius: '20px',
-                                border: '1px solid #cbd5e1',
-                                fontWeight: 600,
-                                display: 'inline-flex',
-                                alignItems: 'center',
-                                gap: '5px'
-                              }}
-                            >
+                            <span key={pIdx} className="doctor-procedure-chip">
                               <CheckCircle2 size={13} color="#00875a" />
                               {proc}
                             </span>
@@ -412,32 +391,47 @@ export default function DoctorsPage() {
 
                       {/* Schedule and Timings Block */}
                       <div className="doctor-schedule-card">
-                        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '0.5rem', marginBottom: '0.75rem' }}>
-                          <div style={{ fontSize: '0.85rem', fontWeight: 800, color: 'var(--color-primary)', textTransform: 'uppercase', display: 'flex', alignItems: 'center', gap: '6px' }}>
-                            <Clock size={16} color="#00875a" />
-                            Weekly OPD Clinical Timings & Shifts:
+                        <div className="doctor-schedule-header">
+                          <div className="doctor-schedule-title">
+                            <Clock size={15} color="#00875a" />
+                            <span>OPD Timings & Shifts</span>
                           </div>
-                          {weeklySchedule.length > 0 && (
-                            <span className="doctor-schedule-badge">
-                              {weeklySchedule.length} Days Available
-                            </span>
-                          )}
+                          <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+                            {weeklySchedule.length > 0 && (
+                              <span className="doctor-schedule-badge">
+                                {weeklySchedule.length} Days
+                              </span>
+                            )}
+                            {weeklySchedule.length > 0 && (
+                              <button
+                                type="button"
+                                className="doctor-schedule-toggle-btn"
+                                onClick={() => toggleSchedule(doctor.id)}
+                                aria-expanded={isScheduleOpen}
+                              >
+                                <span>{isScheduleOpen ? 'Hide' : 'Daily Slots'}</span>
+                                {isScheduleOpen ? <ChevronUp size={14} /> : <ChevronDown size={14} />}
+                              </button>
+                            )}
+                          </div>
                         </div>
 
                         {weeklySchedule.length > 0 ? (
-                          <div className="doctor-schedule-list">
-                            {weeklySchedule.map(({ day, shifts }) => (
-                              <div className="doctor-schedule-row" key={day}>
-                                <strong>{day.charAt(0) + day.slice(1).toLowerCase()}</strong>
-                                <div className="doctor-schedule-shifts">
-                                  {shifts.map((shift, index) => (
-                                    <span key={`${day}-${index}`}>
-                                      {shift.label}: {shift.time}
-                                    </span>
-                                  ))}
+                          <div className={`doctor-schedule-list-wrap ${isScheduleOpen ? 'is-open' : ''}`}>
+                            <div className="doctor-schedule-list">
+                              {weeklySchedule.map(({ day, shifts }) => (
+                                <div className="doctor-schedule-row" key={day}>
+                                  <strong>{day.charAt(0) + day.slice(1).toLowerCase()}</strong>
+                                  <div className="doctor-schedule-shifts">
+                                    {shifts.map((shift, index) => (
+                                      <span key={`${day}-${index}`}>
+                                        {shift.label}: {shift.time}
+                                      </span>
+                                    ))}
+                                  </div>
                                 </div>
-                              </div>
-                            ))}
+                              ))}
+                            </div>
                           </div>
                         ) : (
                           <p className="doctor-schedule-fallback">
@@ -450,46 +444,42 @@ export default function DoctorsPage() {
                       </div>
 
                       {/* Action Buttons */}
-                      <div className="doctor-actions" style={{ display: 'flex', alignItems: 'center', gap: '1rem', flexWrap: 'wrap' }}>
+                      <div className="doctor-actions">
                         {isDoctorAvailable ? (
                           <Link
                             to={`/book-appointment?doctorId=${doctor.id}`}
-                            className="btn btn-primary"
-                            style={{ padding: '0.75rem 1.5rem', display: 'inline-flex', alignItems: 'center', gap: '8px' }}
+                            className="btn btn-primary doctor-btn-primary"
                           >
-                            <Calendar size={18} />
-                            Book Appointment with {firstName}
+                            <Calendar size={16} />
+                            <span>Book with {firstName}</span>
                           </Link>
                         ) : (
                           <button
                             type="button"
                             disabled
-                            className="btn btn-disabled"
-                            style={{ padding: '0.75rem 1.5rem', display: 'inline-flex', alignItems: 'center', gap: '8px' }}
+                            className="btn btn-disabled doctor-btn-primary"
                           >
-                            <Clock size={18} />
-                            Currently Unavailable
+                            <Clock size={16} />
+                            <span>Unavailable</span>
                           </button>
                         )}
 
                         <button
                           type="button"
                           onClick={() => setSelectedDoctorModal(doctor)}
-                          className="btn btn-outline"
-                          style={{ padding: '0.75rem 1.25rem', display: 'inline-flex', alignItems: 'center', gap: '8px' }}
+                          className="btn btn-outline doctor-btn-secondary"
                         >
-                          <UserCheck size={16} />
-                          View Detailed Clinical Dossier
+                          <UserCheck size={15} />
+                          <span>Full Profile</span>
                         </button>
 
                         {doctor.phone && (
                           <a
                             href={`tel:${doctor.phone.replace(/\s+/g, '')}`}
-                            className="btn btn-secondary"
-                            style={{ padding: '0.75rem 1.25rem', display: 'inline-flex', alignItems: 'center', gap: '8px' }}
+                            className="btn btn-secondary doctor-btn-call"
                           >
                             <Phone size={15} />
-                            Call Desk
+                            <span>Call Desk</span>
                           </a>
                         )}
                       </div>
@@ -497,9 +487,8 @@ export default function DoctorsPage() {
                   </div>
                 );
               })}
-              </div>
-            )}
-          </Clinic3DBox>
+            </div>
+          )}
         </div>
       </section>
 
