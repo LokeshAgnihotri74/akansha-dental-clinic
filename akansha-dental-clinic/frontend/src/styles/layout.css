@@ -599,18 +599,28 @@
 .hero-animated-box .hero-sterility-left-card {
   position: relative;
   overflow: hidden;
-  background-color: #F4FBF9;
-  background-image:
-    linear-gradient(
-      135deg,
-      rgba(255, 255, 255, 0.86) 0%,
-      rgba(235, 252, 248, 0.82) 100%
-    ),
-    url('/images/about/hepa-uvc-sterilization.jpg');
-  background-size: cover;
-  background-position: center;
-  border: 1px solid rgba(56, 242, 209, 0.55);
-  box-shadow: 0 10px 26px rgba(6, 22, 40, 0.25);
+  background: rgba(56, 242, 209, 0.12);
+  border: 1px solid rgba(56, 242, 209, 0.38);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 10px 26px rgba(6, 22, 40, 0.28);
+}
+
+.hero-fullbleed .hero-sterility-left-card .sterility-icon-box,
+.hero-animated-box .hero-sterility-left-card .sterility-icon-box {
+  background-color: rgba(56, 242, 209, 0.16);
+  border: 1px solid rgba(56, 242, 209, 0.45);
+  color: #38F2D1;
+}
+
+.hero-fullbleed .hero-sterility-left-card .sterility-title,
+.hero-animated-box .hero-sterility-left-card .sterility-title {
+  color: #38F2D1;
+}
+
+.hero-fullbleed .hero-sterility-left-card .sterility-sub,
+.hero-animated-box .hero-sterility-left-card .sterility-sub {
+  color: #E2E8F0;
 }
 
 .hero-fullbleed .hero-explore-btn,
@@ -4340,11 +4350,44 @@ a[href^="tel:"]:active {
   }
 }
 
-/* Clinical Excellence 7-Card Grid & Interactive Pop-Up Modal */
+/* Clinical Excellence 10-Card Grid & Interactive Pop-Up Modal */
 .clinical-excellence-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(235px, 1fr));
   gap: 1.35rem;
+}
+
+@media (min-width: 1100px) {
+  .clinical-excellence-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1.15rem;
+  }
+
+  .clinical-excellence-grid > .feature-card {
+    flex: 0 0 calc((100% - 4.6rem) / 5);
+    max-width: calc((100% - 4.6rem) / 5);
+    padding: 1.45rem 1.05rem;
+  }
+
+  .clinical-excellence-grid .feature-title {
+    font-size: 1.08rem;
+  }
+}
+
+@media (min-width: 769px) and (max-width: 1099px) {
+  .clinical-excellence-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1.15rem;
+  }
+
+  .clinical-excellence-grid > .feature-card {
+    flex: 0 0 calc((100% - 2.3rem) / 3);
+    max-width: calc((100% - 2.3rem) / 3);
+  }
 }
 
 .feature-card-interactive {

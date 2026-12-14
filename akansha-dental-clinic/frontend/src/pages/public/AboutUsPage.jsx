@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { ShieldCheck, Heart, CheckCircle2, Calendar, Sparkles, Wind, PackageCheck } from 'lucide-react';
+import { ShieldCheck, Heart, CheckCircle2, Calendar, Sparkles, Wind, PackageCheck, Activity, ShieldAlert } from 'lucide-react';
 import Page3DStage from '../../components/Page3DStage';
 
 export default function AboutUsPage() {
@@ -164,6 +164,36 @@ export default function AboutUsPage() {
                 <h3>100% Sealed Disposable Barriers</h3>
                 <p>
                   Single-use gloves, bibs, suction tips, syringes, and chair surface barriers are unsealed fresh in front of every patient and disposed of strictly under biomedical safety norms.
+                </p>
+              </div>
+            </div>
+
+            <div
+              className="card sterility-template-card"
+              style={{ '--card-bg': 'url(/images/hero/hero-tpl-4.jpg)' }}
+            >
+              <div className="sterility-template-content">
+                <div className="sterility-template-icon">
+                  <Activity size={26} color="#0D766E" />
+                </div>
+                <h3>Ultrasonic Enzymatic Pre-Cleaning</h3>
+                <p>
+                  Prior to pouching, microsurgical instruments undergo high-frequency enzymatic ultrasonic cavitation baths to dissolve organic residue inside microscopic grooves before thermal autoclaving.
+                </p>
+              </div>
+            </div>
+
+            <div
+              className="card sterility-template-card"
+              style={{ '--card-bg': 'url(/images/hero/dental-comfort-3d.jpg)' }}
+            >
+              <div className="sterility-template-content">
+                <div className="sterility-template-icon">
+                  <ShieldAlert size={26} color="#0D766E" />
+                </div>
+                <h3>Zero-Touch Scans &amp; Bio-Waste Control</h3>
+                <p>
+                  Contactless 3D digital scanning eliminates cross-contamination from impression trays, while color-coded BMW biomedical waste disposal protects staff, patients, and the environment.
                 </p>
               </div>
             </div>

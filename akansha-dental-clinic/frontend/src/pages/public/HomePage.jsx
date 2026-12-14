@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Calendar, Shield, Sparkles, Award, Clock, ArrowRight, Star, CheckCircle2, Phone, MapPin, UserCheck, Activity, Smile, User, ShieldCheck, Microscope, Send, X } from 'lucide-react';
+import { Calendar, Shield, Sparkles, Award, Clock, ArrowRight, Star, CheckCircle2, Phone, MapPin, UserCheck, Activity, Smile, User, ShieldCheck, Microscope, Send, X, Heart, Zap } from 'lucide-react';
 import doctorService from '../../services/doctorService';
 import catalogService from '../../services/catalogService';
 import inquiryService from '../../services/inquiryService';
@@ -243,6 +243,39 @@ const CLINICAL_EXCELLENCE_ITEMS = [
     motionVariant: 'dolly',
     detailedDesc:
       'Missing teeth affect far more than your smile—they gradually compromise chewing efficiency, speech clarity, jawbone volume, and neighboring tooth stability. Our Guided Dental Implantology unit restores permanent fixed teeth with surgical precision, safety, and natural aesthetics. Using preoperative 3D CBCT bone scans merged with digital intraoral impressions, our implantologist maps exact bone density, nerve pathways, and sinus boundaries virtually before your procedure day. Custom 3D-printed surgical guides allow biocompatible medical-grade titanium implants to be placed gently at the ideal angle and depth through tiny minimally invasive openings, significantly reducing discomfort, sutures, and healing time compared to traditional freehand surgery. Depending on bone health and clinical stability, patients benefit from single-tooth ceramic implant crowns, multi-tooth fixed bridges, or full-arch All-on-4 and All-on-6 rehabilitations—including immediate-load options where clinically suitable. Each implant prosthetic is precision-milled from high-strength zirconia or layered porcelain so chewing force feels solid and natural like real roots. Supported by structured follow-up checks and digital X-ray verification, our implant solutions protect jawbone health and restore lifelong confidence while eating and smiling.'
+  },
+  {
+    id: 'microscopic-endodontics',
+    title: 'Microscopic Endodontics',
+    shortDesc: 'High-magnification rotary root canal therapy and apex precision to save natural teeth in one sitting.',
+    icon: Shield,
+    imageUrl: '/images/hero/dental-comfort-3d.jpg',
+    canvasVariant: 'scanner-grid',
+    motionVariant: 'glide',
+    detailedDesc:
+      'Natural teeth should always be preserved whenever clinically viable, and Microscopic Endodontics allows us to save severely decayed or infected teeth with unmatched precision. Traditional root canal procedures relied heavily on tactile estimation, occasionally missing narrow accessory canals or hairline root fractures. At Akansha Dental Clinic, our endodontic specialists utilize high-magnification optical loupes, electronic digital apex locators, and whisper-quiet flexible titanium rotary files to clean microscopic canal branches thoroughly without disturbing surrounding healthy tooth structure. Ultrasonic irrigation protocols disinfect deep bacterial biofilms effectively while biocompatible warm gutta-percha obturation seals the root tip hermetically to prevent reinfection. Most uncomplicated cases are comfortably completed in a single 45-to-60-minute pain-free sitting under computerized local anesthesia. Following canal preservation, customized digital zirconia or E-max crowns reinforce tooth strength against biting fracture for decades of dependable natural chewing function.'
+  },
+  {
+    id: 'gentle-pediatric-care',
+    title: 'Gentle Pediatric Care',
+    shortDesc: 'Calm, child-friendly preventive sealants, fluoride care, and painless treatment designed for young smiles.',
+    icon: Heart,
+    imageUrl: '/images/hero/dental-clinic-3d.jpg',
+    canvasVariant: 'smile-arc',
+    motionVariant: 'orbit',
+    detailedDesc:
+      'Early dental visits shape how a child views oral healthcare for life, which is why our Gentle Pediatric Care unit focuses on patience, warmth, and positive trust-building from the very first appointment. Rather than rushing young children into bright instruments, our pediatric dentists use tell-show-do communication, cheerful distraction techniques, and gentle topical numbing before any treatment begins. Preventive care includes painless pit-and-fissure molar sealants that block decay-causing food traps, remineralizing fluoride varnishes that strengthen developing enamel, and regular jaw-growth screenings to catch early crowding or bite habits such as thumb sucking before permanent teeth erupt improperly. When cavities do occur, tooth-colored fluoride-releasing glass ionomer or composite fillings restore milk teeth smoothly without metallic discoloration or unnecessary anxiety. Parents receive clear, practical brushing guidance and nutrition counseling tailored to each stage of childhood growth.'
+  },
+  {
+    id: 'laser-periodontal-care',
+    title: 'Laser Periodontal Care',
+    shortDesc: 'Bloodless diode-laser gum sculpting, painless pocket disinfection, and rapid biological healing.',
+    icon: Zap,
+    imageUrl: '/images/hero/hero-tpl-2.jpg',
+    canvasVariant: 'services-holomatrix',
+    motionVariant: 'gyro',
+    detailedDesc:
+      'Healthy gums form the essential foundation supporting every natural tooth and dental implant. Our Laser Periodontal Care program replaces traditional scalpel-and-suture gum surgeries with targeted medical diode laser precision for bleeding gums, deep periodontal pockets, gummy smiles, and peri-implant inflammation. The focused light beam selectively removes diseased bacterial granulation tissue and sterilizes deep gum pockets in milliseconds while simultaneously sealing tiny capillaries and nerve endings. As a result, patients experience minimal or zero bleeding during treatment, virtually no post-procedure swelling, and significantly faster natural tissue regeneration without uncomfortable stitches. For cosmetic smile makeovers, laser gum recontouring gently sculpts uneven gum margins to reveal balanced, harmonious tooth proportions in a single short visit. Paired with ultrasonic subgingival scaling and personalized periodontal maintenance plans, laser therapy restores pink, firm, infection-free gum health comfortably.'
   }
 ];
 
@@ -379,10 +412,10 @@ export default function HomePage() {
             <div className="container">
               <div className="hero-grid">
                 <div className="hero-text-content hero-editorial-left">
-                  <div className="hero-badge" style={{ marginBottom: '1.1rem' }}>
-                    <Sparkles size={14} color="var(--color-accent-hover)" />
-                    <span>Next-Generation Digital Dental Care</span>
-                  </div>
+                  <span className="public-hero-pill" style={{ marginBottom: '1.1rem' }}>
+                    <Sparkles size={14} style={{ marginRight: '5px', verticalAlign: '-2px' }} />
+                    Next-Generation Digital Dental Care
+                  </span>
                   <h1 className="hero-title">
                     Exceptional Smiles Crafted with <span className="text-teal">Gentle Precision</span>.
                   </h1>
