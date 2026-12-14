@@ -388,6 +388,31 @@ export default function DoctorsPage() {
                           {isDoctorAvailable ? `${docExp}+ Yrs Clinical Mastery` : 'Will be enabled by Clinic Admin'}
                         </div>
                       </div>
+
+                      {/* Desktop-only placement below photo to eliminate vertical whitespace */}
+                      <div className="doctor-left-clinical-desktop">
+                        <div className="doctor-clinical-background">
+                          <h4>
+                            <FileText size={15} color="#00875a" />
+                            Clinical Background &amp; Profile:
+                          </h4>
+                          <p>{fullBioParagraph}</p>
+                        </div>
+
+                        <div className="doctor-procedures-block">
+                          <div className="doctor-procedures-label">
+                            Key Clinical Procedures:
+                          </div>
+                          <div className="doctor-procedures-list">
+                            {proceduresList.map((proc, pIdx) => (
+                              <span key={pIdx} className="doctor-procedure-chip">
+                                <CheckCircle2 size={13} color="#00875a" />
+                                {proc}
+                              </span>
+                            ))}
+                          </div>
+                        </div>
+                      </div>
                     </div>
 
                     {/* Detailed Doctor Information */}
@@ -413,27 +438,28 @@ export default function DoctorsPage() {
                         </div>
                       </div>
 
-                      {/* Detailed Paragraph Form Description */}
-                      <div className="doctor-clinical-background">
-                        <h4>
-                          <FileText size={15} color="#00875a" />
-                          Clinical Background & Profile:
-                        </h4>
-                        <p>{fullBioParagraph}</p>
-                      </div>
-
-                      {/* Procedures Performed */}
-                      <div className="doctor-procedures-block">
-                        <div className="doctor-procedures-label">
-                          Key Clinical Procedures:
+                      {/* Mobile-only placement in main column (hidden on desktop >= 769px) */}
+                      <div className="doctor-right-clinical-mobile">
+                        <div className="doctor-clinical-background">
+                          <h4>
+                            <FileText size={15} color="#00875a" />
+                            Clinical Background &amp; Profile:
+                          </h4>
+                          <p>{fullBioParagraph}</p>
                         </div>
-                        <div className="doctor-procedures-list">
-                          {proceduresList.map((proc, pIdx) => (
-                            <span key={pIdx} className="doctor-procedure-chip">
-                              <CheckCircle2 size={13} color="#00875a" />
-                              {proc}
-                            </span>
-                          ))}
+
+                        <div className="doctor-procedures-block">
+                          <div className="doctor-procedures-label">
+                            Key Clinical Procedures:
+                          </div>
+                          <div className="doctor-procedures-list">
+                            {proceduresList.map((proc, pIdx) => (
+                              <span key={pIdx} className="doctor-procedure-chip">
+                                <CheckCircle2 size={13} color="#00875a" />
+                                {proc}
+                              </span>
+                            ))}
+                          </div>
                         </div>
                       </div>
 

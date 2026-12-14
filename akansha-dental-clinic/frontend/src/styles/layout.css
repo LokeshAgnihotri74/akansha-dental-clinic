@@ -5251,19 +5251,21 @@ a[href^="tel:"]:active {
   }
 }
 
-/* About Page Balanced 6-Col Editorial Bento Grid for 5 Sterility Cards */
-.sterility-grid-5 {
-  display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
-  gap: 1.5rem;
-}
+/* About Page Uniform-Width 5-Card Sterility Grid (Desktop Centered, Identical Card Width) */
+@media (min-width: 961px) {
+  .sterility-grid-5 {
+    display: flex !important;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1.5rem;
+  }
 
-.sterility-grid-5 > .sterility-template-card:nth-child(-n+3) {
-  grid-column: span 2;
-}
-
-.sterility-grid-5 > .sterility-template-card:nth-child(n+4) {
-  grid-column: span 3;
+  .sterility-grid-5 > .sterility-template-card {
+    flex: 0 0 calc((100% - 3rem) / 3);
+    max-width: calc((100% - 3rem) / 3);
+    width: calc((100% - 3rem) / 3);
+    grid-column: auto !important;
+  }
 }
 
 @media (max-width: 960px) {
@@ -6142,5 +6144,111 @@ a[href^="tel:"]:active {
     padding: 1.85rem 0;
   }
 }
+
+/* ==========================================================================
+   Desktop-Only Refinements (Mobile UI <= 768px / <= 980px Completely Intact)
+   ========================================================================== */
+.doctor-left-clinical-desktop {
+  display: none;
+}
+
+@media (min-width: 769px) {
+  .doctor-right-clinical-mobile {
+    display: none;
+  }
+
+  .doctor-profile-card {
+    grid-template-columns: minmax(310px, 395px) minmax(0, 1fr);
+    align-items: stretch;
+  }
+
+  .doctor-media-column {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .doctor-profile-image {
+    height: 245px;
+    margin-bottom: 0.85rem;
+  }
+
+  .doctor-left-clinical-desktop {
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+    margin-top: 0.9rem;
+  }
+
+  .doctor-left-clinical-desktop .doctor-clinical-background {
+    margin-bottom: 0;
+    padding: 0.9rem 1rem;
+    border-radius: 0 10px 10px 0;
+  }
+
+  .doctor-left-clinical-desktop .doctor-clinical-background p {
+    font-size: 0.855rem;
+    line-height: 1.58;
+  }
+
+  .doctor-left-clinical-desktop .doctor-procedures-block {
+    margin-bottom: 0;
+  }
+
+  .doctor-left-clinical-desktop .doctor-procedure-chip {
+    font-size: 0.76rem;
+    padding: 0.3rem 0.68rem;
+  }
+
+  .doctor-profile-content {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .doctor-actions {
+    margin-top: auto;
+    padding-top: 0.35rem;
+  }
+}
+
+@media (min-width: 981px) {
+  .admin-auth-console {
+    background: #061628;
+    overflow: hidden;
+  }
+
+  .admin-mobile-3d-bg {
+    display: block;
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    overflow: hidden;
+    perspective: 950px;
+  }
+
+  .admin-back-btn {
+    background: rgba(255, 255, 255, 0.94);
+    border: 1px solid rgba(56, 242, 209, 0.45);
+    color: #0A2540;
+    box-shadow: 0 8px 20px rgba(6, 22, 40, 0.34);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+  }
+
+  .admin-back-btn:hover {
+    background: #FFFFFF;
+    border-color: #38F2D1;
+    color: #0D766E;
+  }
+
+  .admin-login-card {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid rgba(56, 242, 209, 0.42);
+    box-shadow: 0 24px 55px rgba(4, 15, 28, 0.52);
+  }
+}
+
 
 
