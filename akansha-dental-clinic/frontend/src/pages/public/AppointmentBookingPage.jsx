@@ -352,17 +352,21 @@ export default function AppointmentBookingPage() {
   return (
     <div>
       {/* Banner */}
-      <section className="public-page-hero" style={{ backgroundColor: 'var(--color-primary)', color: '#fff', padding: '3.5rem 0' }}>
+      <section className="public-page-hero public-hero-elevated">
         <div className="container" style={{ textAlign: 'center' }}>
-          <span style={{ color: 'var(--color-accent)', fontWeight: 700, fontSize: '0.85rem', textTransform: 'uppercase', letterSpacing: '0.1em' }}>
+          <span className="public-hero-pill">
             Online Booking System
           </span>
-          <h1 className="public-page-title" style={{ color: '#fff', fontSize: '2.75rem', margin: '0.5rem 0 0.75rem' }}>
+          <h1 className="public-page-title" style={{ color: '#fff', fontSize: '2.85rem', margin: '0.65rem 0 0.85rem' }}>
             Book Your Dental Visit
           </h1>
-          <p style={{ maxWidth: '600px', margin: '0 auto', color: '#CBD5E1', fontSize: '1rem' }}>
+          <p style={{ maxWidth: '620px', margin: '0 auto', color: '#CBD5E1', fontSize: '1.04rem', lineHeight: 1.6 }}>
             Select your preferred specialist, treatment, date, and guaranteed time slot with instant server-verified availability.
           </p>
+          <div className="public-hero-trust-strip">
+            <span><ShieldCheck size={15} color="#38F2D1" /> Zero-Wait Slot Guarantee</span>
+            <span><Clock size={15} color="#38F2D1" /> Real-Time IST Availability</span>
+          </div>
         </div>
       </section>
 

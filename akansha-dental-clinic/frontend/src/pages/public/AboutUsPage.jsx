@@ -7,17 +7,21 @@ export default function AboutUsPage() {
   return (
     <div>
       {/* Banner */}
-      <section className="public-page-hero" style={{ backgroundColor: 'var(--color-primary)', color: '#fff', padding: '4rem 0' }}>
+      <section className="public-page-hero public-hero-elevated">
         <div className="container" style={{ textAlign: 'center' }}>
-          <span style={{ color: 'var(--color-accent)', fontWeight: 700, fontSize: '0.85rem', textTransform: 'uppercase', letterSpacing: '0.1em' }}>
+          <span className="public-hero-pill">
             About Our Practice
           </span>
-          <h1 className="public-page-title" style={{ color: '#fff', fontSize: '3rem', margin: '0.5rem 0 1rem' }}>
+          <h1 className="public-page-title" style={{ color: '#fff', fontSize: '3rem', margin: '0.65rem 0 1rem' }}>
             Elevating Dental Care Standards
           </h1>
-          <p style={{ maxWidth: '620px', margin: '0 auto', color: '#CBD5E1', fontSize: '1.1rem' }}>
+          <p style={{ maxWidth: '640px', margin: '0 auto', color: '#CBD5E1', fontSize: '1.08rem', lineHeight: 1.6 }}>
             Founded on the core principles of clinical excellence, painless procedures, and compassionate care.
           </p>
+          <div className="public-hero-trust-strip">
+            <span><ShieldCheck size={15} color="#38F2D1" /> NABH Hygiene Protocols</span>
+            <span><CheckCircle2 size={15} color="#38F2D1" /> 12+ Years Clinical Mastery</span>
+          </div>
         </div>
       </section>
 

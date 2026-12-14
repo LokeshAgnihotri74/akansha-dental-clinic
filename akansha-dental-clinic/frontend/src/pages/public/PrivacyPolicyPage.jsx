@@ -4,10 +4,11 @@ import { ShieldCheck, Lock, FileText } from 'lucide-react';
 export default function PrivacyPolicyPage() {
   return (
     <div>
-      <section className="public-page-hero" style={{ backgroundColor: 'var(--color-primary)', color: '#fff', padding: '3.5rem 0' }}>
+      <section className="public-page-hero public-hero-elevated">
         <div className="container" style={{ textAlign: 'center' }}>
-          <h1 className="public-page-title" style={{ color: '#fff', fontSize: '2.5rem', marginBottom: '0.5rem' }}>Privacy & Data Protection Policy</h1>
-          <p style={{ color: '#CBD5E1', fontSize: '1rem' }}>Last Updated: November 2026 • Akansha Dental Clinic</p>
+          <span className="public-hero-pill">Patient Confidentiality</span>
+          <h1 className="public-page-title" style={{ color: '#fff', fontSize: '2.65rem', margin: '0.65rem 0 0.65rem' }}>Privacy &amp; Data Protection Policy</h1>
+          <p style={{ color: '#CBD5E1', fontSize: '1rem', margin: 0 }}>Last Updated: November 2026 • Akansha Dental Clinic</p>
         </div>
       </section>
 

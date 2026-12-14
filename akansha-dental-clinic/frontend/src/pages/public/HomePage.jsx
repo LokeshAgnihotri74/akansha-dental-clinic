@@ -748,23 +748,28 @@ export default function HomePage() {
       </section>
 
       {/* 6. CTA Appointment Banner */}
-      <section style={{ backgroundColor: 'var(--color-primary)', color: '#fff', padding: '3.25rem 0' }}>
-        <div className="container" style={{ textAlign: 'center', maxWidth: '780px' }}>
-          <h2 style={{ color: '#fff', fontSize: '2.5rem', marginBottom: '1rem' }}>
-            Ready for a Healthy, Radiant Smile?
-          </h2>
-          <p style={{ color: '#CBD5E1', fontSize: '1.125rem', marginBottom: '1.75rem', lineHeight: 1.6 }}>
-            Reserve your consultation with our dental specialists. Real-time slot availability, instant confirmation, and personalized oral care.
-          </p>
-          <div style={{ display: 'flex', justifyContent: 'center', gap: '1.25rem', flexWrap: 'wrap' }}>
-            <Link to="/book-appointment" className="btn btn-accent btn-lg">
-              <Calendar size={20} />
-              Reserve Your Appointment Online
-            </Link>
-            <a href="tel:+919399354201" className="btn btn-outline-light btn-lg" title="Click to call reception">
-              <Phone size={20} />
-              Call Reception: +91 9399354201
-            </a>
+      <section className="home-cta-banner-section">
+        <div className="home-cta-banner-glow" aria-hidden="true" />
+        <div className="container home-cta-banner-inner">
+          <div className="home-cta-banner-card">
+            <span className="home-cta-pill">
+              <Sparkles size={14} />
+              <span>Priority Appointment Desk</span>
+            </span>
+            <h2>Ready for a Healthy, Radiant Smile?</h2>
+            <p>
+              Reserve your consultation with our dental specialists. Real-time slot availability, instant confirmation, and personalized oral care.
+            </p>
+            <div className="home-cta-actions">
+              <Link to="/book-appointment" className="btn btn-accent home-cta-btn">
+                <Calendar size={18} />
+                <span>Reserve Your Appointment Online</span>
+              </Link>
+              <a href="tel:+919399354201" className="btn btn-outline-light home-cta-btn" title="Click to call reception">
+                <Phone size={18} />
+                <span>Call Reception: +91 9399354201</span>
+              </a>
+            </div>
           </div>
         </div>
       </section>

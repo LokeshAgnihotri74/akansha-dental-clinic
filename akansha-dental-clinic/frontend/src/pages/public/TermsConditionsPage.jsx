@@ -3,10 +3,11 @@ import React from 'react';
 export default function TermsConditionsPage() {
   return (
     <div>
-      <section className="public-page-hero" style={{ backgroundColor: 'var(--color-primary)', color: '#fff', padding: '3.5rem 0' }}>
+      <section className="public-page-hero public-hero-elevated">
         <div className="container" style={{ textAlign: 'center' }}>
-          <h1 className="public-page-title" style={{ color: '#fff', fontSize: '2.5rem', marginBottom: '0.5rem' }}>Terms & Conditions of Service</h1>
-          <p style={{ color: '#CBD5E1', fontSize: '1rem' }}>Clinical Treatment Guidelines • Akansha Dental Clinic</p>
+          <span className="public-hero-pill">Clinical Guidelines</span>
+          <h1 className="public-page-title" style={{ color: '#fff', fontSize: '2.65rem', margin: '0.65rem 0 0.65rem' }}>Terms &amp; Conditions of Service</h1>
+          <p style={{ color: '#CBD5E1', fontSize: '1rem', margin: 0 }}>Clinical Treatment Guidelines • Akansha Dental Clinic</p>
         </div>
       </section>
 

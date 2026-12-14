@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Link, NavLink } from 'react-router-dom';
-import { Phone, Clock, MapPin, Calendar, Menu, X, ShieldAlert, UserCheck } from 'lucide-react';
+import { Phone, Clock, MapPin, Calendar, Menu, X, ShieldAlert, UserCheck, ChevronRight } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import DentalLogo from './DentalLogo';
 
@@ -19,13 +19,13 @@ export default function Navbar() {
           <div className="top-bar-links">
             <a
               href="tel:+919399354201"
-              style={{ color: '#fff', display: 'inline-flex', alignItems: 'center', gap: '0.4rem', textDecoration: 'none' }}
+              className="top-bar-chip"
               title="Click to call Akansha Dental Clinic"
             >
               <Phone size={13} color="var(--color-accent)" />
               <span>+91 9399354201</span>
             </a>
-            <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.4rem' }}>
+            <span className="top-bar-item">
               <Clock size={13} color="var(--color-accent)" />
               <span>Mon - Sat: 9:00 AM - 10:00 PM</span>
             </span>
@@ -33,30 +33,31 @@ export default function Navbar() {
               href="https://www.google.com/maps/dir/?api=1&destination=Raj+Business+Park,+RA-5,+Minal+Shopping+St,+Minal+Residency,+Bhopal,+Madhya+Pradesh+462041"
               target="_blank"
               rel="noopener noreferrer"
-              style={{ color: '#fff', display: 'inline-flex', alignItems: 'center', gap: '0.4rem', textDecoration: 'none' }}
+              className="top-bar-item top-bar-map-link"
               title="Click to get directions on Google Maps"
             >
               <MapPin size={13} color="var(--color-accent)" />
-              <span>Raj Business Park, RA-5, Minal Shopping St, Minal Residency, Bhopal, MP 462041</span>
+              <span>Raj Business Park, RA-5, Minal Residency, Bhopal</span>
             </a>
           </div>
 
-          <div style={{ display: 'flex', alignItems: 'center', gap: '1.25rem' }}>
+          <div className="top-bar-right">
             <a
               href="tel:+919399354201"
-              style={{ display: 'inline-flex', alignItems: 'center', gap: '0.35rem', color: '#FCD34D', fontWeight: 700, textDecoration: 'none' }}
+              className="top-bar-emergency-pill"
               title="Click to call 24/7 Dental Emergency Helpline"
             >
+              <span className="top-bar-live-dot" aria-hidden="true" />
               <ShieldAlert size={13} />
               <span>24/7 Emergency: +91 9399354201</span>
             </a>
             {isAuthenticated ? (
-              <Link to="/admin" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.35rem', color: 'var(--color-accent)', fontWeight: 700 }}>
+              <Link to="/admin" className="top-bar-staff-pill is-auth">
                 <UserCheck size={13} />
                 <span>Console ({user?.username})</span>
               </Link>
             ) : (
-              <Link to="/admin/login" style={{ color: '#94A3B8', fontWeight: 600 }}>
+              <Link to="/admin/login" className="top-bar-staff-pill">
                 Staff Login
               </Link>
             )}
@@ -123,29 +124,71 @@ export default function Navbar() {
 
       {/* Mobile Drawer */}
       {mobileMenuOpen && (
-        <div style={{
-          backgroundColor: '#fff',
-          borderTop: '1px solid var(--color-border)',
-          padding: '1.5rem',
-          boxShadow: 'var(--shadow-lg)'
-        }}>
-          <ul style={{ listStyle: 'none', display: 'flex', flexDirection: 'column', gap: '1rem', marginBottom: '1.5rem' }}>
-            <li><NavLink to="/" onClick={closeMobileMenu} className="nav-link">Home</NavLink></li>
-            <li><NavLink to="/about" onClick={closeMobileMenu} className="nav-link">About Us</NavLink></li>
-            <li><NavLink to="/doctors" onClick={closeMobileMenu} className="nav-link">Our Doctors</NavLink></li>
-            <li><NavLink to="/services" onClick={closeMobileMenu} className="nav-link">Dental Services</NavLink></li>
-            <li><NavLink to="/gallery" onClick={closeMobileMenu} className="nav-link">Gallery</NavLink></li>
-            <li><NavLink to="/contact" onClick={closeMobileMenu} className="nav-link">Contact Us</NavLink></li>
+        <div className="mobile-nav-drawer">
+          <ul className="mobile-drawer-list">
+            <li>
+              <NavLink to="/" end onClick={closeMobileMenu} className={({ isActive }) => `mobile-drawer-link ${isActive ? 'is-active' : ''}`}>
+                <span>Home</span>
+                <ChevronRight size={16} />
+              </NavLink>
+            </li>
+            <li>
+              <NavLink to="/about" onClick={closeMobileMenu} className={({ isActive }) => `mobile-drawer-link ${isActive ? 'is-active' : ''}`}>
+                <span>About Us</span>
+                <ChevronRight size={16} />
+              </NavLink>
+            </li>
+            <li>
+              <NavLink to="/doctors" onClick={closeMobileMenu} className={({ isActive }) => `mobile-drawer-link ${isActive ? 'is-active' : ''}`}>
+                <span>Our Doctors</span>
+                <ChevronRight size={16} />
+              </NavLink>
+            </li>
+            <li>
+              <NavLink to="/services" onClick={closeMobileMenu} className={({ isActive }) => `mobile-drawer-link ${isActive ? 'is-active' : ''}`}>
+                <span>Dental Services</span>
+                <ChevronRight size={16} />
+              </NavLink>
+            </li>
+            <li>
+              <NavLink to="/gallery" onClick={closeMobileMenu} className={({ isActive }) => `mobile-drawer-link ${isActive ? 'is-active' : ''}`}>
+                <span>Gallery</span>
+                <ChevronRight size={16} />
+              </NavLink>
+            </li>
+            <li>
+              <NavLink to="/contact" onClick={closeMobileMenu} className={({ isActive }) => `mobile-drawer-link ${isActive ? 'is-active' : ''}`}>
+                <span>Contact Us</span>
+                <ChevronRight size={16} />
+              </NavLink>
+            </li>
             {isAuthenticated ? (
-              <li><NavLink to="/admin" onClick={closeMobileMenu} className="nav-link" style={{ color: 'var(--color-accent-hover)' }}>Admin Console</NavLink></li>
+              <li>
+                <NavLink to="/admin" onClick={closeMobileMenu} className={({ isActive }) => `mobile-drawer-link is-staff ${isActive ? 'is-active' : ''}`}>
+                  <span>Admin Console</span>
+                  <ChevronRight size={16} />
+                </NavLink>
+              </li>
             ) : (
-              <li><NavLink to="/admin/login" onClick={closeMobileMenu} className="nav-link">Staff Login</NavLink></li>
+              <li>
+                <NavLink to="/admin/login" onClick={closeMobileMenu} className={({ isActive }) => `mobile-drawer-link is-staff ${isActive ? 'is-active' : ''}`}>
+                  <span>Staff Login</span>
+                  <ChevronRight size={16} />
+                </NavLink>
+              </li>
             )}
           </ul>
-          <Link to="/book-appointment" onClick={closeMobileMenu} className="btn btn-primary" style={{ width: '100%' }}>
-            <Calendar size={16} />
-            Book Appointment
-          </Link>
+
+          <div className="mobile-drawer-actions">
+            <Link to="/book-appointment" onClick={closeMobileMenu} className="btn btn-primary mobile-drawer-cta">
+              <Calendar size={16} />
+              <span>Book Appointment</span>
+            </Link>
+            <a href="tel:+919399354201" className="mobile-drawer-call-btn">
+              <Phone size={15} />
+              <span>Emergency &amp; Reception: +91 9399354201</span>
+            </a>
+          </div>
         </div>
       )}
 
