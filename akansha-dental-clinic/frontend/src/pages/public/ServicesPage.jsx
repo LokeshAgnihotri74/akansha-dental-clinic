@@ -142,17 +142,22 @@ export default function ServicesPage() {
   return (
     <div>
       {/* Banner */}
-      <section className="public-page-hero" style={{ backgroundColor: 'var(--color-primary)', color: '#fff', padding: '4rem 0' }}>
+      <section className="public-page-hero public-hero-elevated">
         <div className="container" style={{ textAlign: 'center' }}>
-          <span style={{ color: 'var(--color-accent)', fontWeight: 700, fontSize: '0.85rem', textTransform: 'uppercase', letterSpacing: '0.1em' }}>
+          <span className="public-hero-pill">
             Comprehensive Treatments
           </span>
-          <h1 className="public-page-title" style={{ color: '#fff', fontSize: '3rem', margin: '0.5rem 0 1rem' }}>
+          <h1 className="public-page-title" style={{ color: '#fff', fontSize: '3rem', margin: '0.65rem 0 1rem' }}>
             World-Class Dental Services
           </h1>
-          <p style={{ maxWidth: '620px', margin: '0 auto', color: '#CBD5E1', fontSize: '1.1rem' }}>
+          <p style={{ maxWidth: '640px', margin: '0 auto', color: '#CBD5E1', fontSize: '1.08rem', lineHeight: 1.6 }}>
             From preventative hygiene and invisible clear aligners to titanium dental implants and full smile design.
           </p>
+          <div className="public-hero-trust-strip">
+            <span><ShieldCheck size={15} color="#38F2D1" /> 12+ Dental Specializations</span>
+            <span><CheckCircle2 size={15} color="#38F2D1" /> Transparent Upfront Pricing</span>
+            <span><Clock size={15} color="#38F2D1" /> Zero-Wait Online Slot Booking</span>
+          </div>
         </div>
       </section>
 

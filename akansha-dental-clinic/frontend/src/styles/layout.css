@@ -4657,3 +4657,412 @@ a[href^="tel:"]:active {
   }
 }
 
+/* ==========================================================================
+   Elevated Public Hero Banner (Doctors, Services, Gallery, Contact)
+   ========================================================================== */
+.public-hero-elevated {
+  position: relative;
+  background:
+    radial-gradient(circle at 20% 25%, rgba(0, 212, 178, 0.16) 0%, transparent 45%),
+    radial-gradient(circle at 82% 75%, rgba(56, 189, 248, 0.14) 0%, transparent 45%),
+    linear-gradient(155deg, #061628 0%, #0A2540 55%, #0F3559 100%);
+  color: #FFFFFF;
+  padding: 4rem 0;
+  overflow: hidden;
+  border-bottom: 1px solid rgba(56, 242, 209, 0.22);
+}
+
+.public-hero-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.35rem 1rem;
+  border-radius: 999px;
+  background: rgba(56, 242, 209, 0.12);
+  border: 1px solid rgba(56, 242, 209, 0.38);
+  color: #38F2D1;
+  font-weight: 800;
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.public-hero-trust-strip {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+  margin-top: 1.5rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #E2E8F0;
+}
+
+.public-hero-trust-strip > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+/* ==========================================================================
+   Our Doctors Directory Polish (/doctors)
+   ========================================================================== */
+.doctors-directory-section {
+  background-color: #F8FAFC;
+}
+
+.doctors-filter-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.doctors-filter-pills {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  flex-wrap: wrap;
+}
+
+.doctors-directory-note {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #0D766E;
+  background: #E6FBF7;
+  border: 1px solid #99F6E4;
+  padding: 0.42rem 0.9rem;
+  border-radius: 999px;
+}
+
+.doctor-profile-card:not(.doctor-profile-unavailable) {
+  border-top: 3px solid #00D4B2;
+  box-shadow: 0 14px 36px rgba(10, 37, 64, 0.08);
+}
+
+/* ==========================================================================
+   Clinic Infrastructure Gallery Showcase (/gallery)
+   ========================================================================== */
+.gallery-showcase-section {
+  background-color: #F8FAFC;
+}
+
+.gallery-showcase-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.75rem;
+}
+
+.gallery-showcase-card {
+  width: 100%;
+  text-align: left;
+  font-family: inherit;
+  background: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  border-radius: 18px;
+  overflow: hidden;
+  padding: 0;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 10px 26px rgba(10, 37, 64, 0.06);
+  transition: transform 0.28s ease, box-shadow 0.28s ease, border-color 0.28s ease;
+}
+
+.gallery-showcase-card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(0, 212, 178, 0.6);
+  box-shadow: 0 22px 42px rgba(10, 37, 64, 0.13);
+}
+
+.gallery-media-box {
+  position: relative;
+  width: 100%;
+  height: 245px;
+  overflow: hidden;
+  background: #0A2540;
+}
+
+.gallery-media-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.45s ease;
+}
+
+.gallery-showcase-card:hover .gallery-media-img {
+  transform: scale(1.06);
+}
+
+.gallery-media-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(6, 22, 40, 0.22) 0%, transparent 45%, rgba(6, 22, 40, 0.45) 100%);
+  pointer-events: none;
+}
+
+.gallery-category-chip {
+  position: absolute;
+  top: 0.9rem;
+  left: 0.9rem;
+  background: rgba(255, 255, 255, 0.94);
+  color: #0A2540;
+  font-size: 0.7rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 0.28rem 0.72rem;
+  border-radius: 999px;
+}
+
+.gallery-zoom-pill {
+  position: absolute;
+  right: 0.9rem;
+  bottom: 0.9rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.38rem 0.78rem;
+  border-radius: 999px;
+  background: rgba(6, 22, 40, 0.78);
+  border: 1px solid rgba(56, 242, 209, 0.5);
+  color: #FFFFFF;
+  font-size: 0.74rem;
+  font-weight: 700;
+  backdrop-filter: blur(6px);
+}
+
+.gallery-card-copy {
+  padding: 1.35rem 1.4rem;
+}
+
+.gallery-card-copy h3 {
+  font-size: 1.15rem;
+  color: var(--color-primary);
+  margin: 0 0 0.4rem;
+}
+
+.gallery-card-copy p {
+  font-size: 0.85rem;
+  line-height: 1.55;
+  color: var(--color-text-muted);
+  margin: 0;
+}
+
+.gallery-modal-badge {
+  display: inline-block;
+  font-size: 0.76rem;
+  font-weight: 800;
+  color: #0D766E;
+  background: #E6FBF7;
+  padding: 0.28rem 0.75rem;
+  border-radius: 999px;
+  text-transform: uppercase;
+}
+
+/* ==========================================================================
+   Contact Us Concierge Layout & Framed Map (/contact)
+   ========================================================================== */
+.contact-concierge-section {
+  background-color: #F8FAFC;
+}
+
+.contact-page-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.25fr;
+  gap: 2.75rem;
+  align-items: flex-start;
+}
+
+.contact-lead-copy {
+  margin-bottom: 1.5rem;
+  line-height: 1.65;
+}
+
+.contact-channel-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.contact-channel-card {
+  display: flex;
+  gap: 0.95rem;
+  align-items: flex-start;
+  background: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  border-radius: 14px;
+  padding: 1rem 1.15rem;
+  text-decoration: none;
+  color: inherit;
+  box-shadow: 0 4px 14px rgba(10, 37, 64, 0.04);
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.contact-channel-card:not(.is-static):hover {
+  transform: translateY(-2px);
+  border-color: #00D4B2;
+  box-shadow: 0 12px 24px rgba(10, 37, 64, 0.09);
+}
+
+.contact-channel-card.is-emergency {
+  background: #FFFBFB;
+  border-color: #FECACA;
+}
+
+.contact-channel-card.is-emergency:hover {
+  border-color: #EF4444;
+}
+
+.contact-channel-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 10px;
+  background-color: var(--color-accent-soft);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.contact-channel-icon.is-emergency {
+  background-color: #FEE2E2;
+}
+
+.contact-channel-body h4 {
+  font-size: 0.96rem;
+  margin: 0 0 0.2rem;
+  color: var(--color-primary);
+}
+
+.contact-channel-body p {
+  margin: 0;
+  font-size: 0.85rem;
+  line-height: 1.45;
+  color: var(--color-text-muted);
+}
+
+.contact-channel-cta {
+  display: inline-block;
+  margin-top: 0.35rem;
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: #0D766E;
+}
+
+.contact-channel-cta.is-emergency {
+  color: #DC2626;
+}
+
+.contact-form-card {
+  padding: 2.25rem;
+  border-top: 4px solid #00D4B2;
+  box-shadow: 0 18px 40px rgba(10, 37, 64, 0.08);
+}
+
+.contact-form-header h3 {
+  font-size: 1.45rem;
+  margin-bottom: 0.35rem;
+  color: var(--color-primary);
+}
+
+.contact-form-header p {
+  font-size: 0.86rem;
+  color: var(--color-text-muted);
+  margin-bottom: 1.5rem;
+}
+
+.contact-form-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.1rem;
+}
+
+.contact-success-alert {
+  padding: 1rem 1.15rem;
+  background-color: #D1FAE5;
+  color: #065F46;
+  border-radius: var(--radius-md);
+  margin-bottom: 1.25rem;
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+.contact-map-band {
+  background-color: #FFFFFF;
+  border-top: 1px solid #E2E8F0;
+}
+
+.contact-map-top {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.contact-map-frame {
+  height: 400px;
+  width: 100%;
+  border-radius: 20px;
+  overflow: hidden;
+  border: 1px solid #CBD5E1;
+  box-shadow: 0 16px 38px rgba(10, 37, 64, 0.09);
+}
+
+@media (max-width: 960px) {
+  .gallery-showcase-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.25rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .public-hero-trust-strip {
+    gap: 0.75rem 1.1rem;
+    margin-top: 1rem;
+    font-size: 0.78rem;
+  }
+
+  .doctors-filter-toolbar {
+    margin-bottom: 1.25rem;
+  }
+
+  .doctors-directory-note {
+    font-size: 0.74rem;
+    padding: 0.35rem 0.75rem;
+  }
+
+  .gallery-showcase-grid {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .gallery-media-box {
+    height: 205px;
+  }
+
+  .gallery-card-copy {
+    padding: 1rem 1.1rem;
+  }
+
+  .contact-channel-card {
+    padding: 0.85rem 0.95rem;
+  }
+
+  .contact-map-frame {
+    height: 290px;
+    border-radius: 14px;
+  }
+}
+

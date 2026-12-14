@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Phone, Mail, MapPin, Clock, Send, ShieldAlert, CheckCircle2 } from 'lucide-react';
+import { Phone, Mail, MapPin, Clock, Send, ShieldAlert, CheckCircle2, Navigation } from 'lucide-react';
 import inquiryService from '../../services/inquiryService';
 import Button from '../../components/Button';
 import { useToast } from '../../context/ToastContext';
@@ -48,119 +48,119 @@ export default function ContactUsPage() {
   return (
     <div>
       {/* Banner */}
-      <section className="public-page-hero" style={{ backgroundColor: 'var(--color-primary)', color: '#fff', padding: '4rem 0' }}>
+      <section className="public-page-hero public-hero-elevated">
         <div className="container" style={{ textAlign: 'center' }}>
-          <span style={{ color: 'var(--color-accent)', fontWeight: 700, fontSize: '0.85rem', textTransform: 'uppercase', letterSpacing: '0.1em' }}>
+          <span className="public-hero-pill">
             Get in Touch
           </span>
-          <h1 className="public-page-title" style={{ color: '#fff', fontSize: '3rem', margin: '0.5rem 0 1rem' }}>
+          <h1 className="public-page-title" style={{ color: '#fff', fontSize: '3rem', margin: '0.65rem 0 1rem' }}>
             Contact Akansha Dental Clinic
           </h1>
-          <p style={{ maxWidth: '600px', margin: '0 auto', color: '#CBD5E1', fontSize: '1.1rem' }}>
-            Have questions regarding treatment plans, costs, or dental insurance? Our patient desk is here to assist you.
+          <p style={{ maxWidth: '620px', margin: '0 auto', color: '#CBD5E1', fontSize: '1.08rem', lineHeight: 1.6 }}>
+            Have questions regarding treatment plans, costs, or dental insurance? Our patient concierge desk is here to assist you.
           </p>
         </div>
       </section>
 
       {/* Main Content */}
-      <section className="section-padding">
+      <section className="section-padding contact-concierge-section">
         <div className="container">
-          <div className="contact-page-grid" style={{ display: 'grid', gridTemplateColumns: '1fr 1.3fr', gap: '3.5rem', alignItems: 'flex-start' }}>
-            {/* Left Info Column */}
-            <div>
+          <div className="contact-page-grid">
+            {/* Left Info Column — Interactive Quick Action Cards */}
+            <div className="contact-left-col">
               <span className="section-tag">Direct Lines</span>
               <h2 className="section-title">We are Here to Help</h2>
-              <p style={{ marginBottom: '2rem', lineHeight: 1.6 }}>
-                Walk-ins are welcomed for emergencies, though scheduling an advance appointment ensures guaranteed zero-waiting-time specialist attention.
+              <p className="contact-lead-copy">
+                Walk-ins are welcomed for dental emergencies, while scheduling an advance appointment guarantees zero waiting room delays.
               </p>
 
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem', marginBottom: '2.5rem' }}>
+              <div className="contact-channel-list">
                 <a
                   href="https://www.google.com/maps/dir/?api=1&destination=Raj+Business+Park,+RA-5,+Minal+Shopping+St,+Minal+Residency,+Bhopal,+Madhya+Pradesh+462041"
                   target="_blank"
                   rel="noopener noreferrer"
-                  style={{ display: 'flex', gap: '1rem', alignItems: 'flex-start', textDecoration: 'none', color: 'inherit' }}
+                  className="contact-channel-card"
                   title="Click to get directions on Google Maps"
                 >
-                  <div style={{ width: '44px', height: '44px', borderRadius: 'var(--radius-md)', backgroundColor: 'var(--color-accent-soft)', color: 'var(--color-primary)', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
-                    <MapPin size={22} color="var(--color-accent-hover)" />
+                  <div className="contact-channel-icon">
+                    <MapPin size={21} color="#0D766E" />
                   </div>
-                  <div>
-                    <h4 style={{ fontSize: '1rem', margin: '0 0 0.25rem', color: 'var(--color-primary)' }}>Clinic Location</h4>
-                    <p style={{ margin: 0, fontSize: '0.875rem' }}>Raj Business Park, RA-5, Minal Shopping St, Minal Residency, Bhopal, Madhya Pradesh 462041</p>
-                    <span style={{ fontSize: '0.75rem', color: 'var(--color-accent-hover)', fontWeight: 600 }}>● Click to open Google Maps Directions</span>
+                  <div className="contact-channel-body">
+                    <h4>Clinic Location</h4>
+                    <p>Raj Business Park, RA-5, Minal Shopping St, Minal Residency, Bhopal, MP 462041</p>
+                    <span className="contact-channel-cta">Open Google Maps Directions →</span>
                   </div>
                 </a>
 
                 <a
                   href="tel:+919399354201"
-                  style={{ display: 'flex', gap: '1rem', alignItems: 'flex-start', textDecoration: 'none', color: 'inherit' }}
+                  className="contact-channel-card"
                   title="Click to call Akansha Dental Clinic"
                 >
-                  <div style={{ width: '44px', height: '44px', borderRadius: 'var(--radius-md)', backgroundColor: 'var(--color-accent-soft)', color: 'var(--color-primary)', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
-                    <Phone size={22} color="var(--color-accent-hover)" />
+                  <div className="contact-channel-icon">
+                    <Phone size={21} color="#0D766E" />
                   </div>
-                  <div>
-                    <h4 style={{ fontSize: '1rem', margin: '0 0 0.25rem', color: 'var(--color-primary)' }}>Reception & Helpline</h4>
-                    <p style={{ margin: 0, fontSize: '0.875rem', fontWeight: 600 }}>+91 9399354201</p>
-                    <span style={{ fontSize: '0.75rem', color: 'var(--color-accent-hover)', fontWeight: 600 }}>● Click to call now</span>
+                  <div className="contact-channel-body">
+                    <h4>Reception &amp; Helpline</h4>
+                    <p style={{ fontWeight: 700, color: '#0A2540' }}>+91 9399354201</p>
+                    <span className="contact-channel-cta">Tap to Call Reception →</span>
                   </div>
                 </a>
 
                 <a
                   href="tel:+919399354201"
-                  style={{ display: 'flex', gap: '1rem', alignItems: 'flex-start', textDecoration: 'none', color: 'inherit' }}
+                  className="contact-channel-card is-emergency"
                   title="Click for 24/7 Dental Emergency Helpline"
                 >
-                  <div style={{ width: '44px', height: '44px', borderRadius: 'var(--radius-md)', backgroundColor: '#FEF2F2', color: '#991B1B', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
-                    <ShieldAlert size={22} color="#EF4444" />
+                  <div className="contact-channel-icon is-emergency">
+                    <ShieldAlert size={21} color="#DC2626" />
                   </div>
-                  <div>
-                    <h4 style={{ fontSize: '1rem', margin: '0 0 0.25rem', color: '#991B1B' }}>24/7 Dental Emergency</h4>
-                    <p style={{ margin: 0, fontSize: '0.875rem', fontWeight: 600 }}>+91 9399354201 (Immediate triage & pain relief)</p>
-                    <span style={{ fontSize: '0.75rem', color: '#EF4444', fontWeight: 600 }}>● Click for emergency call</span>
+                  <div className="contact-channel-body">
+                    <h4 style={{ color: '#991B1B' }}>24/7 Dental Emergency</h4>
+                    <p style={{ fontWeight: 600 }}>+91 9399354201 (Immediate triage &amp; pain relief)</p>
+                    <span className="contact-channel-cta is-emergency">Emergency Helpline Call →</span>
                   </div>
                 </a>
 
-                <div style={{ display: 'flex', gap: '1rem', alignItems: 'flex-start' }}>
-                  <div style={{ width: '44px', height: '44px', borderRadius: 'var(--radius-md)', backgroundColor: 'var(--color-accent-soft)', color: 'var(--color-primary)', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
-                    <Mail size={22} color="var(--color-accent-hover)" />
+                <div className="contact-channel-card is-static">
+                  <div className="contact-channel-icon">
+                    <Mail size={21} color="#0D766E" />
                   </div>
-                  <div>
-                    <h4 style={{ fontSize: '1rem', margin: '0 0 0.25rem' }}>Email Support</h4>
-                    <p style={{ margin: 0, fontSize: '0.875rem' }}>care@akanshadental.com</p>
+                  <div className="contact-channel-body">
+                    <h4>Email Support</h4>
+                    <p>care@akanshadental.com</p>
                   </div>
                 </div>
 
-                <div style={{ display: 'flex', gap: '1rem', alignItems: 'flex-start' }}>
-                  <div style={{ width: '44px', height: '44px', borderRadius: 'var(--radius-md)', backgroundColor: 'var(--color-accent-soft)', color: 'var(--color-primary)', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
-                    <Clock size={22} color="var(--color-accent-hover)" />
+                <div className="contact-channel-card is-static">
+                  <div className="contact-channel-icon">
+                    <Clock size={21} color="#0D766E" />
                   </div>
-                  <div>
-                    <h4 style={{ fontSize: '1rem', margin: '0 0 0.25rem' }}>Operating Hours</h4>
-                    <p style={{ margin: 0, fontSize: '0.875rem' }}>Monday - Saturday: 9:00 AM - 10:00 PM</p>
-                    <p style={{ margin: 0, fontSize: '0.8rem', color: 'var(--color-text-muted)' }}>Sunday: 10:00 AM - 2:00 PM (Emergency & Scheduled)</p>
+                  <div className="contact-channel-body">
+                    <h4>Operating Hours</h4>
+                    <p>Mon – Sat: 9:00 AM – 10:00 PM</p>
+                    <p style={{ fontSize: '0.8rem', color: '#0D766E', fontWeight: 600, marginTop: '2px' }}>Sun: 10:00 AM – 2:00 PM (Emergency &amp; Scheduled)</p>
                   </div>
                 </div>
               </div>
             </div>
 
             {/* Right Contact Form */}
-            <div className="card contact-form-card" style={{ padding: '2.5rem' }}>
-              <h3 style={{ fontSize: '1.5rem', marginBottom: '0.5rem', color: 'var(--color-primary)' }}>Send Us a Message</h3>
-              <p style={{ fontSize: '0.875rem', color: 'var(--color-text-muted)', marginBottom: '1.75rem' }}>
-                Fill out the form below and a clinical coordinator will contact you within 2 business hours.
-              </p>
+            <div className="card contact-form-card">
+              <div className="contact-form-header">
+                <h3>Send Us a Message</h3>
+                <p>Fill out the form below and a clinical coordinator will contact you within 2 business hours.</p>
+              </div>
 
               {submitted && (
-                <div style={{ padding: '1.25rem', backgroundColor: '#D1FAE5', color: '#065F46', borderRadius: 'var(--radius-md)', marginBottom: '1.5rem', display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
-                  <CheckCircle2 size={22} />
+                <div className="contact-success-alert">
+                  <CheckCircle2 size={20} style={{ flexShrink: 0 }} />
                   <span>Your consultation message has been submitted. Our doctor desk will reply shortly.</span>
                 </div>
               )}
 
               <form onSubmit={handleSubmit}>
-                <div className="contact-form-fields" style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '1.25rem' }}>
+                <div className="contact-form-fields">
                   <div className="form-group">
                     <label className="form-label">Full Name *</label>
                     <input
@@ -186,7 +186,7 @@ export default function ContactUsPage() {
                   </div>
                 </div>
 
-                <div className="contact-form-fields" style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '1.25rem' }}>
+                <div className="contact-form-fields">
                   <div className="form-group">
                     <label className="form-label">Phone Number (Optional)</label>
                     <input
@@ -233,18 +233,39 @@ export default function ContactUsPage() {
         </div>
       </section>
 
-      {/* Embedded Google Maps */}
-      <section style={{ height: '450px', width: '100%', borderTop: '1px solid var(--color-border)' }}>
-        <iframe
-          title="Akansha Dental Clinic Google Maps"
-          src="https://maps.google.com/maps?q=Raj+Business+Park,+RA-5,+Minal+Shopping+St,+Minal+Residency,+Bhopal,+Madhya+Pradesh+462041&t=&z=15&ie=UTF8&iwloc=&output=embed"
-          width="100%"
-          height="100%"
-          style={{ border: 0 }}
-          allowFullScreen=""
-          loading="lazy"
-          referrerPolicy="no-referrer-when-downgrade"
-        />
+      {/* Framed Architectural Google Maps Section */}
+      <section className="section-padding contact-map-band">
+        <div className="container">
+          <div className="contact-map-top">
+            <div>
+              <span className="section-tag">Find Us Easily</span>
+              <h2 className="section-title" style={{ marginBottom: '0.25rem' }}>Minal Residency, Bhopal</h2>
+              <p style={{ margin: 0, fontSize: '0.92rem' }}>Raj Business Park, RA-5, Ground Floor Access with Dedicated Parking</p>
+            </div>
+            <a
+              href="https://www.google.com/maps/dir/?api=1&destination=Raj+Business+Park,+RA-5,+Minal+Shopping+St,+Minal+Residency,+Bhopal,+Madhya+Pradesh+462041"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn btn-primary"
+            >
+              <Navigation size={16} />
+              <span>Get Live Directions</span>
+            </a>
+          </div>
+
+          <div className="contact-map-frame">
+            <iframe
+              title="Akansha Dental Clinic Google Maps"
+              src="https://maps.google.com/maps?q=Raj+Business+Park,+RA-5,+Minal+Shopping+St,+Minal+Residency,+Bhopal,+Madhya+Pradesh+462041&t=&z=15&ie=UTF8&iwloc=&output=embed"
+              width="100%"
+              height="100%"
+              style={{ border: 0 }}
+              allowFullScreen=""
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
+            />
+          </div>
+        </div>
       </section>
     </div>
   );

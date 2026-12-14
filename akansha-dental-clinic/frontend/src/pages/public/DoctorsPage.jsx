@@ -224,11 +224,20 @@ export default function DoctorsPage() {
   const [loading, setLoading] = useState(false);
   const [selectedDoctorModal, setSelectedDoctorModal] = useState(null);
   const [expandedSchedules, setExpandedSchedules] = useState({});
+  const [availabilityFilter, setAvailabilityFilter] = useState('ALL');
   const location = useLocation();
 
   const toggleSchedule = (docId) => {
     setExpandedSchedules((prev) => ({ ...prev, [docId]: !prev[docId] }));
   };
+
+  const visibleDoctors = doctors.filter((doc) => {
+    if (!doc) return false;
+    if (availabilityFilter === 'AVAILABLE') {
+      return doc.active !== false && doc.is_active !== false;
+    }
+    return true;
+  });
 
   useEffect(() => {
     async function fetchDoctors() {
@@ -267,28 +276,55 @@ export default function DoctorsPage() {
   return (
     <div>
       {/* Banner */}
-      <section className="public-page-hero" style={{ backgroundColor: 'var(--color-primary)', color: '#fff', padding: '4rem 0' }}>
+      <section className="public-page-hero public-hero-elevated">
         <div className="container" style={{ textAlign: 'center' }}>
-          <span style={{ color: 'var(--color-accent)', fontWeight: 700, fontSize: '0.85rem', textTransform: 'uppercase', letterSpacing: '0.1em' }}>
-            Dental Specialist Faculty & OPD Schedules
+          <span className="public-hero-pill">
+            Dental Specialist Faculty &amp; OPD Schedules
           </span>
-          <h1 className="public-page-title" style={{ color: '#fff', fontSize: '3rem', margin: '0.5rem 0 1rem' }}>
+          <h1 className="public-page-title" style={{ color: '#fff', fontSize: '3rem', margin: '0.65rem 0 1rem' }}>
             Meet Our Certified Dental Specialists
           </h1>
-          <p style={{ maxWidth: '680px', margin: '0 auto', color: '#CBD5E1', fontSize: '1.05rem', lineHeight: 1.6 }}>
-            Browse verified clinical qualifications, multi-paragraph background profiles, surgical specializations, and daily morning & evening OPD timings.
+          <p style={{ maxWidth: '660px', margin: '0 auto', color: '#CBD5E1', fontSize: '1.05rem', lineHeight: 1.6 }}>
+            Browse verified clinical qualifications, background profiles, surgical specializations, and daily morning &amp; evening OPD timings.
           </p>
         </div>
       </section>
 
       {/* Main Directory */}
-      <section className="section-padding" style={{ backgroundColor: '#f8fafc' }}>
+      <section className="section-padding doctors-directory-section">
         <div className="container">
+          <div className="doctors-filter-toolbar">
+            <div className="doctors-filter-pills" role="tablist" aria-label="Filter specialists by availability">
+              <button
+                type="button"
+                role="tab"
+                aria-selected={availabilityFilter === 'ALL'}
+                onClick={() => setAvailabilityFilter('ALL')}
+                className={`services-filter-pill ${availabilityFilter === 'ALL' ? 'is-active' : ''}`}
+              >
+                All Specialists ({doctors.length})
+              </button>
+              <button
+                type="button"
+                role="tab"
+                aria-selected={availabilityFilter === 'AVAILABLE'}
+                onClick={() => setAvailabilityFilter('AVAILABLE')}
+                className={`services-filter-pill ${availabilityFilter === 'AVAILABLE' ? 'is-active' : ''}`}
+              >
+                Available Today ({doctors.filter((d) => d && d.active !== false && d.is_active !== false).length})
+              </button>
+            </div>
+            <span className="doctors-directory-note">
+              <Shield size={14} color="#0D766E" />
+              <span>NABH &amp; DCI Verified Faculty</span>
+            </span>
+          </div>
+
           {loading ? (
             <Spinner message="Loading dental specialist profiles & clinical schedules..." />
           ) : (
             <div className="doctors-directory-list">
-              {doctors && doctors.filter(Boolean).map((doctor) => {
+              {visibleDoctors.map((doctor) => {
                 const docName = String(doctor?.fullName || doctor?.name || 'Doctor');
                 const docSpecialization = doctor?.specialization || 'Dental Specialist';
                 const docQual = doctor?.qualification || 'BDS, MDS';
