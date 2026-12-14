@@ -88,7 +88,16 @@ export default function Navbar() {
           </ul>
         </nav>
 
-        <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
+        <div className="nav-right-actions">
+          <Link
+            to="/book-appointment"
+            className="mobile-header-book-btn"
+            onClick={closeMobileMenu}
+          >
+            <Calendar size={12} />
+            <span>Book Appointment</span>
+          </Link>
+
           <Link to="/book-appointment" className="btn btn-primary" style={{ display: 'none' }} id="desktop-book-btn">
             <Calendar size={16} />
             Book Appointment
@@ -145,6 +154,7 @@ export default function Navbar() {
           .desktop-nav { display: block !important; }
           #desktop-book-btn { display: inline-flex !important; }
           .mobile-toggle { display: none !important; }
+          .mobile-header-book-btn { display: none !important; }
         }
       `}</style>
     </header>
