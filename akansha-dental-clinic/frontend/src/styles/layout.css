@@ -750,20 +750,22 @@
 .hero-slide-actions {
   display: flex;
   align-items: center;
-  gap: 0.75rem;
-  flex-wrap: wrap;
-  margin-bottom: 1.75rem;
+  justify-content: space-between;
+  gap: 0.55rem;
+  flex-wrap: nowrap;
+  margin-bottom: 1.35rem;
 }
 
 .hero-slide-call {
   display: inline-flex;
   align-items: center;
-  gap: 0.4rem;
+  gap: 0.35rem;
   color: #133E2B;
   font-weight: 800;
-  font-size: 0.88rem;
+  font-size: 0.78rem;
+  white-space: nowrap;
   text-decoration: none;
-  padding: 0.45rem 0.85rem;
+  padding: 0.44rem 0.72rem;
   background: rgba(19, 62, 43, 0.08);
   border-radius: 6px;
   transition: all 0.2s ease;
@@ -777,12 +779,13 @@
 .hero-slide-book-btn {
   display: inline-flex;
   align-items: center;
-  gap: 0.4rem;
+  gap: 0.35rem;
   background-color: #00A88F;
   color: #ffffff !important;
   font-weight: 700;
-  font-size: 0.82rem;
-  padding: 0.5rem 0.95rem;
+  font-size: 0.78rem;
+  white-space: nowrap;
+  padding: 0.44rem 0.78rem;
   border-radius: 6px;
   text-decoration: none;
   transition: all 0.2s ease;
@@ -1741,13 +1744,13 @@ a[href^="tel:"]:active {
 
   .hero-carousel-container {
     width: 100% !important;
-    max-width: 100% !important;
+    max-width: 360px !important;
     margin-left: auto !important;
     margin-right: auto !important;
     min-height: auto !important;
-    border-radius: 18px !important;
-    border: 3px solid #FFFFFF !important;
-    box-shadow: 0 10px 28px rgba(10, 37, 64, 0.08) !important;
+    border-radius: 16px !important;
+    border: 2px solid #FFFFFF !important;
+    box-shadow: 0 10px 26px rgba(10, 37, 64, 0.14) !important;
     overflow: hidden !important;
   }
 
@@ -1771,7 +1774,7 @@ a[href^="tel:"]:active {
 
   .hero-slide-arch-frame {
     width: 100% !important;
-    height: 210px !important;
+    height: 145px !important;
     border-radius: 0 !important;
     border: none !important;
     box-shadow: none !important;
@@ -1788,7 +1791,7 @@ a[href^="tel:"]:active {
   .hero-slide-content {
     width: 100% !important;
     flex: none !important;
-    padding: 1.5rem 1.25rem 1.65rem 1.25rem !important; /* Strictly equal left and right padding */
+    padding: 0.9rem 0.95rem 0.95rem !important;
     display: flex !important;
     flex-direction: column !important;
     align-items: center !important;
@@ -1802,73 +1805,81 @@ a[href^="tel:"]:active {
     display: flex !important;
     align-items: center !important;
     justify-content: center !important;
-    gap: 0.6rem !important;
+    gap: 0.5rem !important;
     width: 100% !important;
-    margin-bottom: 0.65rem !important;
+    margin-bottom: 0.35rem !important;
   }
 
   .hero-slide-tag-line {
-    width: 28px !important;
+    width: 24px !important;
     height: 1.5px !important;
     background-color: #8C7B6D !important;
     opacity: 0.6 !important;
   }
 
   .hero-slide-title {
-    font-size: 1.45rem !important;
-    margin-bottom: 0.45rem !important;
-    line-height: 1.25 !important;
+    font-size: 1.22rem !important;
+    margin-bottom: 0.3rem !important;
+    line-height: 1.22 !important;
     text-align: center !important;
     width: 100% !important;
   }
 
   .hero-slide-subtitle {
-    font-size: 0.82rem !important;
-    margin-bottom: 1.15rem !important;
+    font-size: 0.78rem !important;
+    margin-bottom: 0.75rem !important;
     max-width: 100% !important;
     margin-left: auto !important;
     margin-right: auto !important;
     text-align: center !important;
-    line-height: 1.5 !important;
+    line-height: 1.4 !important;
   }
 
   .hero-slide-actions {
     display: flex !important;
-    justify-content: center !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    justify-content: space-between !important;
     align-items: center !important;
-    gap: 0.55rem !important;
-    margin-bottom: 1.15rem !important;
+    gap: 0.5rem !important;
+    margin-bottom: 0.65rem !important;
     width: 100% !important;
-    margin-left: auto !important;
-    margin-right: auto !important;
   }
 
   .hero-slide-call {
-    font-size: 0.78rem !important;
-    padding: 0.45rem 0.75rem !important;
-    border-radius: 6px !important;
+    flex: 1 1 0 !important;
+    justify-content: center !important;
+    white-space: nowrap !important;
+    font-size: 0.71rem !important;
+    padding: 0.42rem 0.5rem !important;
+    border-radius: 7px !important;
+    letter-spacing: -0.01em !important;
   }
 
   .hero-slide-book-btn {
-    font-size: 0.78rem !important;
-    padding: 0.45rem 0.82rem !important;
+    flex: 1 1 0 !important;
+    justify-content: center !important;
+    white-space: nowrap !important;
+    font-size: 0.71rem !important;
+    padding: 0.42rem 0.5rem !important;
     background-color: #00875a !important;
     color: #ffffff !important;
-    border-radius: 6px !important;
+    border-radius: 7px !important;
     box-shadow: 0 4px 10px rgba(0, 135, 90, 0.25) !important;
+    letter-spacing: -0.01em !important;
   }
 
   .hero-slide-location {
     text-align: center !important;
-    font-size: 0.72rem !important;
+    font-size: 0.7rem !important;
     width: 100% !important;
     margin: 0 auto !important;
   }
 
   .hero-carousel-btn {
-    top: 105px !important;
-    width: 32px !important;
-    height: 32px !important;
+    top: 72px !important;
+    width: 30px !important;
+    height: 30px !important;
   }
 
   /* 2. Horizontal Left-to-Right Scrolling Row */

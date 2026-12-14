@@ -151,18 +151,6 @@ export default function HeroFeatureCarousel() {
       >
         <ChevronRight size={20} />
       </button>
-
-      {/* Pagination Dots */}
-      <div className="hero-carousel-dots">
-        {SLIDES.map((s, idx) => (
-          <button
-            key={s.id}
-            onClick={() => setCurrent(idx)}
-            className={`hero-carousel-dot ${current === idx ? 'active' : ''}`}
-            aria-label={`Go to slide ${idx + 1}: ${s.title}`}
-          />
-        ))}
-      </div>
     </div>
   );
 }
