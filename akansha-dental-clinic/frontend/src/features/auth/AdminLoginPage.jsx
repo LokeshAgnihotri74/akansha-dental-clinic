@@ -178,7 +178,7 @@ export const AdminLoginPage = () => {
         </div>
 
         {/* Top Navigation */}
-        <div className="admin-auth-top-nav" style={{ position: 'relative', zIndex: 3 }}>
+        <div className="admin-auth-top-nav">
           <Link to="/" className="admin-back-btn">
             <ArrowLeft size={15} />
             <span className="admin-back-label-desktop">Return to Clinic Website</span>
@@ -187,7 +187,7 @@ export const AdminLoginPage = () => {
         </div>
 
         {/* Login Card */}
-        <div className="admin-login-card" style={{ position: 'relative', zIndex: 3 }}>
+        <div className="admin-login-card">
           <div className="admin-login-header">
             <div className="admin-logo-circle">
               <DentalLogo size={32} light={true} />

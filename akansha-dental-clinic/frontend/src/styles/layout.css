@@ -2782,9 +2782,13 @@ a[href^="tel:"]:active {
 }
 
 .admin-auth-top-nav {
-  position: absolute;
-  top: 1.75rem;
-  right: 2rem;
+  position: relative;
+  z-index: 4;
+  width: 100%;
+  max-width: 440px;
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 1rem;
 }
 
 .admin-back-btn {
@@ -2811,6 +2815,8 @@ a[href^="tel:"]:active {
 }
 
 .admin-login-card {
+  position: relative;
+  z-index: 3;
   width: 100%;
   max-width: 440px;
   background: #FFFFFF;
