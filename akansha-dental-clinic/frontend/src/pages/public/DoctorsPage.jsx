@@ -18,6 +18,7 @@ import {
 } from 'lucide-react';
 import doctorService from '../../services/doctorService';
 import Spinner from '../../components/Spinner';
+import Page3DStage from '../../components/Page3DStage';
 
 const DEFAULT_DOCTORS = [
   {
@@ -275,23 +276,34 @@ export default function DoctorsPage() {
 
   return (
     <div>
-      {/* Banner */}
-      <section className="public-page-hero public-hero-elevated">
-        <div className="container" style={{ textAlign: 'center' }}>
-          <span className="public-hero-pill">
-            Dental Specialist Faculty &amp; OPD Schedules
-          </span>
-          <h1 className="public-page-title" style={{ color: '#fff', fontSize: '3rem', margin: '0.65rem 0 1rem' }}>
-            Meet Our Certified Dental Specialists
-          </h1>
-          <p style={{ maxWidth: '660px', margin: '0 auto', color: '#CBD5E1', fontSize: '1.05rem', lineHeight: 1.6 }}>
-            Browse verified clinical qualifications, background profiles, surgical specializations, and daily morning &amp; evening OPD timings.
-          </p>
-        </div>
-      </section>
+      <Page3DStage
+        imageUrl="/images/hero/dental-comfort-3d.jpg"
+        canvasVariant="doctors-constellation"
+        motionVariant="float-zoom"
+        className="doctors-3d-stage"
+      >
+        {/* Banner */}
+        <section className="public-page-hero public-hero-elevated public-hero-transparent">
+          <div className="container" style={{ textAlign: 'center' }}>
+            <span className="public-hero-pill">
+              <Stethoscope size={14} style={{ marginRight: '5px', verticalAlign: '-2px' }} />
+              Dental Specialist Faculty &amp; OPD Schedules
+            </span>
+            <h1 className="public-page-title" style={{ color: '#fff', fontSize: '3rem', margin: '0.65rem 0 1rem' }}>
+              Meet Our Certified Dental Specialists
+            </h1>
+            <p style={{ maxWidth: '660px', margin: '0 auto', color: '#CBD5E1', fontSize: '1.05rem', lineHeight: 1.6 }}>
+              Browse verified clinical qualifications, background profiles, surgical specializations, and daily morning &amp; evening OPD timings.
+            </p>
+            <div className="public-hero-trust-strip">
+              <span><Award size={15} color="#38F2D1" /> MDS Specialist Faculty</span>
+              <span><Clock size={15} color="#38F2D1" /> Daily Morning &amp; Evening OPD</span>
+            </div>
+          </div>
+        </section>
 
-      {/* Main Directory */}
-      <section className="section-padding doctors-directory-section">
+        {/* Main Directory */}
+        <section className="section-padding page-3d-band doctors-directory-section">
         <div className="container">
           <div className="doctors-filter-toolbar">
             <div className="doctors-filter-pills" role="tablist" aria-label="Filter specialists by availability">
@@ -525,8 +537,9 @@ export default function DoctorsPage() {
               })}
             </div>
           )}
-        </div>
-      </section>
+          </div>
+        </section>
+      </Page3DStage>
 
       {/* Modal: Complete Doctor Profile & Schedule Details */}
       {selectedDoctorModal && (

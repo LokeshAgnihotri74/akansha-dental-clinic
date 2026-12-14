@@ -404,33 +404,200 @@ export default function Hero3DSceneLayer({ pointerRef, variant = 'hero-tooth' })
         }
         drawParticles(elapsed, px, py, '147, 197, 253');
       } else if (variant === 'philosophy-prism') {
-        // Variant 3 (About Philosophy): Nested Rotating 3D Octahedron Crystals & Perspective Grid
-        const cx = width * (isCompact ? 0.5 : 0.32) + px * 16;
-        const cy = height * 0.48 + py * 12;
-        const scale = minDim * 0.22;
-        const octVerts = [[0, -1.35, 0], [1.1, 0, 0], [0, 0, 1.1], [-1.1, 0, 0], [0, 0, -1.1], [0, 1.35, 0]];
+        // Variant 3 (About Us Full Stage): Grand Nested Rotating 3D Octahedron Crystals, Orbital Halo & Perspective Matrix
+        const cx = width * (isCompact ? 0.52 : 0.72) + px * 20;
+        const cy = height * 0.44 + py * 14;
+        const scale = minDim * (isCompact ? 0.25 : 0.27);
+
+        const aura = ctx.createRadialGradient(cx, cy, 8, cx, cy, scale * 2.2);
+        aura.addColorStop(0, 'rgba(56, 242, 209, 0.25)');
+        aura.addColorStop(0.5, 'rgba(56, 189, 248, 0.08)');
+        aura.addColorStop(1, 'rgba(6, 22, 40, 0)');
+        ctx.fillStyle = aura;
+        ctx.beginPath();
+        ctx.arc(cx, cy, scale * 2.2, 0, Math.PI * 2);
+        ctx.fill();
+
+        const octVerts = [[0, -1.4, 0], [1.15, 0, 0], [0, 0, 1.15], [-1.15, 0, 0], [0, 0, -1.15], [0, 1.4, 0]];
         const octEdges = [
           [0, 1], [0, 2], [0, 3], [0, 4],
           [5, 1], [5, 2], [5, 3], [5, 4],
           [1, 2], [2, 3], [3, 4], [4, 1]
         ];
-        drawPolyhedron(octVerts, octEdges, cx, cy, scale, 0.32 - py * 0.3, elapsed * 0.55 + px * 0.4, elapsed * 0.2, '56, 242, 209', 1.35);
-        const innerVerts = octVerts.map(([x, y, z]) => [x * 0.56, y * 0.56, z * 0.56]);
-        drawPolyhedron(innerVerts, octEdges, cx, cy, scale, -0.4 + py * 0.2, -elapsed * 0.85, 0.3, '255, 255, 255', 1.1);
+        drawPolyhedron(octVerts, octEdges, cx, cy, scale, 0.32 - py * 0.3, elapsed * 0.55 + px * 0.4, elapsed * 0.2, '56, 242, 209', 1.5);
+        const innerVerts = octVerts.map(([x, y, z]) => [x * 0.58, y * 0.58, z * 0.58]);
+        drawPolyhedron(innerVerts, octEdges, cx, cy, scale, -0.4 + py * 0.2, -elapsed * 0.9, 0.3, '255, 255, 255', 1.25);
+
+        drawRing3D(cx, cy, scale, 1.65, 1.1 - py * 0.2, elapsed * 0.4, 0.35, elapsed * 0.75, 'rgba(56, 242, 209, 0.45)', 1.4);
+        drawRing3D(cx, cy, scale, 1.92, -0.85 + py * 0.2, -elapsed * 0.3, -0.45, -elapsed * 0.55, 'rgba(125, 211, 252, 0.36)', 1.3);
 
         // 3D Perspective floor grid lines
         ctx.strokeStyle = 'rgba(56, 242, 209, 0.16)';
         ctx.lineWidth = 1;
-        for (let g = -4; g <= 4; g++) {
+        for (let g = -5; g <= 5; g++) {
           const zShift = ((elapsed * 0.6) % 1) * 0.6;
-          const p1 = project(g * 0.9, 1.65, -2.5 + zShift, width * 0.5, height * 0.52, minDim * 0.24);
-          const p2 = project(g * 0.9, 1.65, 2.5 + zShift, width * 0.5, height * 0.52, minDim * 0.24);
+          const p1 = project(g * 0.85, 1.68, -2.5 + zShift, width * 0.5, height * 0.54, minDim * 0.28);
+          const p2 = project(g * 0.85, 1.68, 2.5 + zShift, width * 0.5, height * 0.54, minDim * 0.28);
           ctx.beginPath();
           ctx.moveTo(p1.x, p1.y);
           ctx.lineTo(p2.x, p2.y);
           ctx.stroke();
         }
         drawParticles(elapsed, px, py);
+      } else if (variant === 'doctors-constellation') {
+        // Variant (Our Doctors Full Stage): Floating 3D Twin DNA Helix + Gyroscope Nucleus + Medical Constellation
+        const cx = width * (isCompact ? 0.5 : 0.76) + px * 22;
+        const cy = height * 0.46 + py * 16;
+        const scale = minDim * (isCompact ? 0.23 : 0.26);
+
+        const glow = ctx.createRadialGradient(cx, cy, 8, cx, cy, scale * 2.1);
+        glow.addColorStop(0, 'rgba(56, 189, 248, 0.26)');
+        glow.addColorStop(0.55, 'rgba(56, 242, 209, 0.12)');
+        glow.addColorStop(1, 'rgba(6, 22, 40, 0)');
+        ctx.fillStyle = glow;
+        ctx.beginPath();
+        ctx.arc(cx, cy, scale * 2.1, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Vertical Twin 3D DNA Helix Spine
+        const steps = 28;
+        const ptsA = [];
+        const ptsB = [];
+        for (let i = 0; i <= steps; i++) {
+          const t = (i / steps) * 3.4 - 1.7;
+          const ang = t * 2.8 + elapsed * 1.45;
+          const [ax, ay, az] = rotatePoint(Math.cos(ang) * 0.78, t, Math.sin(ang) * 0.78, 0.18 - py * 0.25, px * 0.4, 0.12);
+          const [bx, by, bz] = rotatePoint(Math.cos(ang + Math.PI) * 0.78, t, Math.sin(ang + Math.PI) * 0.78, 0.18 - py * 0.25, px * 0.4, 0.12);
+          ptsA.push(project(ax, ay, az, cx, cy, scale));
+          ptsB.push(project(bx, by, bz, cx, cy, scale));
+        }
+        [ptsA, ptsB].forEach((strand, idx) => {
+          ctx.beginPath();
+          strand.forEach((p, i) => (i === 0 ? ctx.moveTo(p.x, p.y) : ctx.lineTo(p.x, p.y)));
+          ctx.strokeStyle = idx === 0 ? 'rgba(56, 242, 209, 0.68)' : 'rgba(125, 211, 252, 0.58)';
+          ctx.lineWidth = 2;
+          ctx.stroke();
+        });
+        for (let i = 0; i <= steps; i += 2) {
+          ctx.strokeStyle = 'rgba(224, 255, 249, 0.28)';
+          ctx.lineWidth = 1.1;
+          ctx.beginPath();
+          ctx.moveTo(ptsA[i].x, ptsA[i].y);
+          ctx.lineTo(ptsB[i].x, ptsB[i].y);
+          ctx.stroke();
+
+          ctx.fillStyle = 'rgba(224, 255, 249, 0.85)';
+          ctx.beginPath();
+          ctx.arc(ptsA[i].x, ptsA[i].y, 2.3 * ptsA[i].depth, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        // Gyroscope Rings + Electron Beacons
+        [
+          { tiltX: 1.05, tiltZ: 0.45, speed: 1.05, color: 'rgba(56, 242, 209, 0.44)' },
+          { tiltX: -0.95, tiltZ: -0.5, speed: -0.82, color: 'rgba(125, 211, 252, 0.38)' }
+        ].forEach((orb, idx) => {
+          drawRing3D(cx, cy, scale, 1.58, orb.tiltX + py * 0.2, elapsed * 0.35 + px * 0.3, orb.tiltZ, elapsed * orb.speed, orb.color, 1.45);
+          const a = elapsed * orb.speed + idx * 2.4;
+          const [ex, ey, ez] = rotatePoint(Math.cos(a) * 1.58, 0, Math.sin(a) * 1.58, orb.tiltX + py * 0.2, elapsed * 0.35 + px * 0.3, orb.tiltZ);
+          const ept = project(ex, ey, ez, cx, cy, scale);
+          ctx.fillStyle = '#E0FFF9';
+          ctx.beginPath();
+          ctx.arc(ept.x, ept.y, 3.4 * ept.depth, 0, Math.PI * 2);
+          ctx.fill();
+        });
+        drawParticles(elapsed, px, py, '125, 211, 252');
+      } else if (variant === 'services-holomatrix') {
+        // Variant (Dental Services Full Stage): Rotating 3D Geodesic Precision Sphere + Laser Scan Discs
+        const cx = width * (isCompact ? 0.5 : 0.24) + px * 22;
+        const cy = height * 0.46 + py * 14;
+        const scale = minDim * (isCompact ? 0.25 : 0.28);
+
+        const glow = ctx.createRadialGradient(cx, cy, 8, cx, cy, scale * 2.2);
+        glow.addColorStop(0, 'rgba(56, 242, 209, 0.26)');
+        glow.addColorStop(0.5, 'rgba(0, 168, 143, 0.12)');
+        glow.addColorStop(1, 'rgba(6, 22, 40, 0)');
+        ctx.fillStyle = glow;
+        ctx.beginPath();
+        ctx.arc(cx, cy, scale * 2.2, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Multi-ring wireframe globe + tilted torus sweep
+        for (let lat = -3; lat <= 3; lat++) {
+          const yLat = lat * 0.32;
+          const rad = Math.sqrt(Math.max(0.08, 1.35 - yLat * yLat));
+          drawRing3D(cx, cy + yLat * scale * 0.72, scale, rad, 1.25 - py * 0.25, elapsed * 0.35 + px * 0.35, 0.15, elapsed * 0.65, lat === 0 ? 'rgba(56, 242, 209, 0.68)' : 'rgba(56, 242, 209, 0.3)', lat === 0 ? 1.8 : 1.15);
+        }
+        for (let lon = 0; lon < 4; lon++) {
+          drawRing3D(cx, cy, scale, 1.16, 0.25 - py * 0.2, elapsed * 0.5 + (lon * Math.PI) / 4 + px * 0.3, 0.2, elapsed * 0.4, 'rgba(125, 211, 252, 0.34)', 1.2);
+        }
+        // Sweeping Vertical Diagnostic Ring
+        const sweepY = Math.sin(elapsed * 1.25) * 1.05;
+        drawRing3D(cx, cy + sweepY * scale * 0.78, scale, 1.48 - Math.abs(sweepY) * 0.2, 1.2, 0, 0, elapsed * 1.5, 'rgba(224, 255, 249, 0.8)', 2.0);
+        drawParticles(elapsed, px, py, '167, 243, 208');
+      } else if (variant === 'gallery-aperture') {
+        // Variant (Gallery Full Stage): 3D Optical Aperture Blades + Floating Volumetric Viewport Frames
+        const cx = width * (isCompact ? 0.5 : 0.74) + px * 20;
+        const cy = height * 0.46 + py * 14;
+        const scale = minDim * (isCompact ? 0.25 : 0.27);
+
+        const glow = ctx.createRadialGradient(cx, cy, 8, cx, cy, scale * 2.15);
+        glow.addColorStop(0, 'rgba(125, 211, 252, 0.24)');
+        glow.addColorStop(0.5, 'rgba(56, 242, 209, 0.14)');
+        glow.addColorStop(1, 'rgba(6, 22, 40, 0)');
+        ctx.fillStyle = glow;
+        ctx.beginPath();
+        ctx.arc(cx, cy, scale * 2.15, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Floating 3D Tilted Viewport Planes
+        [
+          { size: 1.25, z: -0.35, col: 'rgba(56, 242, 209, 0.55)', spd: 0.45 },
+          { size: 0.92, z: 0.25, col: 'rgba(125, 211, 252, 0.5)', spd: -0.6 },
+          { size: 0.58, z: 0.65, col: 'rgba(255, 255, 255, 0.42)', spd: 0.8 }
+        ].forEach((frame, idx) => {
+          const fVerts = [
+            [-frame.size, -frame.size * 0.68, frame.z],
+            [frame.size, -frame.size * 0.68, frame.z],
+            [frame.size, frame.size * 0.68, frame.z],
+            [-frame.size, frame.size * 0.68, frame.z]
+          ];
+          const fEdges = [[0, 1], [1, 2], [2, 3], [3, 0], [0, 2]];
+          drawPolyhedron(fVerts, fEdges, cx, cy, scale, 0.22 - py * 0.3, Math.sin(elapsed * 0.5 + idx) * 0.45 + px * 0.4, elapsed * frame.spd * 0.25, idx === 0 ? '56, 242, 209' : '125, 211, 252', 1.45);
+        });
+
+        drawRing3D(cx, cy, scale, 1.72, 1.05 - py * 0.2, elapsed * 0.4, 0.3, elapsed * 0.9, 'rgba(56, 242, 209, 0.48)', 1.5);
+        drawRing3D(cx, cy, scale, 1.98, -0.75 + py * 0.2, -elapsed * 0.35, -0.4, -elapsed * 0.65, 'rgba(255, 255, 255, 0.28)', 1.2);
+        drawParticles(elapsed, px, py, '147, 197, 253');
+      } else if (variant === 'contact-beacon') {
+        // Variant (Contact Us Direct Lines Stage): 3D Telemetry Radar Beacon + Orbiting Signal Waves
+        const cx = width * (isCompact ? 0.5 : 0.22) + px * 20;
+        const cy = height * 0.48 + py * 14;
+        const scale = minDim * (isCompact ? 0.24 : 0.26);
+
+        const glow = ctx.createRadialGradient(cx, cy, 8, cx, cy, scale * 2.2);
+        glow.addColorStop(0, 'rgba(56, 242, 209, 0.28)');
+        glow.addColorStop(0.5, 'rgba(14, 165, 233, 0.12)');
+        glow.addColorStop(1, 'rgba(6, 22, 40, 0)');
+        ctx.fillStyle = glow;
+        ctx.beginPath();
+        ctx.arc(cx, cy, scale * 2.2, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Diamond Signal Core
+        const cVerts = [[0, -1.05, 0], [0.82, 0, 0], [0, 0, 0.82], [-0.82, 0, 0], [0, 0, -0.82], [0, 1.05, 0]];
+        const cEdges = [[0, 1], [0, 2], [0, 3], [0, 4], [5, 1], [5, 2], [5, 3], [5, 4], [1, 2], [2, 3], [3, 4], [4, 1]];
+        drawPolyhedron(cVerts, cEdges, cx, cy, scale, 0.28 - py * 0.3, elapsed * 0.8 + px * 0.45, 0.15, '56, 242, 209', 1.55);
+
+        // Expanding 3D Radar Signal Rings
+        for (let r = 0; r < 4; r++) {
+          const ph = (elapsed * 0.52 + r * 0.25) % 1;
+          const rad = 0.75 + ph * 1.45;
+          const al = (1 - ph) * 0.65;
+          drawRing3D(cx, cy, scale, rad, 1.15 - py * 0.2, elapsed * 0.3 + px * 0.25, 0.22 * r, elapsed * 0.7, `rgba(56, 242, 209, ${al.toFixed(2)})`, 1.65);
+        }
+        drawRing3D(cx, cy, scale, 1.65, -0.65 + py * 0.2, -elapsed * 0.45, 0.8, elapsed * 0.9, 'rgba(125, 211, 252, 0.45)', 1.35);
+        drawParticles(elapsed, px, py, '167, 243, 208');
       } else if (variant === 'doctors-atom') {
         // Variant 4 (Doctors Directory): 3D Gyroscope Atom Orbitals + Rotating Cube Nucleus
         const cx = width * 0.82 + px * 20;

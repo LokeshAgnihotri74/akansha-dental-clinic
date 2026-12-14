@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Phone, Mail, MapPin, Clock, Send, ShieldAlert, CheckCircle2, Navigation } from 'lucide-react';
 import inquiryService from '../../services/inquiryService';
 import Button from '../../components/Button';
+import Page3DStage from '../../components/Page3DStage';
 import { useToast } from '../../context/ToastContext';
 
 export default function ContactUsPage() {
@@ -47,23 +48,34 @@ export default function ContactUsPage() {
 
   return (
     <div>
-      {/* Banner */}
-      <section className="public-page-hero public-hero-elevated">
-        <div className="container" style={{ textAlign: 'center' }}>
-          <span className="public-hero-pill">
-            Get in Touch
-          </span>
-          <h1 className="public-page-title" style={{ color: '#fff', fontSize: '3rem', margin: '0.65rem 0 1rem' }}>
-            Contact Akansha Dental Clinic
-          </h1>
-          <p style={{ maxWidth: '620px', margin: '0 auto', color: '#CBD5E1', fontSize: '1.08rem', lineHeight: 1.6 }}>
-            Have questions regarding treatment plans, costs, or dental insurance? Our patient concierge desk is here to assist you.
-          </p>
-        </div>
-      </section>
+      <Page3DStage
+        imageUrl="/images/hero/hero-tpl-5.jpg"
+        canvasVariant="contact-beacon"
+        motionVariant="dolly"
+        className="contact-3d-stage"
+      >
+        {/* Banner */}
+        <section className="public-page-hero public-hero-elevated public-hero-transparent">
+          <div className="container" style={{ textAlign: 'center' }}>
+            <span className="public-hero-pill">
+              <Phone size={14} style={{ marginRight: '5px', verticalAlign: '-2px' }} />
+              Get in Touch
+            </span>
+            <h1 className="public-page-title" style={{ color: '#fff', fontSize: '3rem', margin: '0.65rem 0 1rem' }}>
+              Contact Akansha Dental Clinic
+            </h1>
+            <p style={{ maxWidth: '620px', margin: '0 auto', color: '#CBD5E1', fontSize: '1.08rem', lineHeight: 1.6 }}>
+              Have questions regarding treatment plans, costs, or dental insurance? Our patient concierge desk is here to assist you.
+            </p>
+            <div className="public-hero-trust-strip">
+              <span><Phone size={15} color="#38F2D1" /> 24/7 Emergency Triage</span>
+              <span><Clock size={15} color="#38F2D1" /> Reply Within 2 Business Hours</span>
+            </div>
+          </div>
+        </section>
 
-      {/* Main Content */}
-      <section className="section-padding contact-concierge-section">
+        {/* Main Content — Direct Lines & Consultation Form */}
+        <section className="section-padding page-3d-band contact-concierge-section">
         <div className="container">
           <div className="contact-page-grid">
             {/* Left Info Column — Interactive Quick Action Cards */}
@@ -231,7 +243,8 @@ export default function ContactUsPage() {
             </div>
           </div>
         </div>
-      </section>
+        </section>
+      </Page3DStage>
 
       {/* Framed Architectural Google Maps Section */}
       <section className="section-padding contact-map-band">

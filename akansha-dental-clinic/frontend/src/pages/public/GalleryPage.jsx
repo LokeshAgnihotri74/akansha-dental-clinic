@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { ZoomIn, ShieldCheck, Sparkles, Camera } from 'lucide-react';
 import Modal from '../../components/Modal';
+import Page3DStage from '../../components/Page3DStage';
 
 const GALLERY_ITEMS = [
   {
@@ -58,28 +59,34 @@ export default function GalleryPage() {
 
   return (
     <div>
-      {/* Elevated Hero Banner */}
-      <section className="public-page-hero public-hero-elevated">
-        <div className="container" style={{ textAlign: 'center' }}>
-          <span className="public-hero-pill">
-            <Camera size={14} style={{ marginRight: '5px', verticalAlign: '-2px' }} />
-            Facility &amp; Technology Showcase
-          </span>
-          <h1 className="public-page-title" style={{ color: '#fff', fontSize: '3rem', margin: '0.65rem 0 1rem' }}>
-            Clinic Infrastructure &amp; Equipment
-          </h1>
-          <p style={{ maxWidth: '640px', margin: '0 auto', color: '#CBD5E1', fontSize: '1.08rem', lineHeight: 1.6 }}>
-            Tour our modern clinical suites, hospital-grade sterilization center, and high-precision digital dental equipment.
-          </p>
-          <div className="public-hero-trust-strip">
-            <span><ShieldCheck size={15} color="#38F2D1" /> Class-B Sterile Bays</span>
-            <span><Sparkles size={15} color="#38F2D1" /> Digital 3D Operatories</span>
+      <Page3DStage
+        imageUrl="/images/about/digital-opg-radiography.jpg"
+        canvasVariant="gallery-aperture"
+        motionVariant="tilt-wave"
+        className="gallery-3d-stage"
+      >
+        {/* Elevated Hero Banner */}
+        <section className="public-page-hero public-hero-elevated public-hero-transparent">
+          <div className="container" style={{ textAlign: 'center' }}>
+            <span className="public-hero-pill">
+              <Camera size={14} style={{ marginRight: '5px', verticalAlign: '-2px' }} />
+              Facility &amp; Technology Showcase
+            </span>
+            <h1 className="public-page-title" style={{ color: '#fff', fontSize: '3rem', margin: '0.65rem 0 1rem' }}>
+              Clinic Infrastructure &amp; Equipment
+            </h1>
+            <p style={{ maxWidth: '640px', margin: '0 auto', color: '#CBD5E1', fontSize: '1.08rem', lineHeight: 1.6 }}>
+              Tour our modern clinical suites, hospital-grade sterilization center, and high-precision digital dental equipment.
+            </p>
+            <div className="public-hero-trust-strip">
+              <span><ShieldCheck size={15} color="#38F2D1" /> Class-B Sterile Bays</span>
+              <span><Sparkles size={15} color="#38F2D1" /> Digital 3D Operatories</span>
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
 
-      {/* Architectural Gallery Grid */}
-      <section className="section-padding gallery-showcase-section">
+        {/* Architectural Gallery Grid */}
+        <section className="section-padding page-3d-band gallery-showcase-section">
         <div className="container">
           <div className="services-filter-bar" role="tablist" aria-label="Filter clinic gallery">
             {categories.map((cat) => (
@@ -127,7 +134,8 @@ export default function GalleryPage() {
             ))}
           </div>
         </div>
-      </section>
+        </section>
+      </Page3DStage>
 
       {/* Lightbox Modal */}
       {activeImage && (

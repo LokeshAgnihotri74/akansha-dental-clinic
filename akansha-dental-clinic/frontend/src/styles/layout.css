@@ -5963,3 +5963,120 @@ a[href^="tel:"]:active {
   }
 }
 
+/* ==========================================================================
+   Continuous Full-Page 3D Stages (About, Doctors, Services, Gallery, Contact)
+   ========================================================================== */
+.page-3d-stage .page-3d-scrim {
+  background: linear-gradient(
+    180deg,
+    rgba(5, 19, 34, 0.56) 0%,
+    rgba(8, 29, 52, 0.52) 50%,
+    rgba(4, 16, 29, 0.62) 100%
+  ) !important;
+}
+
+.public-page-hero.public-hero-transparent,
+.page-3d-stage .public-hero-elevated.public-hero-transparent {
+  background: transparent !important;
+  border-bottom: 1px solid rgba(56, 242, 209, 0.2);
+}
+
+.page-3d-stage .public-hero-transparent::before {
+  display: none;
+}
+
+.page-3d-stage .page-3d-band,
+.page-3d-stage .doctors-directory-section,
+.page-3d-stage .gallery-showcase-section,
+.page-3d-stage .contact-concierge-section,
+.page-3d-stage .services-page-section {
+  background: transparent !important;
+  background-color: transparent !important;
+  border-top: 1px solid rgba(56, 242, 209, 0.14);
+}
+
+/* Typography & Tags inside Dark 3D Page Bands */
+.page-3d-stage .sterility-grand-section .section-tag,
+.page-3d-stage .contact-left-col .section-tag {
+  color: #38F2D1;
+  background: rgba(6, 22, 40, 0.62);
+  border: 1px solid rgba(56, 242, 209, 0.45);
+  padding: 0.35rem 0.9rem;
+  border-radius: var(--radius-full);
+  display: inline-block;
+  margin-bottom: 0.75rem;
+}
+
+.page-3d-stage .sterility-grand-section .section-title,
+.page-3d-stage .contact-left-col .section-title {
+  color: #FFFFFF;
+  text-shadow: 0 2px 14px rgba(5, 19, 34, 0.65);
+}
+
+.page-3d-stage .sterility-grand-section .section-header p,
+.page-3d-stage .contact-left-col .contact-lead-copy {
+  color: #E2E8F0;
+  text-shadow: 0 1px 10px rgba(5, 19, 34, 0.55);
+}
+
+/* Filter Pills & Toolbar over Dark 3D Stage */
+.page-3d-stage .services-filter-pill {
+  background: rgba(6, 22, 40, 0.62);
+  border: 1px solid rgba(56, 242, 209, 0.32);
+  color: #E2E8F0;
+  backdrop-filter: blur(8px);
+  box-shadow: 0 6px 18px rgba(4, 15, 28, 0.28);
+}
+
+.page-3d-stage .services-filter-pill:hover {
+  border-color: #38F2D1;
+  color: #FFFFFF;
+  background: rgba(0, 168, 143, 0.25);
+}
+
+.page-3d-stage .services-filter-pill.is-active {
+  background: linear-gradient(135deg, #00A88F 0%, #00D4B2 100%);
+  border-color: #38F2D1;
+  color: #04111F;
+  box-shadow: 0 8px 22px rgba(0, 212, 178, 0.36);
+}
+
+.page-3d-stage .doctors-directory-note {
+  background: rgba(6, 22, 40, 0.65);
+  border: 1px solid rgba(56, 242, 209, 0.4);
+  color: #38F2D1;
+  backdrop-filter: blur(8px);
+}
+
+.page-3d-stage .doctors-directory-note svg {
+  color: #38F2D1 !important;
+}
+
+/* Elevated Frosted Cards floating cleanly above 3D Stages */
+.page-3d-stage .doctor-profile-card,
+.page-3d-stage .services-page-card,
+.page-3d-stage .gallery-showcase-card,
+.page-3d-stage .contact-channel-card:not(.is-emergency),
+.page-3d-stage .contact-form-card {
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 18px 42px rgba(3, 10, 20, 0.36);
+}
+
+.page-3d-stage .contact-channel-card.is-emergency {
+  background: rgba(255, 250, 250, 0.97);
+  box-shadow: 0 18px 42px rgba(3, 10, 20, 0.36);
+}
+
+/* Contact Map Band crisp top divider right below Direct Lines 3D Stage */
+.contact-map-band {
+  border-top: 3px solid rgba(0, 212, 178, 0.42);
+}
+
+@media (max-width: 768px) {
+  .page-3d-stage .page-3d-band {
+    padding: 1.85rem 0;
+  }
+}
+
+
