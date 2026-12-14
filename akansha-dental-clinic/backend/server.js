@@ -76,11 +76,26 @@ app.use('/api/v1/settings', settingsRoutes);
 // Serve Frontend Static Production Build (Unified Single Domain Link)
 const frontendDistPath = path.join(__dirname, '../frontend/dist');
 if (fs.existsSync(frontendDistPath)) {
-  app.use(express.static(frontendDistPath));
+  app.use(express.static(frontendDistPath, {
+    setHeaders: (res, filePath) => {
+      if (filePath.endsWith('index.html')) {
+        res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate, proxy-revalidate');
+      } else if (filePath.includes(`${path.sep}assets${path.sep}`)) {
+        res.setHeader('Cache-Control', 'public, max-age=31536000, immutable');
+      }
+    }
+  }));
+
   app.get('*', (req, res, next) => {
-    if (req.path.startsWith('/api')) {
+    if (
+      req.path.startsWith('/api') ||
+      req.path.startsWith('/assets/') ||
+      req.path.startsWith('/images/') ||
+      path.extname(req.path) !== ''
+    ) {
       return next();
     }
+    res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate, proxy-revalidate');
     res.sendFile(path.join(frontendDistPath, 'index.html'));
   });
 }
