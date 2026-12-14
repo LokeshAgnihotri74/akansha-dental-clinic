@@ -118,6 +118,28 @@
   gap: 3.5rem;
 }
 
+.clinic-3d-fullbleed {
+  --hero-tilt-x: 0;
+  --hero-tilt-y: 0;
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  background-color: #061628;
+  perspective: 1100px;
+}
+
+.clinic-3d-fullbleed.hero-fullbleed {
+  padding: 3.5rem 0 3.25rem;
+}
+
+.clinic-3d-fullbleed > .hero-text-foreground {
+  transform: none !important;
+}
+
+.hero-editorial-left {
+  padding: 0.5rem 0;
+}
+
 .clinic-3d-box,
 .hero-animated-box {
   --hero-tilt-x: 0;
@@ -319,9 +341,18 @@
   z-index: 2;
   background: linear-gradient(
     165deg,
-    rgba(6, 22, 40, 0.30) 0%,
-    rgba(10, 37, 64, 0.42) 55%,
-    rgba(6, 22, 40, 0.54) 100%
+    rgba(6, 22, 40, 0.42) 0%,
+    rgba(10, 37, 64, 0.56) 55%,
+    rgba(6, 22, 40, 0.68) 100%
+  );
+}
+
+.hero-bg-scrim.hero-bg-scrim-light {
+  background: linear-gradient(
+    165deg,
+    rgba(248, 250, 252, 0.90) 0%,
+    rgba(240, 253, 250, 0.86) 50%,
+    rgba(248, 250, 252, 0.92) 100%
   );
 }
 
@@ -383,59 +414,69 @@
   transition: transform 0.22s ease-out;
 }
 
+.hero-fullbleed .hero-badge,
 .hero-animated-box .hero-badge {
-  background: rgba(255, 255, 255, 0.94);
+  background: rgba(255, 255, 255, 0.95);
   color: #0A2540;
   border-color: rgba(56, 242, 209, 0.45);
   box-shadow: 0 4px 14px rgba(6, 22, 40, 0.18);
 }
 
+.hero-fullbleed .hero-title,
 .hero-animated-box .hero-title {
   color: #FFFFFF;
-  text-shadow: 0 2px 14px rgba(6, 22, 40, 0.55);
+  text-shadow: 0 2px 16px rgba(6, 22, 40, 0.6);
 }
 
+.hero-fullbleed .hero-title .text-teal,
 .hero-animated-box .hero-title .text-teal {
   color: #38F2D1;
-  text-shadow: 0 2px 16px rgba(6, 22, 40, 0.65);
+  text-shadow: 0 2px 18px rgba(6, 22, 40, 0.7);
 }
 
+.hero-fullbleed .hero-subtitle,
 .hero-animated-box .hero-subtitle {
   color: #F1F5F9;
-  text-shadow: 0 1px 10px rgba(6, 22, 40, 0.55);
+  text-shadow: 0 1px 12px rgba(6, 22, 40, 0.6);
 }
 
+.hero-fullbleed .hero-sterility-left-card,
 .hero-animated-box .hero-sterility-left-card {
-  background: rgba(255, 255, 255, 0.94);
-  border-color: rgba(255, 255, 255, 0.7);
-  box-shadow: 0 10px 26px rgba(6, 22, 40, 0.22);
+  background: rgba(255, 255, 255, 0.95);
+  border-color: rgba(255, 255, 255, 0.75);
+  box-shadow: 0 10px 26px rgba(6, 22, 40, 0.25);
 }
 
+.hero-fullbleed .hero-explore-btn,
 .hero-animated-box .btn-outline {
-  background: rgba(255, 255, 255, 0.94);
+  background: rgba(255, 255, 255, 0.95);
   color: #0A2540;
-  border-color: rgba(255, 255, 255, 0.85);
-  box-shadow: 0 8px 20px rgba(6, 22, 40, 0.22);
+  border-color: rgba(255, 255, 255, 0.9);
+  box-shadow: 0 8px 20px rgba(6, 22, 40, 0.24);
 }
 
+.hero-fullbleed .hero-explore-btn:hover,
 .hero-animated-box .btn-outline:hover {
   background: #FFFFFF;
   color: #00A890;
   border-color: #38F2D1;
 }
 
+.hero-fullbleed .hero-stats-ribbon,
 .hero-animated-box .hero-stats-ribbon {
   border-top-color: rgba(255, 255, 255, 0.24);
 }
 
+.hero-fullbleed .stat-item h4,
 .hero-animated-box .stat-item h4 {
   color: #FFFFFF;
-  text-shadow: 0 2px 10px rgba(6, 22, 40, 0.55);
+  text-shadow: 0 2px 10px rgba(6, 22, 40, 0.6);
 }
 
+.hero-fullbleed .stat-item p,
 .hero-animated-box .stat-item p {
   color: #E2E8F0;
-  text-shadow: 0 1px 8px rgba(6, 22, 40, 0.55);
+  text-shadow: 0 1px 8px rgba(6, 22, 40, 0.6);
 }
 
 .hero-badge {
@@ -3499,6 +3540,7 @@ a[href^="tel:"]:active {
   padding: 2.5rem 2rem;
 }
 
+.clinical-excellence-3d-section .section-header .section-tag,
 .clinical-excellence-3d-box .section-header .section-tag {
   color: #38F2D1;
   background: rgba(6, 22, 40, 0.55);
@@ -3509,29 +3551,34 @@ a[href^="tel:"]:active {
   margin-bottom: 0.65rem;
 }
 
+.clinical-excellence-3d-section .section-header .section-title,
 .clinical-excellence-3d-box .section-header .section-title {
   color: #FFFFFF;
   text-shadow: 0 2px 14px rgba(6, 22, 40, 0.65);
 }
 
+.clinical-excellence-3d-section .section-header p,
 .clinical-excellence-3d-box .section-header p {
   color: #F1F5F9;
   text-shadow: 0 1px 10px rgba(6, 22, 40, 0.6);
 }
 
+.clinical-excellence-3d-section .feature-card,
 .clinical-excellence-3d-box .feature-card {
-  background: rgba(255, 255, 255, 0.90);
+  background: rgba(255, 255, 255, 0.94);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
-  border: 1px solid rgba(56, 242, 209, 0.35);
-  box-shadow: 0 14px 32px rgba(6, 22, 40, 0.25);
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  box-shadow: 0 14px 32px rgba(6, 22, 40, 0.24);
 }
 
-/* About Page — Our Philosophy 3D Box */
+/* About Page — Our Philosophy Full-Bleed 3D Section */
+.about-philosophy-3d-section,
 .about-philosophy-3d-box {
-  padding: 2.5rem 2.25rem;
+  padding: 4rem 0;
 }
 
+.about-philosophy-3d-section .section-tag,
 .about-philosophy-3d-box .section-tag {
   color: #38F2D1;
   background: rgba(6, 22, 40, 0.55);
@@ -3542,11 +3589,13 @@ a[href^="tel:"]:active {
   margin-bottom: 0.75rem;
 }
 
+.about-philosophy-3d-section .section-title,
 .about-philosophy-3d-box .section-title {
   color: #FFFFFF;
   text-shadow: 0 2px 14px rgba(6, 22, 40, 0.65);
 }
 
+.about-philosophy-3d-section p,
 .about-philosophy-3d-box p {
   color: #F1F5F9;
   text-shadow: 0 1px 10px rgba(6, 22, 40, 0.55);
@@ -3893,15 +3942,32 @@ a[href^="tel:"]:active {
   border-color: rgba(255, 255, 255, 0.8);
 }
 
-/* HomePage Specialized Treatments 3D Box & ServiceDetailPage 3D Box */
-.treatments-3d-box,
-.service-detail-3d-box,
-.medical-team-3d-box {
-  padding: 2.5rem 2rem;
+/* HomePage Full-Bleed Specialized Treatments (Light Pearl 3D) & Medical Team (Dark 3D) */
+.treatments-3d-section {
+  background-color: #F8FAFC !important;
+  border-top: 1px solid #E2E8F0;
+  border-bottom: 1px solid #E2E8F0;
 }
 
-.treatments-3d-box .section-tag,
-.medical-team-3d-box .section-header .section-tag {
+.treatments-3d-section .hero-3d-canvas {
+  opacity: 0.55;
+  filter: contrast(1.1) saturate(1.15);
+}
+
+.treatments-3d-section .hero-bg-3d-clinic {
+  opacity: 0.42;
+}
+
+.section-top-split {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-bottom: 2rem;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.medical-team-3d-section .section-header .section-tag {
   color: #38F2D1;
   background: rgba(6, 22, 40, 0.58);
   border: 1px solid rgba(56, 242, 209, 0.45);
@@ -3911,84 +3977,103 @@ a[href^="tel:"]:active {
   margin-bottom: 0.65rem;
 }
 
-.treatments-3d-box .section-title,
-.medical-team-3d-box .section-header .section-title {
+.medical-team-3d-section .section-header .section-title {
   color: #FFFFFF;
   text-shadow: 0 2px 14px rgba(6, 22, 40, 0.65);
 }
 
-.medical-team-3d-box .section-header p {
+.medical-team-3d-section .section-header p {
   color: #F1F5F9;
   text-shadow: 0 1px 10px rgba(6, 22, 40, 0.6);
 }
 
-.treatments-3d-box .service-image-card,
-.medical-team-3d-box .doctor-card {
-  background: rgba(255, 255, 255, 0.95);
-  border: 1px solid rgba(56, 242, 209, 0.35);
-  box-shadow: 0 18px 40px rgba(6, 22, 40, 0.28);
+.treatments-3d-section .service-image-card {
+  background: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  box-shadow: 0 10px 28px rgba(10, 37, 64, 0.08);
 }
 
-.service-detail-3d-box h2,
-.service-detail-3d-box h3,
-.service-detail-3d-box h4 {
-  color: #FFFFFF;
-  text-shadow: 0 2px 12px rgba(6, 22, 40, 0.65);
+.medical-team-3d-section .doctor-card {
+  background: rgba(255, 255, 255, 0.96);
+  border: 1px solid rgba(255, 255, 255, 0.75);
+  box-shadow: 0 22px 48px rgba(6, 22, 40, 0.34);
 }
 
-.service-detail-3d-box p {
-  color: #F1F5F9;
+/* Horizontal Luxury Spotlight Card when 1 Specialist is Featured */
+.doctor-single-showcase {
+  max-width: 780px;
+  margin: 0 auto;
 }
 
-.service-detail-3d-box .card {
-  background: rgba(255, 255, 255, 0.95);
-  border: 1px solid rgba(56, 242, 209, 0.38);
-  box-shadow: 0 18px 40px rgba(6, 22, 40, 0.32);
+.doctor-spotlight-card {
+  display: grid;
+  grid-template-columns: 290px minmax(0, 1fr);
+  overflow: hidden;
+  padding: 0;
 }
 
-.service-detail-3d-box .card h3,
-.service-detail-3d-box .card h4 {
-  color: var(--color-primary);
-  text-shadow: none;
+.doctor-spotlight-card .doctor-img-box {
+  height: 100%;
+  min-height: 310px;
 }
 
-.service-detail-3d-box .card p {
+.doctor-spotlight-card .doctor-info-box {
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.doctor-bio-snippet {
+  font-size: 0.88rem;
   color: var(--color-text-muted);
+  margin-bottom: 1.35rem;
+  line-height: 1.65;
+}
+
+.doctor-card-bottom-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 0.95rem;
+  border-top: 1px solid var(--color-border);
+  margin-top: auto;
 }
 
 @media (max-width: 768px) {
-  .clinical-excellence-3d-box,
-  .about-philosophy-3d-box,
-  .treatments-3d-box,
-  .service-detail-3d-box,
-  .medical-team-3d-box {
-    padding: 1.45rem 0.95rem;
-    border-radius: 20px;
+  .clinic-3d-fullbleed.hero-fullbleed {
+    padding: 1.5rem 0 2rem;
   }
 
-  .clinic-3d-box .mobile-horizontal-row {
-    margin-left: -0.95rem !important;
-    margin-right: -0.95rem !important;
-    padding-left: 0.95rem !important;
-    padding-right: 1.15rem !important;
-  }
-
-  .hero-animated-box .hero-actions {
+  .hero-fullbleed .hero-actions {
     justify-content: center !important;
     gap: 0.75rem !important;
   }
 
-  .hero-animated-box .hero-sterility-left-card {
-    width: 100%;
-    justify-content: flex-start;
-  }
-
-  .hero-animated-box .btn-outline {
+  .hero-fullbleed .hero-sterility-left-card,
+  .hero-fullbleed .hero-explore-btn {
     width: 100%;
     justify-content: center;
   }
 
-  .treatments-3d-box .btn-view-all-green {
+  .doctor-spotlight-card {
+    grid-template-columns: 1fr;
+  }
+
+  .doctor-spotlight-card .doctor-img-box {
+    height: 230px;
+    min-height: 0;
+  }
+
+  .doctor-spotlight-card .doctor-info-box {
+    padding: 1.25rem;
+  }
+
+  .section-top-split {
+    margin-bottom: 1.25rem;
+  }
+
+  .treatments-3d-section .btn-view-all-green {
     padding: 0.65rem 1.15rem !important;
     font-size: 0.85rem !important;
     max-width: 100%;
@@ -4242,63 +4327,77 @@ a[href^="tel:"]:active {
   border-radius: 999px;
 }
 
+.service-detail-3d-section {
+  border-top: 1px solid rgba(56, 242, 209, 0.22);
+}
+
 .service-detail-grid {
   display: grid;
   grid-template-columns: 1.55fr 1fr;
-  gap: 2.5rem;
+  gap: 2.75rem;
   align-items: flex-start;
 }
 
-.service-detail-glass-panel {
-  background: rgba(6, 22, 40, 0.56);
-  border: 1px solid rgba(56, 242, 209, 0.3);
-  border-radius: 16px;
-  padding: 1.35rem 1.5rem;
-  margin-bottom: 1.75rem;
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
+.service-detail-overview-block {
+  margin-bottom: 2rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.16);
 }
 
-.service-detail-glass-panel h2 {
-  font-size: 1.65rem;
+.service-detail-overview-block h2 {
+  font-size: 1.75rem;
   margin-bottom: 0.65rem;
   color: #FFFFFF;
+  text-shadow: 0 2px 12px rgba(6, 22, 40, 0.65);
 }
 
 .service-detail-overview-text {
-  font-size: 1.02rem;
-  line-height: 1.7;
-  color: #F8FAFC !important;
+  font-size: 1.04rem;
+  line-height: 1.72;
+  color: #F1F5F9 !important;
   margin: 0;
+  text-shadow: 0 1px 8px rgba(6, 22, 40, 0.55);
 }
 
 .service-detail-subheading {
   font-size: 1.3rem;
-  margin-bottom: 1rem;
+  margin-bottom: 1.15rem;
+  color: #FFFFFF;
+  text-shadow: 0 2px 10px rgba(6, 22, 40, 0.6);
 }
 
-.service-detail-steps {
+/* Connected Vertical Timeline (Zero Heavy Nested Boxes) */
+.service-detail-timeline {
+  position: relative;
   display: flex;
   flex-direction: column;
-  gap: 0.85rem;
-  margin-bottom: 2rem;
+  gap: 1.35rem;
+  margin-bottom: 2.25rem;
+  padding-left: 0.35rem;
 }
 
-.service-detail-step-card {
+.service-detail-timeline::before {
+  content: '';
+  position: absolute;
+  left: 19px;
+  top: 18px;
+  bottom: 18px;
+  width: 2px;
+  background: linear-gradient(180deg, #38F2D1 0%, rgba(56, 242, 209, 0.15) 100%);
+}
+
+.service-detail-timeline-item {
+  position: relative;
   display: flex;
-  gap: 0.9rem;
+  gap: 1rem;
   align-items: flex-start;
-  background: rgba(6, 22, 40, 0.54);
-  border: 1px solid rgba(56, 242, 209, 0.25);
-  border-radius: 14px;
-  padding: 1rem 1.15rem;
-  backdrop-filter: blur(6px);
-  -webkit-backdrop-filter: blur(6px);
 }
 
 .service-detail-step-num {
-  width: 32px;
-  height: 32px;
+  position: relative;
+  z-index: 2;
+  width: 34px;
+  height: 34px;
   border-radius: 50%;
   background: #38F2D1;
   color: #061628;
@@ -4308,45 +4407,77 @@ a[href^="tel:"]:active {
   font-weight: 800;
   font-size: 0.9rem;
   flex-shrink: 0;
-  box-shadow: 0 4px 12px rgba(56, 242, 209, 0.35);
+  box-shadow: 0 0 0 4px rgba(6, 22, 40, 0.55), 0 4px 14px rgba(56, 242, 209, 0.35);
 }
 
-.service-detail-step-card h4 {
-  font-size: 1.02rem;
-  margin: 0 0 0.25rem;
+.service-detail-timeline-copy h4 {
+  font-size: 1.04rem;
+  margin: 0.15rem 0 0.25rem;
   color: #FFFFFF;
+  text-shadow: 0 1px 8px rgba(6, 22, 40, 0.65);
 }
 
-.service-detail-step-card p {
+.service-detail-timeline-copy p {
   margin: 0;
-  font-size: 0.88rem;
-  line-height: 1.55;
+  font-size: 0.9rem;
+  line-height: 1.6;
   color: #E2E8F0 !important;
 }
 
 .service-detail-faqs {
   display: flex;
   flex-direction: column;
-  gap: 0.9rem;
+  gap: 0.75rem;
 }
 
-.service-detail-faq-card {
-  padding: 1.15rem 1.25rem;
+.service-detail-faq-accordion {
+  background: rgba(6, 22, 40, 0.58);
+  border: 1px solid rgba(56, 242, 209, 0.26);
+  border-radius: 14px;
+  padding: 0.95rem 1.15rem;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
 }
 
-.service-detail-faq-card h4 {
-  font-size: 0.98rem;
-  color: var(--color-primary);
+.service-detail-faq-accordion summary {
+  list-style: none;
+  cursor: pointer;
   display: flex;
   align-items: center;
-  gap: 0.5rem;
-  margin-bottom: 0.45rem;
+  justify-content: space-between;
+  gap: 0.75rem;
+  font-size: 0.96rem;
+  font-weight: 700;
+  color: #FFFFFF;
 }
 
-.service-detail-faq-card p {
-  font-size: 0.86rem;
-  margin: 0;
+.service-detail-faq-accordion summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq-summary-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.faq-chevron {
+  color: #38F2D1;
+  transition: transform 0.2s ease;
+  flex-shrink: 0;
+}
+
+.service-detail-faq-accordion[open] .faq-chevron {
+  transform: rotate(180deg);
+}
+
+.service-detail-faq-accordion p {
+  margin: 0.7rem 0 0;
+  padding-top: 0.65rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  font-size: 0.88rem;
   line-height: 1.6;
+  color: #E2E8F0 !important;
 }
 
 .service-detail-sidebar {
@@ -4425,86 +4556,73 @@ a[href^="tel:"]:active {
   }
 
   .service-detail-section {
-    padding-top: 1.25rem !important;
-    padding-bottom: 2rem !important;
-  }
-
-  .service-detail-3d-box {
-    padding: 1.15rem 0.85rem !important;
+    padding-top: 1.5rem !important;
+    padding-bottom: 2.25rem !important;
   }
 
   .service-detail-grid {
-    gap: 1.15rem !important;
+    gap: 1.35rem !important;
   }
 
-  .service-detail-glass-panel {
-    padding: 0.95rem 1rem;
-    margin-bottom: 1.1rem;
-    border-radius: 12px;
+  .service-detail-overview-block {
+    margin-bottom: 1.25rem;
+    padding-bottom: 1rem;
   }
 
-  .service-detail-glass-panel h2 {
-    font-size: 1.25rem;
-    margin-bottom: 0.4rem;
+  .service-detail-overview-block h2 {
+    font-size: 1.32rem;
+    margin-bottom: 0.45rem;
   }
 
   .service-detail-overview-text {
-    font-size: 0.88rem;
-    line-height: 1.55;
+    font-size: 0.9rem;
+    line-height: 1.58;
   }
 
   .service-detail-subheading {
     font-size: 1.12rem;
-    margin-bottom: 0.7rem;
+    margin-bottom: 0.8rem;
   }
 
-  .service-detail-steps {
-    gap: 0.65rem;
-    margin-bottom: 1.25rem;
+  .service-detail-timeline {
+    gap: 0.95rem;
+    margin-bottom: 1.45rem;
   }
 
-  .service-detail-step-card {
-    padding: 0.8rem 0.85rem;
-    gap: 0.7rem;
-    border-radius: 12px;
+  .service-detail-timeline::before {
+    left: 16px;
   }
 
   .service-detail-step-num {
-    width: 26px;
-    height: 26px;
+    width: 28px;
+    height: 28px;
     font-size: 0.78rem;
   }
 
-  .service-detail-step-card h4 {
-    font-size: 0.9rem;
-    margin-bottom: 0.2rem;
+  .service-detail-timeline-copy h4 {
+    font-size: 0.92rem;
   }
 
-  .service-detail-step-card p {
-    font-size: 0.78rem;
-    line-height: 1.45;
+  .service-detail-timeline-copy p {
+    font-size: 0.8rem;
+    line-height: 1.48;
   }
 
-  .service-detail-faqs {
-    gap: 0.7rem;
+  .service-detail-faq-accordion {
+    padding: 0.8rem 0.95rem;
   }
 
-  .service-detail-faq-card {
-    padding: 0.9rem 0.95rem;
+  .service-detail-faq-accordion summary {
+    font-size: 0.86rem;
   }
 
-  .service-detail-faq-card h4 {
-    font-size: 0.88rem;
-    align-items: flex-start;
-  }
-
-  .service-detail-faq-card p {
+  .service-detail-faq-accordion p {
     font-size: 0.8rem;
     line-height: 1.5;
   }
 
   .service-detail-sidebar {
-    padding: 1.1rem;
+    padding: 1.15rem;
   }
 
   .service-detail-summary-box {
@@ -4513,10 +4631,29 @@ a[href^="tel:"]:active {
   }
 }
 
-/* About Page 5-Card Sterility Grid */
+/* About Page Balanced 6-Col Editorial Bento Grid for 5 Sterility Cards */
 .sterility-grid-5 {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  grid-template-columns: repeat(6, minmax(0, 1fr));
   gap: 1.5rem;
+}
+
+.sterility-grid-5 > .sterility-template-card:nth-child(-n+3) {
+  grid-column: span 2;
+}
+
+.sterility-grid-5 > .sterility-template-card:nth-child(n+4) {
+  grid-column: span 3;
+}
+
+@media (max-width: 960px) {
+  .sterility-grid-5 {
+    grid-template-columns: 1fr !important;
+    gap: 1.15rem;
+  }
+  .sterility-grid-5 > .sterility-template-card:nth-child(-n+3),
+  .sterility-grid-5 > .sterility-template-card:nth-child(n+4) {
+    grid-column: auto;
+  }
 }
 

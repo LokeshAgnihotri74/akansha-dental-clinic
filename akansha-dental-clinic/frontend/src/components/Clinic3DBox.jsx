@@ -6,6 +6,8 @@ export default function Clinic3DBox({
   className = '',
   canvasVariant = 'hero-tooth',
   motionVariant = 'orbit',
+  fullBleed = false,
+  scrimVariant = 'dark',
   children
 }) {
   const boxRef = useRef(null);
@@ -34,10 +36,14 @@ export default function Clinic3DBox({
     }
   };
 
+  const Tag = fullBleed ? 'section' : 'div';
+  const modeClass = fullBleed ? 'clinic-3d-fullbleed' : 'clinic-3d-box';
+  const scrimClass = scrimVariant === 'light' ? 'hero-bg-scrim hero-bg-scrim-light' : 'hero-bg-scrim';
+
   return (
-    <div
+    <Tag
       ref={boxRef}
-      className={`clinic-3d-box ${className}`.trim()}
+      className={`${modeClass} ${className}`.trim()}
       onPointerMove={handlePointerMove}
       onPointerLeave={handlePointerLeave}
     >
@@ -49,14 +55,14 @@ export default function Clinic3DBox({
             className={`hero-bg-3d-clinic motion-${motionVariant}`}
           />
         </div>
-        <div className="hero-bg-scrim" />
+        <div className={scrimClass} />
         <div className="hero-3d-sweep-glow" />
         <Hero3DSceneLayer pointerRef={pointerRef} variant={canvasVariant} />
       </div>
 
       <div className="hero-text-foreground">
-        {children}
+        {fullBleed ? <div className="container">{children}</div> : children}
       </div>
-    </div>
+    </Tag>
   );
 }

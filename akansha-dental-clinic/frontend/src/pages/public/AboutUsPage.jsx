@@ -21,63 +21,60 @@ export default function AboutUsPage() {
         </div>
       </section>
 
-      {/* Founder & Clinic Story (With Unique 3D Prism Animation Background) */}
-      <section className="section-padding">
-        <div className="container">
-          <Clinic3DBox
-            imageUrl="/images/hero/hero-tpl-1.jpg"
-            canvasVariant="philosophy-prism"
-            motionVariant="pendulum"
-            className="about-philosophy-3d-box"
-          >
-            <div className="about-story-grid" style={{ display: 'grid', gridTemplateColumns: '1.1fr 0.9fr', gap: '3.5rem', alignItems: 'center' }}>
-              <div>
-                <span className="section-tag">Our Philosophy</span>
-                <h2 className="section-title">A New Era in Gentle, Modern Dentistry</h2>
-                <p style={{ marginBottom: '1.25rem', lineHeight: 1.7 }}>
-                  Established in Bhopal, Madhya Pradesh, <strong>Akansha Dental Clinic</strong> was created to transform the conventional dental visit into a stress-free, empowering healthcare journey. Led by <strong>Dr. Akansha Mishra</strong> (BDS, MDS - Prosthodontics & Implantology), our team brings more than 12 years of specialized clinical experience to every treatment.
-                </p>
-                <p style={{ marginBottom: '2rem', lineHeight: 1.7 }}>
-                  We refuse to adopt one-size-fits-all treatments. Whether performing single-visit root canal preservation or multi-stage full-mouth implant restorations, every procedure begins with 3D digital visualization so you understand each step before treatment begins.
-                </p>
+      {/* Founder & Clinic Story (Full-Bleed 3D Prism Architectural Section) */}
+      <Clinic3DBox
+        fullBleed
+        imageUrl="/images/hero/hero-tpl-1.jpg"
+        canvasVariant="philosophy-prism"
+        motionVariant="pendulum"
+        className="section-padding about-philosophy-3d-section"
+      >
+        <div className="about-story-grid" style={{ display: 'grid', gridTemplateColumns: '1.1fr 0.9fr', gap: '3.5rem', alignItems: 'center' }}>
+          <div>
+            <span className="section-tag">Our Philosophy</span>
+            <h2 className="section-title">A New Era in Gentle, Modern Dentistry</h2>
+            <p style={{ marginBottom: '1.25rem', lineHeight: 1.7 }}>
+              Established in Bhopal, Madhya Pradesh, <strong>Akansha Dental Clinic</strong> was created to transform the conventional dental visit into a stress-free, empowering healthcare journey. Led by <strong>Dr. Akansha Mishra</strong> (BDS, MDS - Prosthodontics & Implantology), our team brings more than 12 years of specialized clinical experience to every treatment.
+            </p>
+            <p style={{ marginBottom: '2rem', lineHeight: 1.7 }}>
+              We refuse to adopt one-size-fits-all treatments. Whether performing single-visit root canal preservation or multi-stage full-mouth implant restorations, every procedure begins with 3D digital visualization so you understand each step before treatment begins.
+            </p>
 
-                <div className="about-highlights-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '1rem', marginBottom: '2rem' }}>
-                  <div className="about-highlight-pill">
-                    <CheckCircle2 size={18} color="#38F2D1" />
-                    <span style={{ fontSize: '0.9rem', fontWeight: 600 }}>NABH Sterilization Protocols</span>
-                  </div>
-                  <div className="about-highlight-pill">
-                    <CheckCircle2 size={18} color="#38F2D1" />
-                    <span style={{ fontSize: '0.9rem', fontWeight: 600 }}>Computerized Local Anesthesia</span>
-                  </div>
-                  <div className="about-highlight-pill">
-                    <CheckCircle2 size={18} color="#38F2D1" />
-                    <span style={{ fontSize: '0.9rem', fontWeight: 600 }}>Transparent Pricing with No Hidden Fees</span>
-                  </div>
-                  <div className="about-highlight-pill">
-                    <CheckCircle2 size={18} color="#38F2D1" />
-                    <span style={{ fontSize: '0.9rem', fontWeight: 600 }}>Digital 3D Intraoral Impressions</span>
-                  </div>
-                </div>
-
-                <Link to="/book-appointment" className="btn btn-accent">
-                  <Calendar size={18} />
-                  Schedule a Consultation
-                </Link>
+            <div className="about-highlights-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '1rem', marginBottom: '2rem' }}>
+              <div className="about-highlight-pill">
+                <CheckCircle2 size={18} color="#38F2D1" />
+                <span style={{ fontSize: '0.9rem', fontWeight: 600 }}>NABH Sterilization Protocols</span>
               </div>
-
-              <div>
-                <img
-                  src="/images/dr-akansha-mishra.jpg"
-                  alt="Dr. Akansha Mishra - Chief Dental Surgeon & Implantologist"
-                  style={{ width: '100%', height: '480px', objectFit: 'cover', objectPosition: 'top center', borderRadius: 'var(--radius-lg)', boxShadow: '0 22px 45px rgba(6, 22, 40, 0.45)', border: '3px solid rgba(56, 242, 209, 0.55)' }}
-                  loading="lazy"
-                />
+              <div className="about-highlight-pill">
+                <CheckCircle2 size={18} color="#38F2D1" />
+                <span style={{ fontSize: '0.9rem', fontWeight: 600 }}>Computerized Local Anesthesia</span>
+              </div>
+              <div className="about-highlight-pill">
+                <CheckCircle2 size={18} color="#38F2D1" />
+                <span style={{ fontSize: '0.9rem', fontWeight: 600 }}>Transparent Pricing with No Hidden Fees</span>
+              </div>
+              <div className="about-highlight-pill">
+                <CheckCircle2 size={18} color="#38F2D1" />
+                <span style={{ fontSize: '0.9rem', fontWeight: 600 }}>Digital 3D Intraoral Impressions</span>
               </div>
             </div>
-          </Clinic3DBox>
+
+            <Link to="/book-appointment" className="btn btn-accent">
+              <Calendar size={18} />
+              Schedule a Consultation
+            </Link>
+          </div>
+
+          <div>
+            <img
+              src="/images/dr-akansha-mishra.jpg"
+              alt="Dr. Akansha Mishra - Chief Dental Surgeon & Implantologist"
+              style={{ width: '100%', height: '480px', objectFit: 'cover', objectPosition: 'top center', borderRadius: 'var(--radius-lg)', boxShadow: '0 22px 45px rgba(6, 22, 40, 0.45)', border: '3px solid rgba(56, 242, 209, 0.55)' }}
+              loading="lazy"
+            />
+          </div>
         </div>
-      </section>
+      </Clinic3DBox>
 
       {/* Hospital-Grade Safety & Technology (Heading-Matched Background Templates) */}
       <section className="section-padding bg-subtle">
