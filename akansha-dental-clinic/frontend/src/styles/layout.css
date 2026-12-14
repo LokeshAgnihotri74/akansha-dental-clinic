@@ -4177,6 +4177,342 @@ a[href^="tel:"]:active {
   border-color: rgba(255, 255, 255, 0.85);
 }
 
+/* ServiceDetailPage (/services/:id) Desktop & Mobile Responsive Layout */
+.service-detail-hero {
+  background-color: var(--color-primary);
+  color: #fff;
+  padding: 3rem 0;
+}
+
+.service-detail-back-link {
+  color: var(--color-accent);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.85rem;
+  font-weight: 700;
+  margin-bottom: 0.9rem;
+}
+
+.service-detail-category-badge {
+  display: inline-block;
+  padding: 0.25rem 0.75rem;
+  border-radius: 999px;
+  background: rgba(56, 242, 209, 0.14);
+  border: 1px solid rgba(56, 242, 209, 0.35);
+  color: #38F2D1;
+  text-transform: uppercase;
+  font-size: 0.74rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  margin-bottom: 0.55rem;
+}
+
+.service-detail-title {
+  color: #fff;
+  font-size: 2.5rem;
+  margin: 0.15rem 0 1rem;
+}
+
+.service-detail-hero-meta {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.service-detail-meta-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.88rem;
+  padding: 0.4rem 0.85rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.09);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  color: #E2E8F0;
+}
+
+.service-detail-fee-pill {
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: #061628;
+  background: #38F2D1;
+  padding: 0.4rem 0.95rem;
+  border-radius: 999px;
+}
+
+.service-detail-grid {
+  display: grid;
+  grid-template-columns: 1.55fr 1fr;
+  gap: 2.5rem;
+  align-items: flex-start;
+}
+
+.service-detail-glass-panel {
+  background: rgba(6, 22, 40, 0.56);
+  border: 1px solid rgba(56, 242, 209, 0.3);
+  border-radius: 16px;
+  padding: 1.35rem 1.5rem;
+  margin-bottom: 1.75rem;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.service-detail-glass-panel h2 {
+  font-size: 1.65rem;
+  margin-bottom: 0.65rem;
+  color: #FFFFFF;
+}
+
+.service-detail-overview-text {
+  font-size: 1.02rem;
+  line-height: 1.7;
+  color: #F8FAFC !important;
+  margin: 0;
+}
+
+.service-detail-subheading {
+  font-size: 1.3rem;
+  margin-bottom: 1rem;
+}
+
+.service-detail-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  margin-bottom: 2rem;
+}
+
+.service-detail-step-card {
+  display: flex;
+  gap: 0.9rem;
+  align-items: flex-start;
+  background: rgba(6, 22, 40, 0.54);
+  border: 1px solid rgba(56, 242, 209, 0.25);
+  border-radius: 14px;
+  padding: 1rem 1.15rem;
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+
+.service-detail-step-num {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: #38F2D1;
+  color: #061628;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 0.9rem;
+  flex-shrink: 0;
+  box-shadow: 0 4px 12px rgba(56, 242, 209, 0.35);
+}
+
+.service-detail-step-card h4 {
+  font-size: 1.02rem;
+  margin: 0 0 0.25rem;
+  color: #FFFFFF;
+}
+
+.service-detail-step-card p {
+  margin: 0;
+  font-size: 0.88rem;
+  line-height: 1.55;
+  color: #E2E8F0 !important;
+}
+
+.service-detail-faqs {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.service-detail-faq-card {
+  padding: 1.15rem 1.25rem;
+}
+
+.service-detail-faq-card h4 {
+  font-size: 0.98rem;
+  color: var(--color-primary);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.45rem;
+}
+
+.service-detail-faq-card p {
+  font-size: 0.86rem;
+  margin: 0;
+  line-height: 1.6;
+}
+
+.service-detail-sidebar {
+  position: sticky;
+  top: 100px;
+  border: 2px solid var(--color-accent) !important;
+  padding: 1.5rem;
+}
+
+.service-detail-summary-box {
+  background-color: var(--color-bg-subtle);
+  padding: 1.1rem;
+  border-radius: var(--radius-md);
+  margin-bottom: 1.25rem;
+}
+
+.service-detail-summary-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.5rem;
+  font-size: 0.86rem;
+}
+
+.service-detail-summary-row span {
+  color: var(--color-text-muted);
+}
+
+.service-detail-summary-total {
+  display: flex;
+  justify-content: space-between;
+  font-size: 1.08rem;
+  font-weight: 800;
+  color: var(--color-primary);
+  padding-top: 0.55rem;
+  border-top: 1px solid var(--color-border);
+}
+
+.service-detail-trust-note {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  justify-content: center;
+  font-size: 0.76rem;
+  color: var(--color-text-muted);
+}
+
+@media (max-width: 768px) {
+  .service-detail-hero {
+    padding: 1.65rem 0 !important;
+  }
+
+  .service-detail-back-link {
+    margin-bottom: 0.6rem;
+    font-size: 0.8rem;
+  }
+
+  .service-detail-category-badge {
+    display: block;
+    width: fit-content;
+    font-size: 0.68rem;
+  }
+
+  .service-detail-title {
+    margin: 0.1rem 0 0.75rem !important;
+  }
+
+  .service-detail-hero-meta {
+    gap: 0.5rem;
+  }
+
+  .service-detail-meta-pill,
+  .service-detail-fee-pill {
+    font-size: 0.78rem;
+    padding: 0.35rem 0.75rem;
+  }
+
+  .service-detail-section {
+    padding-top: 1.25rem !important;
+    padding-bottom: 2rem !important;
+  }
+
+  .service-detail-3d-box {
+    padding: 1.15rem 0.85rem !important;
+  }
+
+  .service-detail-grid {
+    gap: 1.15rem !important;
+  }
+
+  .service-detail-glass-panel {
+    padding: 0.95rem 1rem;
+    margin-bottom: 1.1rem;
+    border-radius: 12px;
+  }
+
+  .service-detail-glass-panel h2 {
+    font-size: 1.25rem;
+    margin-bottom: 0.4rem;
+  }
+
+  .service-detail-overview-text {
+    font-size: 0.88rem;
+    line-height: 1.55;
+  }
+
+  .service-detail-subheading {
+    font-size: 1.12rem;
+    margin-bottom: 0.7rem;
+  }
+
+  .service-detail-steps {
+    gap: 0.65rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .service-detail-step-card {
+    padding: 0.8rem 0.85rem;
+    gap: 0.7rem;
+    border-radius: 12px;
+  }
+
+  .service-detail-step-num {
+    width: 26px;
+    height: 26px;
+    font-size: 0.78rem;
+  }
+
+  .service-detail-step-card h4 {
+    font-size: 0.9rem;
+    margin-bottom: 0.2rem;
+  }
+
+  .service-detail-step-card p {
+    font-size: 0.78rem;
+    line-height: 1.45;
+  }
+
+  .service-detail-faqs {
+    gap: 0.7rem;
+  }
+
+  .service-detail-faq-card {
+    padding: 0.9rem 0.95rem;
+  }
+
+  .service-detail-faq-card h4 {
+    font-size: 0.88rem;
+    align-items: flex-start;
+  }
+
+  .service-detail-faq-card p {
+    font-size: 0.8rem;
+    line-height: 1.5;
+  }
+
+  .service-detail-sidebar {
+    padding: 1.1rem;
+  }
+
+  .service-detail-summary-box {
+    padding: 0.85rem;
+    margin-bottom: 1rem;
+  }
+}
+
 /* About Page 5-Card Sterility Grid */
 .sterility-grid-5 {
   display: grid;
