@@ -6,14 +6,6 @@ import catalogService from '../../services/catalogService';
 import HeroFeatureCarousel from '../../components/HeroFeatureCarousel';
 import { getTreatmentImage } from '../../utils/treatmentImages';
 
-const HERO_BG_IMAGES = [
-  '/images/hero/hero-tpl-1.jpg',
-  '/images/hero/hero-tpl-2.jpg',
-  '/images/hero/hero-tpl-3.jpg',
-  '/images/hero/hero-tpl-4.jpg',
-  '/images/hero/hero-tpl-5.jpg'
-];
-
 function ToothIcon({ size = 24, color = "currentColor" }) {
   return (
     <svg
@@ -175,14 +167,6 @@ export default function HomePage() {
   const [featuredDoctors, setFeaturedDoctors] = useState(DEFAULT_DOCTORS);
   const [featuredServices, setFeaturedServices] = useState(DEFAULT_SERVICES.slice(0, 6));
   const [loading, setLoading] = useState(true);
-  const [activeHeroTpl, setActiveHeroTpl] = useState(0);
-
-  useEffect(() => {
-    const interval = setInterval(() => {
-      setActiveHeroTpl((prev) => (prev + 1) % HERO_BG_IMAGES.length);
-    }, 3000);
-    return () => clearInterval(interval);
-  }, []);
 
   useEffect(() => {
     async function loadData() {
@@ -213,16 +197,13 @@ export default function HomePage() {
         <div className="container">
           <div className="hero-grid">
             <div className="hero-text-content hero-animated-box">
-              {/* Full-Box Pop-Up Rotating Background Images (3s interval, pure images only) */}
+              {/* Vivid 3D Dental Clinic Interior Background */}
               <div className="hero-bg-templates" aria-hidden="true">
-                {HERO_BG_IMAGES.map((imgUrl, idx) => (
-                  <img
-                    key={imgUrl}
-                    src={imgUrl}
-                    alt=""
-                    className={`hero-bg-template-layer ${idx === activeHeroTpl ? 'is-active' : ''}`}
-                  />
-                ))}
+                <img
+                  src="/images/hero/dental-clinic-3d.jpg"
+                  alt=""
+                  className="hero-bg-3d-clinic"
+                />
                 <div className="hero-bg-scrim" />
               </div>
 
