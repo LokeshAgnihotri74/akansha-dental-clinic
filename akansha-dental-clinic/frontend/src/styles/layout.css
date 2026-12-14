@@ -129,7 +129,7 @@
   position: relative;
   width: 100%;
   background-color: #051322;
-  perspective: 1100px;
+  overflow-x: clip;
 }
 
 .home-grand-3d-clip {
@@ -141,6 +141,7 @@
 }
 
 .home-grand-3d-sticky {
+  position: -webkit-sticky;
   position: sticky;
   top: 0;
   width: 100%;
@@ -154,9 +155,9 @@
 .home-grand-3d-scrim {
   background: linear-gradient(
     180deg,
-    rgba(5, 19, 34, 0.44) 0%,
-    rgba(8, 30, 54, 0.58) 50%,
-    rgba(5, 19, 34, 0.72) 100%
+    rgba(5, 19, 34, 0.34) 0%,
+    rgba(8, 30, 54, 0.42) 50%,
+    rgba(5, 19, 34, 0.48) 100%
   ) !important;
 }
 
