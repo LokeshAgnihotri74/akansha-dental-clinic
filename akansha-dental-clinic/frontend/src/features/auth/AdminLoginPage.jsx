@@ -17,6 +17,7 @@ import {
 } from 'lucide-react';
 import Spinner from '../../components/Spinner';
 import DentalLogo from '../../components/DentalLogo';
+import Hero3DSceneLayer from '../../components/Hero3DSceneLayer';
 
 export const AdminLoginPage = () => {
   const [username, setUsername] = useState('');
@@ -160,11 +161,24 @@ export const AdminLoginPage = () => {
       </div>
 
       {/* =========================================
-          RIGHT PANEL: Authentication Console
+          RIGHT PANEL: Authentication Console (with Mobile 3D Moving Background)
          ========================================= */}
       <div className="admin-auth-console">
+        <div className="admin-mobile-3d-bg" aria-hidden="true">
+          <div className="hero-3d-tilt-layer">
+            <img
+              src="/images/hero/dental-clinic-3d.jpg"
+              alt=""
+              className="hero-bg-3d-clinic motion-orbit"
+            />
+          </div>
+          <div className="hero-bg-scrim" />
+          <div className="hero-3d-sweep-glow" />
+          <Hero3DSceneLayer variant="doctors-atom" />
+        </div>
+
         {/* Top Navigation */}
-        <div className="admin-auth-top-nav">
+        <div className="admin-auth-top-nav" style={{ position: 'relative', zIndex: 3 }}>
           <Link to="/" className="admin-back-btn">
             <ArrowLeft size={15} />
             <span className="admin-back-label-desktop">Return to Clinic Website</span>
@@ -173,7 +187,7 @@ export const AdminLoginPage = () => {
         </div>
 
         {/* Login Card */}
-        <div className="admin-login-card">
+        <div className="admin-login-card" style={{ position: 'relative', zIndex: 3 }}>
           <div className="admin-login-header">
             <div className="admin-logo-circle">
               <DentalLogo size={32} light={true} />

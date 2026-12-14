@@ -176,7 +176,7 @@ export default function ServiceDetailPage() {
             </div>
 
             {/* Right Booking Sidebar Card */}
-            <div className="card" style={{ position: 'sticky', top: '100px', border: '2px solid var(--color-accent)' }}>
+            <div className="card service-detail-sidebar" style={{ position: 'sticky', top: '100px', border: '2px solid var(--color-accent)' }}>
               <span className="badge badge-confirmed" style={{ marginBottom: '1rem' }}>Available for Booking</span>
               <h3 style={{ fontSize: '1.4rem', color: 'var(--color-primary)', marginBottom: '0.5rem' }}>Book This Treatment</h3>
               <p style={{ fontSize: '0.875rem', marginBottom: '1.5rem' }}>

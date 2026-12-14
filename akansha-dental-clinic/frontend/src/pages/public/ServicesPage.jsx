@@ -157,26 +157,18 @@ export default function ServicesPage() {
       </section>
 
       {/* Category Pills & Service Grid */}
-      <section className="section-padding">
+      <section className="section-padding" style={{ backgroundColor: '#F8FAFC' }}>
         <div className="container">
           {/* Category Filter Pills */}
-          <div style={{ display: 'flex', gap: '0.75rem', justifyContent: 'center', flexWrap: 'wrap', marginBottom: '3rem' }}>
+          <div className="services-filter-bar" role="tablist" aria-label="Filter dental treatments by category">
             {categories.map((cat) => (
               <button
                 key={cat}
+                type="button"
+                role="tab"
+                aria-selected={selectedCategory === cat}
                 onClick={() => setSelectedCategory(cat)}
-                style={{
-                  padding: '0.6rem 1.25rem',
-                  borderRadius: 'var(--radius-full)',
-                  border: '1px solid',
-                  borderColor: selectedCategory === cat ? 'var(--color-primary)' : 'var(--color-border)',
-                  backgroundColor: selectedCategory === cat ? 'var(--color-primary)' : '#fff',
-                  color: selectedCategory === cat ? '#fff' : 'var(--color-text)',
-                  fontWeight: 700,
-                  fontSize: '0.85rem',
-                  cursor: 'pointer',
-                  transition: 'all var(--transition-fast)'
-                }}
+                className={`services-filter-pill ${selectedCategory === cat ? 'is-active' : ''}`}
               >
                 {cat}
               </button>
@@ -186,19 +178,13 @@ export default function ServicesPage() {
           {loading ? (
             <Spinner message="Loading dental treatments..." />
           ) : (
-            <div className="grid-3">
+            <div className="grid-3 services-page-grid">
               {filteredServices.map((service, index) => {
                 const serviceImg = getTreatmentImage(service, index);
                 return (
                 <div
                   key={service.id}
-                  className="service-image-card"
-                  style={{
-                    backgroundImage: `linear-gradient(rgba(255, 255, 255, 0.93), rgba(255, 255, 255, 0.97)), url(${serviceImg})`,
-                    backgroundSize: 'cover',
-                    backgroundPosition: 'center',
-                    backgroundRepeat: 'no-repeat'
-                  }}
+                  className="service-image-card services-page-card"
                 >
                   <div className="service-card-media">
                     <img
@@ -207,22 +193,20 @@ export default function ServicesPage() {
                       className="service-card-img"
                       loading="lazy"
                     />
+                    <div className="services-media-overlay" />
+                    <span className="services-media-num">
+                      {String(index + 1).padStart(2, '0')}
+                    </span>
+                    <span className="services-media-category">
+                      {service.category}
+                    </span>
                   </div>
                   <div className="service-card-body">
-                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.35rem' }}>
-                      <span className="service-card-num">
-                        {String(index + 1).padStart(2, '0')}
-                      </span>
-                      <span className="service-category-tag" style={{ margin: 0 }}>
-                        {service.category}
-                      </span>
-                    </div>
-
                     <h3 className="service-card-title">{service.name}</h3>
                     <p className="service-card-desc">{service.description}</p>
 
-                    <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', color: 'var(--color-text-muted)', fontSize: '0.8rem', marginBottom: '1.25rem' }}>
-                      <Clock size={15} color="var(--color-accent-hover)" />
+                    <div className="services-duration-pill">
+                      <Clock size={14} color="#0D766E" />
                       <span>Duration: <strong>{service.durationMinutes} Minutes</strong></span>
                     </div>
 
@@ -243,22 +227,13 @@ export default function ServicesPage() {
                       </Link>
                     </div>
 
-                    <div style={{ marginTop: '0.85rem', textAlign: 'center' }}>
-                      <Link
-                        to={`/services/${service.id}`}
-                        style={{
-                          fontSize: '0.82rem',
-                          color: 'var(--color-accent-hover)',
-                          fontWeight: 700,
-                          display: 'inline-flex',
-                          alignItems: 'center',
-                          gap: '0.35rem'
-                        }}
-                      >
-                        <span>Treatment Guide & FAQs</span>
-                        <ArrowRight size={14} />
-                      </Link>
-                    </div>
+                    <Link
+                      to={`/services/${service.id}`}
+                      className="services-guide-btn"
+                    >
+                      <span>Treatment Guide &amp; FAQs</span>
+                      <ArrowRight size={14} />
+                    </Link>
                   </div>
                 </div>
                 );
