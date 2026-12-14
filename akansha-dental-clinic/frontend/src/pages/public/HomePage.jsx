@@ -1,10 +1,11 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Calendar, Shield, Sparkles, Award, Clock, ArrowRight, Star, CheckCircle2, Phone, MapPin, UserCheck, Activity, Smile, User, ShieldCheck, Microscope } from 'lucide-react';
+import { Calendar, Shield, Sparkles, Award, Clock, ArrowRight, Star, CheckCircle2, Phone, MapPin, UserCheck, Activity, Smile, User, ShieldCheck, Microscope, Send } from 'lucide-react';
 import doctorService from '../../services/doctorService';
 import catalogService from '../../services/catalogService';
+import inquiryService from '../../services/inquiryService';
 import HeroFeatureCarousel from '../../components/HeroFeatureCarousel';
-import Hero3DSceneLayer from '../../components/Hero3DSceneLayer';
+import Clinic3DBox from '../../components/Clinic3DBox';
 import { getTreatmentImage } from '../../utils/treatmentImages';
 
 function ToothIcon({ size = 24, color = "currentColor" }) {
@@ -164,42 +165,31 @@ const DEFAULT_SERVICES = [
   }
 ];
 
+function getInitials(name) {
+  const parts = String(name || 'P').trim().split(/\s+/).filter(Boolean);
+  if (parts.length === 0) return 'P';
+  if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
+  return `${parts[0][0]}${parts[parts.length - 1][0]}`.toUpperCase();
+}
+
 export default function HomePage() {
   const [featuredDoctors, setFeaturedDoctors] = useState(DEFAULT_DOCTORS);
   const [featuredServices, setFeaturedServices] = useState(DEFAULT_SERVICES.slice(0, 6));
   const [loading, setLoading] = useState(true);
-  const heroBoxRef = useRef(null);
-  const pointerRef = useRef({ x: 0, y: 0 });
-
-  const handleHeroPointerMove = (e) => {
-    const el = heroBoxRef.current;
-    if (!el) return;
-    const rect = el.getBoundingClientRect();
-    if (!rect.width || !rect.height) return;
-    const nx = ((e.clientX - rect.left) / rect.width) * 2 - 1;
-    const ny = ((e.clientY - rect.top) / rect.height) * 2 - 1;
-    const clampedX = Math.max(-1, Math.min(1, nx));
-    const clampedY = Math.max(-1, Math.min(1, ny));
-    pointerRef.current = { x: clampedX, y: clampedY };
-    el.style.setProperty('--hero-tilt-x', clampedX.toFixed(3));
-    el.style.setProperty('--hero-tilt-y', clampedY.toFixed(3));
-  };
-
-  const handleHeroPointerLeave = () => {
-    const el = heroBoxRef.current;
-    pointerRef.current = { x: 0, y: 0 };
-    if (el) {
-      el.style.setProperty('--hero-tilt-x', '0');
-      el.style.setProperty('--hero-tilt-y', '0');
-    }
-  };
+  const [patientReviews, setPatientReviews] = useState([]);
+  const [reviewsLoaded, setReviewsLoaded] = useState(false);
+  const [showReviewForm, setShowReviewForm] = useState(false);
+  const [reviewForm, setReviewForm] = useState({ fullName: '', treatment: '', rating: 5, message: '' });
+  const [reviewSubmitting, setReviewSubmitting] = useState(false);
+  const [reviewFeedback, setReviewFeedback] = useState({ type: '', text: '' });
 
   useEffect(() => {
     async function loadData() {
       try {
-        const [docRes, srvRes] = await Promise.allSettled([
+        const [docRes, srvRes, revRes] = await Promise.allSettled([
           doctorService.getDoctors(true),
-          catalogService.getServices(true)
+          catalogService.getServices(true),
+          inquiryService.getPatientReviews()
         ]);
         if (docRes.status === 'fulfilled' && docRes.value?.data && docRes.value.data.length > 0) {
           setFeaturedDoctors(docRes.value.data.slice(0, 4));
@@ -207,14 +197,41 @@ export default function HomePage() {
         if (srvRes.status === 'fulfilled' && srvRes.value?.data && srvRes.value.data.length > 0) {
           setFeaturedServices(srvRes.value.data.slice(0, 6));
         }
+        if (revRes.status === 'fulfilled' && Array.isArray(revRes.value?.data)) {
+          setPatientReviews(revRes.value.data);
+        }
       } catch (err) {
         console.warn('Backend API warming up, using default catalog values:', err);
       } finally {
         setLoading(false);
+        setReviewsLoaded(true);
       }
     }
     loadData();
   }, []);
+
+  const handleReviewSubmit = async (e) => {
+    e.preventDefault();
+    setReviewFeedback({ type: '', text: '' });
+    if (reviewForm.fullName.trim().length < 2 || reviewForm.message.trim().length < 5) {
+      setReviewFeedback({ type: 'error', text: 'Please enter your name and experience (at least 5 characters).' });
+      return;
+    }
+    setReviewSubmitting(true);
+    try {
+      const res = await inquiryService.submitPatientReview(reviewForm);
+      if (res?.data) {
+        setPatientReviews((prev) => [res.data, ...prev]);
+      }
+      setReviewForm({ fullName: '', treatment: '', rating: 5, message: '' });
+      setReviewFeedback({ type: 'success', text: 'Thank you! Your experience is now live.' });
+      setShowReviewForm(false);
+    } catch (err) {
+      setReviewFeedback({ type: 'error', text: err?.message || 'Unable to submit review right now. Please try again.' });
+    } finally {
+      setReviewSubmitting(false);
+    }
+  };
 
   return (
     <div>
@@ -222,27 +239,7 @@ export default function HomePage() {
       <section className="hero-section">
         <div className="container">
           <div className="hero-grid">
-            <div
-              ref={heroBoxRef}
-              className="hero-text-content hero-animated-box"
-              onPointerMove={handleHeroPointerMove}
-              onPointerLeave={handleHeroPointerLeave}
-            >
-              {/* Vivid 3D Dental Clinic Interior Background with Real 3D Motion */}
-              <div className="hero-bg-templates" aria-hidden="true">
-                <div className="hero-3d-tilt-layer">
-                  <img
-                    src="/images/hero/dental-clinic-3d.jpg"
-                    alt=""
-                    className="hero-bg-3d-clinic"
-                  />
-                </div>
-                <div className="hero-bg-scrim" />
-                <div className="hero-3d-sweep-glow" />
-                <Hero3DSceneLayer pointerRef={pointerRef} />
-              </div>
-
-              <div className="hero-text-foreground">
+            <Clinic3DBox imageUrl="/images/hero/dental-clinic-3d.jpg" className="hero-text-content hero-animated-box">
                 <div className="hero-badge" style={{ marginBottom: '1.1rem' }}>
                   <Sparkles size={14} color="var(--color-accent-hover)" />
                   <span>Next-Generation Digital Dental Care</span>
@@ -286,8 +283,7 @@ export default function HomePage() {
                     <p>Clinical Satisfaction</p>
                   </div>
                 </div>
-              </div>
-            </div>
+            </Clinic3DBox>
 
             <div className="hero-image-wrapper">
               <HeroFeatureCarousel />
@@ -296,48 +292,50 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 2. Clinic Values & Overview (Optimized Spacing) */}
+      {/* 2. Clinic Values & Overview (3D Dental Suite Container) */}
       <section className="section-padding bg-subtle" style={{ paddingTop: '2rem', paddingBottom: '2.5rem' }}>
         <div className="container">
-          <div className="section-header">
-            <span className="section-tag">Clinical Excellence</span>
-            <h2 className="section-title">Designed Around Patient Comfort</h2>
-            <p>We believe going to the dentist should be reassuring, gentle, and transparent from first consultation to final restoration.</p>
-          </div>
-
-          <div className="grid-4 mobile-horizontal-row" role="region" aria-label="Clinical excellence highlights" tabIndex={0}>
-            <div className="card feature-card">
-              <div className="feature-icon-box">
-                <Activity size={24} color="var(--color-accent-hover)" />
-              </div>
-              <h3 className="feature-title">Digital Diagnostics</h3>
-              <p className="feature-desc">Ultra-low-dose full mouth digital OPG and high-resolution intraoral cameras for accurate diagnosis.</p>
+          <Clinic3DBox imageUrl="/images/hero/dental-comfort-3d.jpg" className="clinical-excellence-3d-box">
+            <div className="section-header">
+              <span className="section-tag">Clinical Excellence</span>
+              <h2 className="section-title">Designed Around Patient Comfort</h2>
+              <p>We believe going to the dentist should be reassuring, gentle, and transparent from first consultation to final restoration.</p>
             </div>
 
-            <div className="card feature-card">
-              <div className="feature-icon-box">
-                <Sparkles size={24} color="var(--color-accent-hover)" />
+            <div className="grid-4 mobile-horizontal-row" role="region" aria-label="Clinical excellence highlights" tabIndex={0}>
+              <div className="card feature-card">
+                <div className="feature-icon-box">
+                  <Activity size={24} color="var(--color-accent-hover)" />
+                </div>
+                <h3 className="feature-title">Digital Diagnostics</h3>
+                <p className="feature-desc">Ultra-low-dose full mouth digital OPG and high-resolution intraoral cameras for accurate diagnosis.</p>
               </div>
-              <h3 className="feature-title">Painless Procedures</h3>
-              <p className="feature-desc">Computerized local anesthesia and laser soft-tissue treatments minimize discomfort and accelerate healing.</p>
-            </div>
 
-            <div className="card feature-card">
-              <div className="feature-icon-box">
-                <Award size={24} color="var(--color-accent-hover)" />
+              <div className="card feature-card">
+                <div className="feature-icon-box">
+                  <Sparkles size={24} color="var(--color-accent-hover)" />
+                </div>
+                <h3 className="feature-title">Painless Procedures</h3>
+                <p className="feature-desc">Computerized local anesthesia and laser soft-tissue treatments minimize discomfort and accelerate healing.</p>
               </div>
-              <h3 className="feature-title">Certified Specialists</h3>
-              <p className="feature-desc">Every procedure is carried out by MDS specialists holding advanced prosthodontic and endodontic credentials.</p>
-            </div>
 
-            <div className="card feature-card">
-              <div className="feature-icon-box">
-                <Clock size={24} color="var(--color-accent-hover)" />
+              <div className="card feature-card">
+                <div className="feature-icon-box">
+                  <Award size={24} color="var(--color-accent-hover)" />
+                </div>
+                <h3 className="feature-title">Certified Specialists</h3>
+                <p className="feature-desc">Every procedure is carried out by MDS specialists holding advanced prosthodontic and endodontic credentials.</p>
               </div>
-              <h3 className="feature-title">Punctual Scheduling</h3>
-              <p className="feature-desc">Real-time automated slot reservation ensures you are attended on time with zero crowded waiting room delays.</p>
+
+              <div className="card feature-card">
+                <div className="feature-icon-box">
+                  <Clock size={24} color="var(--color-accent-hover)" />
+                </div>
+                <h3 className="feature-title">Punctual Scheduling</h3>
+                <p className="feature-desc">Real-time automated slot reservation ensures you are attended on time with zero crowded waiting room delays.</p>
+              </div>
             </div>
-          </div>
+          </Clinic3DBox>
         </div>
       </section>
 
@@ -483,70 +481,148 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 5. Patient Testimonials */}
+      {/* 5. Live Patient Experiences (Zero Dummy Data — Real Patient Submissions Only) */}
       <section className="section-padding" style={{ paddingTop: '2.25rem', paddingBottom: '2.5rem' }}>
         <div className="container">
-          <div className="section-header">
+          <div className="section-header" style={{ marginBottom: '1.5rem' }}>
             <span className="section-tag">Patient Experiences</span>
             <h2 className="section-title">What Our Patients Say</h2>
-            <p>Authentic feedback from patients who have undergone treatments at Akansha Dental Clinic.</p>
-          </div>
-
-          <div className="grid-3 mobile-horizontal-row" role="region" aria-label="Patient experiences" tabIndex={0}>
-            <div className="testimonial-card">
-              <div>
-                <div className="testimonial-stars">
-                  {[...Array(5)].map((_, i) => <Star key={i} size={18} fill="#F59E0B" />)}
-                </div>
-                <p className="testimonial-text">
-                  "I had severe dental anxiety from past childhood experiences. Dr. Akansha Mishra performed my single-sitting root canal and ceramic crown completely pain-free. The entire clinic atmosphere is calming and professional."
-                </p>
-              </div>
-              <div className="testimonial-author">
-                <div className="author-avatar">PS</div>
-                <div>
-                  <h4 style={{ fontSize: '0.95rem', margin: 0 }}>Priya Sundaram</h4>
-                  <span style={{ fontSize: '0.75rem', color: 'var(--color-text-muted)' }}>Root Canal & Crown Patient</span>
-                </div>
-              </div>
-            </div>
-
-            <div className="testimonial-card">
-              <div>
-                <div className="testimonial-stars">
-                  {[...Array(5)].map((_, i) => <Star key={i} size={18} fill="#F59E0B" />)}
-                </div>
-                <p className="testimonial-text">
-                  "Dr. Rajiv Mehta planned my clear aligner treatment with 3D digital simulation. Within 9 months, my severe crowding was straightened without any ugly metal wires. The staff punctuality is impressive!"
-                </p>
-              </div>
-              <div className="testimonial-author">
-                <div className="author-avatar">VM</div>
-                <div>
-                  <h4 style={{ fontSize: '0.95rem', margin: 0 }}>Vikram Malhotra</h4>
-                  <span style={{ fontSize: '0.75rem', color: 'var(--color-text-muted)' }}>Clear Aligners Patient</span>
-                </div>
-              </div>
-            </div>
-
-            <div className="testimonial-card">
-              <div>
-                <div className="testimonial-stars">
-                  {[...Array(5)].map((_, i) => <Star key={i} size={18} fill="#F59E0B" />)}
-                </div>
-                <p className="testimonial-text">
-                  "Took my 6-year-old son to Dr. Amitav for fluoride varnish and cavity checkup. He made my child feel completely relaxed and excited about brushing. Highly recommend for family dental care!"
-                </p>
-              </div>
-              <div className="testimonial-author">
-                <div className="author-avatar">AD</div>
-                <div>
-                  <h4 style={{ fontSize: '0.95rem', margin: 0 }}>Ananya Deshmukh</h4>
-                  <span style={{ fontSize: '0.75rem', color: 'var(--color-text-muted)' }}>Pediatric Dentistry Patient</span>
-                </div>
-              </div>
+            <p>Authentic live feedback shared directly by patients treated at Akansha Dental Clinic.</p>
+            <div style={{ marginTop: '1rem' }}>
+              <button
+                type="button"
+                className="btn btn-outline"
+                onClick={() => setShowReviewForm((prev) => !prev)}
+              >
+                <Star size={16} />
+                <span>{showReviewForm ? 'Close Feedback Form' : 'Share Your Experience'}</span>
+              </button>
             </div>
           </div>
+
+          {reviewFeedback.text && (
+            <div
+              className={`review-status-banner ${reviewFeedback.type === 'error' ? 'is-error' : 'is-success'}`}
+              role="status"
+            >
+              {reviewFeedback.text}
+            </div>
+          )}
+
+          {showReviewForm && (
+            <form onSubmit={handleReviewSubmit} className="card live-review-form">
+              <div className="live-review-form-grid">
+                <div>
+                  <label htmlFor="review-name">Your Name *</label>
+                  <input
+                    id="review-name"
+                    type="text"
+                    required
+                    maxLength={100}
+                    placeholder="e.g. Rajesh Verma"
+                    value={reviewForm.fullName}
+                    onChange={(e) => setReviewForm((f) => ({ ...f, fullName: e.target.value }))}
+                  />
+                </div>
+                <div>
+                  <label htmlFor="review-treatment">Treatment / Visit</label>
+                  <input
+                    id="review-treatment"
+                    type="text"
+                    maxLength={120}
+                    placeholder="e.g. Root Canal, Dental Checkup"
+                    value={reviewForm.treatment}
+                    onChange={(e) => setReviewForm((f) => ({ ...f, treatment: e.target.value }))}
+                  />
+                </div>
+                <div>
+                  <label>Rating *</label>
+                  <div className="live-review-stars-input" role="group" aria-label="Select rating out of 5">
+                    {[1, 2, 3, 4, 5].map((starVal) => (
+                      <button
+                        key={starVal}
+                        type="button"
+                        onClick={() => setReviewForm((f) => ({ ...f, rating: starVal }))}
+                        aria-label={`Rate ${starVal} star${starVal > 1 ? 's' : ''}`}
+                        className="review-star-btn"
+                      >
+                        <Star
+                          size={22}
+                          fill={starVal <= reviewForm.rating ? '#F59E0B' : 'none'}
+                          color={starVal <= reviewForm.rating ? '#F59E0B' : '#94A3B8'}
+                        />
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              </div>
+
+              <div style={{ marginTop: '0.85rem' }}>
+                <label htmlFor="review-message">Your Experience *</label>
+                <textarea
+                  id="review-message"
+                  rows={3}
+                  required
+                  maxLength={600}
+                  placeholder="Share how your visit and treatment felt..."
+                  value={reviewForm.message}
+                  onChange={(e) => setReviewForm((f) => ({ ...f, message: e.target.value }))}
+                />
+              </div>
+
+              <div style={{ marginTop: '1rem', display: 'flex', justifyContent: 'flex-end', gap: '0.75rem' }}>
+                <button
+                  type="button"
+                  className="btn btn-outline"
+                  onClick={() => setShowReviewForm(false)}
+                >
+                  Cancel
+                </button>
+                <button
+                  type="submit"
+                  className="btn btn-primary"
+                  disabled={reviewSubmitting}
+                >
+                  <Send size={15} />
+                  <span>{reviewSubmitting ? 'Submitting...' : 'Post Live Feedback'}</span>
+                </button>
+              </div>
+            </form>
+          )}
+
+          {patientReviews.length > 0 ? (
+            <div className="grid-3 mobile-horizontal-row" role="region" aria-label="Patient experiences" tabIndex={0}>
+              {patientReviews.map((rev) => (
+                <div key={rev.id} className="testimonial-card">
+                  <div>
+                    <div className="testimonial-stars">
+                      {[...Array(rev.rating || 5)].map((_, i) => (
+                        <Star key={i} size={18} fill="#F59E0B" color="#F59E0B" />
+                      ))}
+                    </div>
+                    <p className="testimonial-text">"{rev.message}"</p>
+                  </div>
+                  <div className="testimonial-author">
+                    <div className="author-avatar">{getInitials(rev.fullName)}</div>
+                    <div>
+                      <h4 style={{ fontSize: '0.95rem', margin: 0 }}>{rev.fullName}</h4>
+                      <span style={{ fontSize: '0.75rem', color: 'var(--color-text-muted)' }}>
+                        {rev.treatment || 'Dental Care Patient'}
+                      </span>
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          ) : (
+            <div className="card live-reviews-empty">
+              <p style={{ margin: 0, color: 'var(--color-text-muted)' }}>
+                {reviewsLoaded
+                  ? 'No patient experiences have been posted yet. Be the first to share your live feedback!'
+                  : 'Loading live patient experiences...'}
+              </p>
+            </div>
+          )}
         </div>
       </section>
 

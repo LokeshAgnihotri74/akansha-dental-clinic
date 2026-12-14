@@ -1,6 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { ShieldCheck, Award, Heart, CheckCircle2, Calendar, Sparkles } from 'lucide-react';
+import { ShieldCheck, Heart, CheckCircle2, Calendar, Sparkles } from 'lucide-react';
+import Clinic3DBox from '../../components/Clinic3DBox';
 
 export default function AboutUsPage() {
   return (
@@ -20,58 +21,60 @@ export default function AboutUsPage() {
         </div>
       </section>
 
-      {/* Founder & Clinic Story */}
+      {/* Founder & Clinic Story (With 3D Clinic Animation Background) */}
       <section className="section-padding">
         <div className="container">
-          <div className="about-story-grid" style={{ display: 'grid', gridTemplateColumns: '1.1fr 0.9fr', gap: '3.5rem', alignItems: 'center' }}>
-            <div>
-              <span className="section-tag">Our Philosophy</span>
-              <h2 className="section-title">A New Era in Gentle, Modern Dentistry</h2>
-              <p style={{ marginBottom: '1.25rem', lineHeight: 1.7 }}>
-                Established in Bhopal, Madhya Pradesh, <strong>Akansha Dental Clinic</strong> was created to transform the conventional dental visit into a stress-free, empowering healthcare journey. Led by <strong>Dr. Akansha Mishra</strong> (BDS, MDS - Prosthodontics & Implantology), our team brings more than 12 years of specialized clinical experience to every treatment.
-              </p>
-              <p style={{ marginBottom: '2rem', lineHeight: 1.7 }}>
-                We refuse to adopt one-size-fits-all treatments. Whether performing single-visit root canal preservation or multi-stage full-mouth implant restorations, every procedure begins with 3D digital visualization so you understand each step before treatment begins.
-              </p>
+          <Clinic3DBox imageUrl="/images/hero/dental-clinic-3d.jpg" className="about-philosophy-3d-box">
+            <div className="about-story-grid" style={{ display: 'grid', gridTemplateColumns: '1.1fr 0.9fr', gap: '3.5rem', alignItems: 'center' }}>
+              <div>
+                <span className="section-tag">Our Philosophy</span>
+                <h2 className="section-title">A New Era in Gentle, Modern Dentistry</h2>
+                <p style={{ marginBottom: '1.25rem', lineHeight: 1.7 }}>
+                  Established in Bhopal, Madhya Pradesh, <strong>Akansha Dental Clinic</strong> was created to transform the conventional dental visit into a stress-free, empowering healthcare journey. Led by <strong>Dr. Akansha Mishra</strong> (BDS, MDS - Prosthodontics & Implantology), our team brings more than 12 years of specialized clinical experience to every treatment.
+                </p>
+                <p style={{ marginBottom: '2rem', lineHeight: 1.7 }}>
+                  We refuse to adopt one-size-fits-all treatments. Whether performing single-visit root canal preservation or multi-stage full-mouth implant restorations, every procedure begins with 3D digital visualization so you understand each step before treatment begins.
+                </p>
 
-              <div className="about-highlights-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '1rem', marginBottom: '2rem' }}>
-                <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-                  <CheckCircle2 size={18} color="var(--color-accent-hover)" />
-                  <span style={{ fontSize: '0.9rem', fontWeight: 600 }}>NABH Sterilization Protocols</span>
+                <div className="about-highlights-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '1rem', marginBottom: '2rem' }}>
+                  <div className="about-highlight-pill">
+                    <CheckCircle2 size={18} color="#38F2D1" />
+                    <span style={{ fontSize: '0.9rem', fontWeight: 600 }}>NABH Sterilization Protocols</span>
+                  </div>
+                  <div className="about-highlight-pill">
+                    <CheckCircle2 size={18} color="#38F2D1" />
+                    <span style={{ fontSize: '0.9rem', fontWeight: 600 }}>Computerized Local Anesthesia</span>
+                  </div>
+                  <div className="about-highlight-pill">
+                    <CheckCircle2 size={18} color="#38F2D1" />
+                    <span style={{ fontSize: '0.9rem', fontWeight: 600 }}>Transparent Pricing with No Hidden Fees</span>
+                  </div>
+                  <div className="about-highlight-pill">
+                    <CheckCircle2 size={18} color="#38F2D1" />
+                    <span style={{ fontSize: '0.9rem', fontWeight: 600 }}>Digital 3D Intraoral Impressions</span>
+                  </div>
                 </div>
-                <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-                  <CheckCircle2 size={18} color="var(--color-accent-hover)" />
-                  <span style={{ fontSize: '0.9rem', fontWeight: 600 }}>Computerized Local Anesthesia</span>
-                </div>
-                <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-                  <CheckCircle2 size={18} color="var(--color-accent-hover)" />
-                  <span style={{ fontSize: '0.9rem', fontWeight: 600 }}>Transparent Pricing with No Hidden Fees</span>
-                </div>
-                <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-                  <CheckCircle2 size={18} color="var(--color-accent-hover)" />
-                  <span style={{ fontSize: '0.9rem', fontWeight: 600 }}>Digital 3D Intraoral Impressions</span>
-                </div>
+
+                <Link to="/book-appointment" className="btn btn-accent">
+                  <Calendar size={18} />
+                  Schedule a Consultation
+                </Link>
               </div>
 
-              <Link to="/book-appointment" className="btn btn-primary">
-                <Calendar size={18} />
-                Schedule a Consultation
-              </Link>
+              <div>
+                <img
+                  src="/images/dr-akansha-mishra.jpg"
+                  alt="Dr. Akansha Mishra - Chief Dental Surgeon & Implantologist"
+                  style={{ width: '100%', height: '480px', objectFit: 'cover', objectPosition: 'top center', borderRadius: 'var(--radius-lg)', boxShadow: '0 22px 45px rgba(6, 22, 40, 0.45)', border: '3px solid rgba(56, 242, 209, 0.55)' }}
+                  loading="lazy"
+                />
+              </div>
             </div>
-
-            <div>
-              <img
-                src="/images/dr-akansha-mishra.jpg"
-                alt="Dr. Akansha Mishra - Chief Dental Surgeon & Implantologist"
-                style={{ width: '100%', height: '480px', objectFit: 'cover', objectPosition: 'top center', borderRadius: 'var(--radius-lg)', boxShadow: 'var(--shadow-xl)', border: '4px solid #fff' }}
-                loading="lazy"
-              />
-            </div>
-          </div>
+          </Clinic3DBox>
         </div>
       </section>
 
-      {/* Hospital-Grade Safety & Technology */}
+      {/* Hospital-Grade Safety & Technology (Heading-Matched Background Templates) */}
       <section className="section-padding bg-subtle">
         <div className="container">
           <div className="section-header">
@@ -81,34 +84,49 @@ export default function AboutUsPage() {
           </div>
 
           <div className="grid-3">
-            <div className="card">
-              <div style={{ width: '50px', height: '50px', borderRadius: 'var(--radius-md)', backgroundColor: 'var(--color-accent-soft)', color: 'var(--color-primary)', display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: '1.25rem' }}>
-                <ShieldCheck size={26} color="var(--color-accent-hover)" />
+            <div
+              className="card sterility-template-card"
+              style={{ '--card-bg': 'url(/images/about/autoclave-sterility.jpg)' }}
+            >
+              <div className="sterility-template-content">
+                <div className="sterility-template-icon">
+                  <ShieldCheck size={26} color="#0D766E" />
+                </div>
+                <h3>Class-B Vacuum Autoclaves</h3>
+                <p>
+                  Every non-disposable instrument undergoes 5-step ultrasonic cleaning, sealing in medical-grade sterilization pouches, and vacuum steam autoclaving at 134°C with chemical indicator strips.
+                </p>
               </div>
-              <h3 style={{ fontSize: '1.25rem', marginBottom: '0.75rem' }}>Class-B Vacuum Autoclaves</h3>
-              <p style={{ fontSize: '0.875rem', lineHeight: 1.6 }}>
-                Every non-disposable instrument undergoes 5-step ultrasonic cleaning, sealing in medical-grade sterilization pouches, and vacuum steam autoclaving at 134°C with chemical indicator strips.
-              </p>
             </div>
 
-            <div className="card">
-              <div style={{ width: '50px', height: '50px', borderRadius: 'var(--radius-md)', backgroundColor: 'var(--color-accent-soft)', color: 'var(--color-primary)', display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: '1.25rem' }}>
-                <Sparkles size={26} color="var(--color-accent-hover)" />
+            <div
+              className="card sterility-template-card"
+              style={{ '--card-bg': 'url(/images/about/digital-opg-radiography.jpg)' }}
+            >
+              <div className="sterility-template-content">
+                <div className="sterility-template-icon">
+                  <Sparkles size={26} color="#0D766E" />
+                </div>
+                <h3>Low-Dose Digital OPG Radiography</h3>
+                <p>
+                  Our digital panoramic X-ray unit reduces patient radiation exposure by over 80% compared to traditional film while producing ultra-crisp diagnostic views in under 12 seconds.
+                </p>
               </div>
-              <h3 style={{ fontSize: '1.25rem', marginBottom: '0.75rem' }}>Low-Dose Digital OPG Radiography</h3>
-              <p style={{ fontSize: '0.875rem', lineHeight: 1.6 }}>
-                Our digital panoramic X-ray unit reduces patient radiation exposure by over 80% compared to traditional film while producing ultra-crisp diagnostic views in under 12 seconds.
-              </p>
             </div>
 
-            <div className="card">
-              <div style={{ width: '50px', height: '50px', borderRadius: 'var(--radius-md)', backgroundColor: 'var(--color-accent-soft)', color: 'var(--color-primary)', display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: '1.25rem' }}>
-                <Heart size={26} color="var(--color-accent-hover)" />
+            <div
+              className="card sterility-template-card"
+              style={{ '--card-bg': 'url(/images/about/comfort-sedation.jpg)' }}
+            >
+              <div className="sterility-template-content">
+                <div className="sterility-template-icon">
+                  <Heart size={26} color="#0D766E" />
+                </div>
+                <h3>Comfort Sedation & Anesthesia</h3>
+                <p>
+                  For anxious patients or lengthy procedures, we offer computerized needle-free topical analgesia and mild nitrous oxide sedation to guarantee an anxiety-free visit.
+                </p>
               </div>
-              <h3 style={{ fontSize: '1.25rem', marginBottom: '0.75rem' }}>Comfort Sedation & Anesthesia</h3>
-              <p style={{ fontSize: '0.875rem', lineHeight: 1.6 }}>
-                For anxious patients or lengthy procedures, we offer computerized needle-free topical analgesia and mild nitrous oxide sedation to guarantee an anxiety-free visit.
-              </p>
             </div>
           </div>
         </div>

@@ -256,6 +256,103 @@ const deleteInquiry = async (req, res, next) => {
   }
 };
 
+const normalizeReview = (r) => ({
+  id: r.id,
+  fullName: r.fullName || r.full_name,
+  treatment: r.treatment || 'Dental Care Patient',
+  rating: Math.min(5, Math.max(1, parseInt(r.rating, 10) || 5)),
+  message: r.message,
+  createdAt: r.createdAt || r.created_at || new Date().toISOString()
+});
+
+const getPatientReviews = async (req, res, next) => {
+  try {
+    if (getIsDbConnected()) {
+      try {
+        await query(`
+          CREATE TABLE IF NOT EXISTS patient_reviews (
+            id BIGINT AUTO_INCREMENT PRIMARY KEY,
+            full_name VARCHAR(150) NOT NULL,
+            treatment VARCHAR(150) NOT NULL DEFAULT 'Dental Care Patient',
+            rating INT NOT NULL DEFAULT 5,
+            message TEXT NOT NULL,
+            created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+          ) ENGINE=InnoDB
+        `);
+        const rows = await query('SELECT * FROM patient_reviews ORDER BY id DESC LIMIT 12');
+        return success(res, (rows || []).map(normalizeReview), 'Live patient experiences loaded from MySQL.');
+      } catch (dbErr) {
+        console.warn('MySQL getPatientReviews error:', dbErr.message);
+      }
+    }
+
+    const store = getStore();
+    const list = Array.isArray(store.reviews) ? store.reviews : [];
+    return success(res, list.slice(0, 12).map(normalizeReview), 'Live patient experiences loaded.');
+  } catch (err) {
+    next(err);
+  }
+};
+
+const submitPatientReview = async (req, res, next) => {
+  try {
+    const { fullName, treatment, rating, message } = req.body || {};
+    const cleanName = typeof fullName === 'string' ? fullName.trim() : '';
+    const cleanTreatment = typeof treatment === 'string' && treatment.trim() ? treatment.trim() : 'Dental Care Patient';
+    const cleanMessage = typeof message === 'string' ? message.trim() : '';
+    const cleanRating = Math.min(5, Math.max(1, parseInt(rating, 10) || 5));
+
+    if (cleanName.length < 2 || cleanName.length > 100) {
+      return error(res, 'Please enter your name (2-100 characters).', 400);
+    }
+    if (cleanMessage.length < 5 || cleanMessage.length > 600) {
+      return error(res, 'Please share your experience (5-600 characters).', 400);
+    }
+
+    if (getIsDbConnected()) {
+      try {
+        await query(`
+          CREATE TABLE IF NOT EXISTS patient_reviews (
+            id BIGINT AUTO_INCREMENT PRIMARY KEY,
+            full_name VARCHAR(150) NOT NULL,
+            treatment VARCHAR(150) NOT NULL DEFAULT 'Dental Care Patient',
+            rating INT NOT NULL DEFAULT 5,
+            message TEXT NOT NULL,
+            created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+          ) ENGINE=InnoDB
+        `);
+        const result = await query(
+          'INSERT INTO patient_reviews (full_name, treatment, rating, message) VALUES (?, ?, ?, ?)',
+          [cleanName, cleanTreatment, cleanRating, cleanMessage]
+        );
+        const rows = await query('SELECT * FROM patient_reviews WHERE id = ?', [result.insertId]);
+        return success(res, normalizeReview(rows[0]), 'Thank you for sharing your dental experience!', 201);
+      } catch (dbErr) {
+        console.warn('MySQL submitPatientReview error:', dbErr.message);
+      }
+    }
+
+    const store = getStore();
+    if (!Array.isArray(store.reviews)) store.reviews = [];
+    const newId = store.reviews.length > 0 ? Math.max(...store.reviews.map(r => r.id)) + 1 : 1;
+    const newReview = {
+      id: newId,
+      fullName: cleanName,
+      full_name: cleanName,
+      treatment: cleanTreatment,
+      rating: cleanRating,
+      message: cleanMessage,
+      createdAt: new Date().toISOString()
+    };
+    store.reviews.unshift(newReview);
+    saveStore();
+
+    return success(res, normalizeReview(newReview), 'Thank you for sharing your dental experience!', 201);
+  } catch (err) {
+    next(err);
+  }
+};
+
 module.exports = {
   submitInquiry,
   submitContactRequest: submitInquiry,
@@ -263,5 +360,7 @@ module.exports = {
   searchInquiries: getInquiries,
   getInquiryById,
   updateStatus,
-  deleteInquiry
+  deleteInquiry,
+  getPatientReviews,
+  submitPatientReview
 };

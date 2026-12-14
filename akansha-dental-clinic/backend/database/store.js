@@ -1078,6 +1078,7 @@ const loadStore = () => {
   if (!store.patients) store.patients = [];
   if (!store.appointments) store.appointments = [];
   if (!store.inquiries) store.inquiries = [];
+  if (!store.reviews) store.reviews = [];
   if (!store.auditLogs) store.auditLogs = [];
   saveStore();
   return store;
