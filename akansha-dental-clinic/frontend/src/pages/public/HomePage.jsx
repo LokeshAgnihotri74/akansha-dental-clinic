@@ -633,153 +633,153 @@ export default function HomePage() {
               </div>
             </div>
           </section>
+
+          {/* 5. Live Patient Experiences (Zero Dummy Data — Real Patient Submissions Only) */}
+          <section className="section-padding home-grand-band testimonials-grand-section" style={{ paddingTop: '2.5rem', paddingBottom: '3rem' }}>
+            <div className="container">
+              <div className="section-header" style={{ marginBottom: '1.5rem' }}>
+                <span className="section-tag">Patient Experiences</span>
+                <h2 className="section-title">What Our Patients Say</h2>
+                <p>Authentic live feedback shared directly by patients treated at Akansha Dental Clinic.</p>
+                <div style={{ marginTop: '1rem' }}>
+                  <button
+                    type="button"
+                    className="btn btn-outline testimonials-share-btn"
+                    onClick={() => setShowReviewForm((prev) => !prev)}
+                  >
+                    <Star size={16} />
+                    <span>{showReviewForm ? 'Close Feedback Form' : 'Share Your Experience'}</span>
+                  </button>
+                </div>
+              </div>
+
+              {reviewFeedback.text && (
+                <div
+                  className={`review-status-banner ${reviewFeedback.type === 'error' ? 'is-error' : 'is-success'}`}
+                  role="status"
+                >
+                  {reviewFeedback.text}
+                </div>
+              )}
+
+              {showReviewForm && (
+                <form onSubmit={handleReviewSubmit} className="card live-review-form">
+                  <div className="live-review-form-grid">
+                    <div>
+                      <label htmlFor="review-name">Your Name *</label>
+                      <input
+                        id="review-name"
+                        type="text"
+                        required
+                        maxLength={100}
+                        placeholder="e.g. Rajesh Verma"
+                        value={reviewForm.fullName}
+                        onChange={(e) => setReviewForm((f) => ({ ...f, fullName: e.target.value }))}
+                      />
+                    </div>
+                    <div>
+                      <label htmlFor="review-treatment">Treatment / Visit</label>
+                      <input
+                        id="review-treatment"
+                        type="text"
+                        maxLength={120}
+                        placeholder="e.g. Root Canal, Dental Checkup"
+                        value={reviewForm.treatment}
+                        onChange={(e) => setReviewForm((f) => ({ ...f, treatment: e.target.value }))}
+                      />
+                    </div>
+                    <div>
+                      <label>Rating *</label>
+                      <div className="live-review-stars-input" role="group" aria-label="Select rating out of 5">
+                        {[1, 2, 3, 4, 5].map((starVal) => (
+                          <button
+                            key={starVal}
+                            type="button"
+                            onClick={() => setReviewForm((f) => ({ ...f, rating: starVal }))}
+                            aria-label={`Rate ${starVal} star${starVal > 1 ? 's' : ''}`}
+                            className="review-star-btn"
+                          >
+                            <Star
+                              size={22}
+                              fill={starVal <= reviewForm.rating ? '#F59E0B' : 'none'}
+                              color={starVal <= reviewForm.rating ? '#F59E0B' : '#94A3B8'}
+                            />
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+
+                  <div style={{ marginTop: '0.85rem' }}>
+                    <label htmlFor="review-message">Your Experience *</label>
+                    <textarea
+                      id="review-message"
+                      rows={3}
+                      required
+                      maxLength={600}
+                      placeholder="Share how your visit and treatment felt..."
+                      value={reviewForm.message}
+                      onChange={(e) => setReviewForm((f) => ({ ...f, message: e.target.value }))}
+                    />
+                  </div>
+
+                  <div style={{ marginTop: '1rem', display: 'flex', justifyContent: 'flex-end', gap: '0.75rem' }}>
+                    <button
+                      type="button"
+                      className="btn btn-outline"
+                      onClick={() => setShowReviewForm(false)}
+                    >
+                      Cancel
+                    </button>
+                    <button
+                      type="submit"
+                      className="btn btn-primary"
+                      disabled={reviewSubmitting}
+                    >
+                      <Send size={15} />
+                      <span>{reviewSubmitting ? 'Submitting...' : 'Post Live Feedback'}</span>
+                    </button>
+                  </div>
+                </form>
+              )}
+
+              {patientReviews.length > 0 ? (
+                <div className="grid-3 mobile-horizontal-row" role="region" aria-label="Patient experiences" tabIndex={0}>
+                  {patientReviews.map((rev) => (
+                    <div key={rev.id} className="testimonial-card">
+                      <div>
+                        <div className="testimonial-stars">
+                          {[...Array(rev.rating || 5)].map((_, i) => (
+                            <Star key={i} size={18} fill="#F59E0B" color="#F59E0B" />
+                          ))}
+                        </div>
+                        <p className="testimonial-text">"{rev.message}"</p>
+                      </div>
+                      <div className="testimonial-author">
+                        <div className="author-avatar">{getInitials(rev.fullName)}</div>
+                        <div>
+                          <h4 style={{ fontSize: '0.95rem', margin: 0 }}>{rev.fullName}</h4>
+                          <span style={{ fontSize: '0.75rem', color: 'var(--color-text-muted)' }}>
+                            {rev.treatment || 'Dental Care Patient'}
+                          </span>
+                        </div>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              ) : (
+                <div className="card live-reviews-empty">
+                  <p style={{ margin: 0, color: 'var(--color-text-muted)' }}>
+                    {reviewsLoaded
+                      ? 'No patient experiences have been posted yet. Be the first to share your live feedback!'
+                      : 'Loading live patient experiences...'}
+                  </p>
+                </div>
+              )}
+            </div>
+          </section>
         </div>
       </div>
-
-      {/* 5. Live Patient Experiences (Zero Dummy Data — Real Patient Submissions Only) */}
-      <section className="section-padding" style={{ paddingTop: '2.25rem', paddingBottom: '2.5rem' }}>
-        <div className="container">
-          <div className="section-header" style={{ marginBottom: '1.5rem' }}>
-            <span className="section-tag">Patient Experiences</span>
-            <h2 className="section-title">What Our Patients Say</h2>
-            <p>Authentic live feedback shared directly by patients treated at Akansha Dental Clinic.</p>
-            <div style={{ marginTop: '1rem' }}>
-              <button
-                type="button"
-                className="btn btn-outline"
-                onClick={() => setShowReviewForm((prev) => !prev)}
-              >
-                <Star size={16} />
-                <span>{showReviewForm ? 'Close Feedback Form' : 'Share Your Experience'}</span>
-              </button>
-            </div>
-          </div>
-
-          {reviewFeedback.text && (
-            <div
-              className={`review-status-banner ${reviewFeedback.type === 'error' ? 'is-error' : 'is-success'}`}
-              role="status"
-            >
-              {reviewFeedback.text}
-            </div>
-          )}
-
-          {showReviewForm && (
-            <form onSubmit={handleReviewSubmit} className="card live-review-form">
-              <div className="live-review-form-grid">
-                <div>
-                  <label htmlFor="review-name">Your Name *</label>
-                  <input
-                    id="review-name"
-                    type="text"
-                    required
-                    maxLength={100}
-                    placeholder="e.g. Rajesh Verma"
-                    value={reviewForm.fullName}
-                    onChange={(e) => setReviewForm((f) => ({ ...f, fullName: e.target.value }))}
-                  />
-                </div>
-                <div>
-                  <label htmlFor="review-treatment">Treatment / Visit</label>
-                  <input
-                    id="review-treatment"
-                    type="text"
-                    maxLength={120}
-                    placeholder="e.g. Root Canal, Dental Checkup"
-                    value={reviewForm.treatment}
-                    onChange={(e) => setReviewForm((f) => ({ ...f, treatment: e.target.value }))}
-                  />
-                </div>
-                <div>
-                  <label>Rating *</label>
-                  <div className="live-review-stars-input" role="group" aria-label="Select rating out of 5">
-                    {[1, 2, 3, 4, 5].map((starVal) => (
-                      <button
-                        key={starVal}
-                        type="button"
-                        onClick={() => setReviewForm((f) => ({ ...f, rating: starVal }))}
-                        aria-label={`Rate ${starVal} star${starVal > 1 ? 's' : ''}`}
-                        className="review-star-btn"
-                      >
-                        <Star
-                          size={22}
-                          fill={starVal <= reviewForm.rating ? '#F59E0B' : 'none'}
-                          color={starVal <= reviewForm.rating ? '#F59E0B' : '#94A3B8'}
-                        />
-                      </button>
-                    ))}
-                  </div>
-                </div>
-              </div>
-
-              <div style={{ marginTop: '0.85rem' }}>
-                <label htmlFor="review-message">Your Experience *</label>
-                <textarea
-                  id="review-message"
-                  rows={3}
-                  required
-                  maxLength={600}
-                  placeholder="Share how your visit and treatment felt..."
-                  value={reviewForm.message}
-                  onChange={(e) => setReviewForm((f) => ({ ...f, message: e.target.value }))}
-                />
-              </div>
-
-              <div style={{ marginTop: '1rem', display: 'flex', justifyContent: 'flex-end', gap: '0.75rem' }}>
-                <button
-                  type="button"
-                  className="btn btn-outline"
-                  onClick={() => setShowReviewForm(false)}
-                >
-                  Cancel
-                </button>
-                <button
-                  type="submit"
-                  className="btn btn-primary"
-                  disabled={reviewSubmitting}
-                >
-                  <Send size={15} />
-                  <span>{reviewSubmitting ? 'Submitting...' : 'Post Live Feedback'}</span>
-                </button>
-              </div>
-            </form>
-          )}
-
-          {patientReviews.length > 0 ? (
-            <div className="grid-3 mobile-horizontal-row" role="region" aria-label="Patient experiences" tabIndex={0}>
-              {patientReviews.map((rev) => (
-                <div key={rev.id} className="testimonial-card">
-                  <div>
-                    <div className="testimonial-stars">
-                      {[...Array(rev.rating || 5)].map((_, i) => (
-                        <Star key={i} size={18} fill="#F59E0B" color="#F59E0B" />
-                      ))}
-                    </div>
-                    <p className="testimonial-text">"{rev.message}"</p>
-                  </div>
-                  <div className="testimonial-author">
-                    <div className="author-avatar">{getInitials(rev.fullName)}</div>
-                    <div>
-                      <h4 style={{ fontSize: '0.95rem', margin: 0 }}>{rev.fullName}</h4>
-                      <span style={{ fontSize: '0.75rem', color: 'var(--color-text-muted)' }}>
-                        {rev.treatment || 'Dental Care Patient'}
-                      </span>
-                    </div>
-                  </div>
-                </div>
-              ))}
-            </div>
-          ) : (
-            <div className="card live-reviews-empty">
-              <p style={{ margin: 0, color: 'var(--color-text-muted)' }}>
-                {reviewsLoaded
-                  ? 'No patient experiences have been posted yet. Be the first to share your live feedback!'
-                  : 'Loading live patient experiences...'}
-              </p>
-            </div>
-          )}
-        </div>
-      </section>
 
       {/* 6. CTA Appointment Banner */}
       <section className="home-cta-banner-section">

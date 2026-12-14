@@ -6293,5 +6293,81 @@ a[href^="tel:"]:active {
   }
 }
 
+/* ==========================================================================
+   Patient Experiences Inside Home Grand 3D Stage & Interactive About Safety Cards
+   ========================================================================== */
+.testimonials-grand-section .section-header .section-tag {
+  color: #38F2D1;
+  background: rgba(6, 22, 40, 0.62);
+  border: 1px solid rgba(56, 242, 209, 0.45);
+  padding: 0.35rem 0.9rem;
+  border-radius: var(--radius-full);
+  display: inline-block;
+  margin-bottom: 0.65rem;
+}
+
+.testimonials-grand-section .section-header .section-title {
+  color: #FFFFFF;
+  text-shadow: 0 2px 14px rgba(5, 19, 34, 0.65);
+}
+
+.testimonials-grand-section .section-header p {
+  color: #E2E8F0;
+  text-shadow: 0 1px 10px rgba(5, 19, 34, 0.55);
+}
+
+.testimonials-grand-section .testimonials-share-btn {
+  background: rgba(56, 242, 209, 0.14);
+  border: 1px solid rgba(56, 242, 209, 0.48);
+  color: #38F2D1;
+  backdrop-filter: blur(8px);
+}
+
+.testimonials-grand-section .testimonials-share-btn:hover {
+  background: linear-gradient(135deg, #00A88F 0%, #00D4B2 100%);
+  border-color: #38F2D1;
+  color: #04111F;
+}
+
+.testimonials-grand-section .testimonial-card,
+.testimonials-grand-section .live-review-form,
+.testimonials-grand-section .live-reviews-empty {
+  background: rgba(255, 255, 255, 0.96);
+  border: 1px solid rgba(255, 255, 255, 0.78);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 20px 44px rgba(4, 15, 28, 0.34);
+}
+
+/* Interactive About Us Sterility & Safety Cards with Read Details Arrow */
+.sterility-card-interactive {
+  width: 100%;
+  text-align: left;
+  font-family: inherit;
+  cursor: pointer;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.sterility-card-interactive:hover {
+  transform: translateY(-6px);
+  border-color: #38F2D1;
+  box-shadow: 0 22px 42px rgba(4, 15, 28, 0.4);
+}
+
+.sterility-read-more {
+  margin-top: 0.95rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.38rem;
+  font-size: 0.82rem;
+  font-weight: 800;
+  color: #38F2D1;
+  transition: transform 0.2s ease;
+}
+
+.sterility-card-interactive:hover .sterility-read-more {
+  transform: translateX(3px);
+}
+
+
 
 
