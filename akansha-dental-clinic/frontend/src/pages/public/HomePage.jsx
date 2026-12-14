@@ -448,6 +448,7 @@ export default function HomePage() {
                       key={item.id}
                       type="button"
                       className="card feature-card feature-card-interactive"
+                      style={{ '--card-bg': `url(${item.imageUrl})` }}
                       onClick={() => setActiveExcellence(item)}
                     >
                       <div className="feature-icon-box">
