@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Calendar, Shield, Sparkles, Award, Clock, ArrowRight, Star, CheckCircle2, Phone, MapPin, UserCheck, Activity, Smile, User, ShieldCheck, Microscope, Send } from 'lucide-react';
+import { Calendar, Shield, Sparkles, Award, Clock, ArrowRight, Star, CheckCircle2, Phone, MapPin, UserCheck, Activity, Smile, User, ShieldCheck, Microscope, Send, X } from 'lucide-react';
 import doctorService from '../../services/doctorService';
 import catalogService from '../../services/catalogService';
 import inquiryService from '../../services/inquiryService';
@@ -165,6 +165,86 @@ const DEFAULT_SERVICES = [
   }
 ];
 
+const CLINICAL_EXCELLENCE_ITEMS = [
+  {
+    id: 'digital-diagnostics',
+    title: 'Digital Diagnostics',
+    shortDesc: 'Ultra-low-dose full mouth digital OPG and high-resolution intraoral cameras for accurate diagnosis.',
+    icon: Activity,
+    imageUrl: '/images/about/digital-opg-radiography.jpg',
+    canvasVariant: 'scanner-grid',
+    motionVariant: 'tilt-wave',
+    detailedDesc:
+      'At Akansha Dental Clinic, Digital Diagnostics forms the foundation of safe, accurate, and conservative dental treatment planning. Instead of relying on guesswork or uncomfortable conventional film X-rays, our diagnostic suite utilizes ultra-low-dose full-mouth Digital OPG radiography paired with high-magnification intraoral optical cameras and digital RVG sensors. Within seconds, your dentist captures crystal-clear three-dimensional views of your teeth, hidden interdental decay, root canal morphology, sinus anatomy, and underlying jawbone density while reducing patient radiation exposure by over eighty percent compared to older radiography systems. Patients can immediately view live magnified high-definition images of their teeth on chairside screens alongside our specialist, making every diagnosis completely transparent and easy to understand before any procedure starts. Whether you are visiting for a routine preventive screening, complex wisdom tooth evaluation, pediatric growth monitoring, or full-arch implant planning, early digital detection helps catch microscopic cracks, gum bone loss, and silent infections years before pain begins. This commitment to measurable clinical imaging avoids unnecessary drilling, preserves natural enamel structure, shortens overall chair time, and ensures that every restorative crown, veneer, filling, or root canal treatment achieves predictable long-term success.'
+  },
+  {
+    id: 'painless-procedures',
+    title: 'Painless Procedures',
+    shortDesc: 'Computerized local anesthesia and laser soft-tissue treatments minimize discomfort and accelerate healing.',
+    icon: Sparkles,
+    imageUrl: '/images/about/comfort-sedation.jpg',
+    canvasVariant: 'laser-pulse',
+    motionVariant: 'float-zoom',
+    detailedDesc:
+      'Dental anxiety is one of the biggest reasons patients delay essential oral care, which is why Painless Procedures remain a cornerstone of our clinical philosophy. We replace rushed, uncomfortable dental visits with calm, scientifically designed pain-free techniques starting from the very first step of numbing. Before any anesthesia is delivered, specialized extra-strength topical numbing gels desensitize the gum tissue completely, followed by slow, computerized micro-regulated anesthesia delivery that eliminates the sharp pressure sting commonly associated with traditional dental syringes. For endodontic root canals, we use quiet, precision-calibrated rotary endomotors and apex locators so infected canals can often be gently cleaned and sealed comfortably in a single sitting. For gum sculpting, periodontal pocket therapy, and minor soft-tissue surgeries, our soft-tissue dental diode laser seals microscopic nerve endings and capillaries instantly without scalpels or stitches, resulting in virtually zero bleeding, minimal post-visit swelling, and dramatically faster biological healing. Paired with ergonomic memory-foam treatment chairs, soothing lighting, and unhurried specialist communication, even children and needle-phobic adults experience deeply reassuring, anxiety-free care from start to finish.'
+  },
+  {
+    id: 'certified-specialists',
+    title: 'Certified Specialists',
+    shortDesc: 'Every procedure is carried out by MDS specialists holding advanced prosthodontic and endodontic credentials.',
+    icon: Award,
+    imageUrl: '/images/hero/hero-tpl-1.jpg',
+    canvasVariant: 'doctors-atom',
+    motionVariant: 'pendulum',
+    detailedDesc:
+      'True clinical quality depends on the skill, judgement, and ongoing training of the specialist treating your smile. At Akansha Dental Clinic, every diagnosis and specialized procedure is led by qualified MDS dental surgeons holding advanced postgraduate credentials across oral implantology, prosthodontics, microscopic endodontics, orthodontics, and periodontal laser surgery. Rather than taking a rushed general approach to complex dental problems, our multidisciplinary clinical team collaborates closely so each treatment phase—from root preservation and bone grafting to bite alignment and porcelain aesthetics—receives focused specialist mastery. Our team follows internationally benchmarked evidence-based protocols, using proven medical-grade titanium implants, biocompatible ceramic crowns, and documented sterilization checklists rather than unverified shortcuts. During your consultation, specialists walk you through multiple treatment options, expected longevity, transparent pricing, and clear recovery timelines in plain everyday language so you never feel pressured or confused. Continuous clinical audits, digital case reviews, and over twelve years of dedicated surgical and restorative practice in Bhopal ensure consistent excellence whether you require a straightforward composite restoration or a complete full-mouth smile rehabilitation.'
+  },
+  {
+    id: 'punctual-scheduling',
+    title: 'Punctual Scheduling',
+    shortDesc: 'Real-time automated slot reservation ensures you are attended on time with zero crowded waiting room delays.',
+    icon: Clock,
+    imageUrl: '/images/hero/hero-tpl-3.jpg',
+    canvasVariant: 'chrono-rings',
+    motionVariant: 'spiral',
+    detailedDesc:
+      'Your time and comfort deserve complete respect, which is why Punctual Scheduling is built directly into how Akansha Dental Clinic operates every single day. Unlike overcrowded clinics that double-book appointments and leave patients waiting anxiously for hours in packed reception areas, our real-time online slot reservation engine synchronizes strictly with each doctor’s verified morning and evening OPD calendar. Once you choose your preferred date, doctor, and thirty-minute consultation window, that slot is transactionally locked exclusively for your visit, preventing accidental overlaps or double bookings. Each procedure category is thoughtfully allocated realistic clinical chair time—allowing room for detailed imaging, calm patient counseling, painless anesthesia, and unhurried surface sanitization between patients without rushing anyone in the chair. Patients receive clear booking references and structured confirmation updates so working professionals, elderly patients, and families with school-going children can plan their day smoothly. On arrival, your digital case chart and diagnostic records are already prepared for your specialist, minimizing front-desk paperwork and getting you comfortably into your treatment suite right on schedule with minimal waiting room delay.'
+  },
+  {
+    id: 'hospital-grade-sterility',
+    title: 'Hospital-Grade Sterilization',
+    shortDesc: 'Class-B vacuum autoclaving, UV-C storage, HEPA-14 air filtration, and sealed disposable barriers.',
+    icon: ShieldCheck,
+    imageUrl: '/images/about/autoclave-sterility.jpg',
+    canvasVariant: 'air-vortex',
+    motionVariant: 'vortex',
+    detailedDesc:
+      'Uncompromising infection control protects every patient who walks into our clinic, which is why Hospital-Grade Sterilization is treated as an absolute clinical rule rather than an optional extra. Every reusable dental instrument passes through a disciplined multi-stage sterilization workflow immediately after use: enzymatic ultrasonic cleaning to remove microscopic debris, thorough rinsing and drying, individual sealing inside medical-grade indicator pouches, and pressurized Class-B vacuum steam autoclaving at 134 degrees Celsius to eliminate bacteria, spores, and viruses completely. Color-changing chemical indicator strips verify each autoclave cycle before instruments are transferred into illuminated UV-C sterile storage cabinets until needed. In front of every patient, fresh single-use disposables—including sterile gloves, suction tips, irrigation syringes, patient drapes, and headrest covers—are unsealed straight from factory packaging and safely discarded after the appointment under biomedical protocols. Beyond instruments, continuous HEPA-14 operatory air purification and hospital-grade surface disinfectants refresh each treatment room between visits. This disciplined NABH-aligned hygiene protocol ensures complete peace of mind for every child, senior citizen, and surgical implant patient.'
+  },
+  {
+    id: 'digital-smile-design',
+    title: '3D Digital Smile Design',
+    shortDesc: 'AI-assisted facial harmony mapping, digital veneers, clear aligners, and predictable aesthetic previews.',
+    icon: Smile,
+    imageUrl: '/images/hero/hero-tpl-4.jpg',
+    canvasVariant: 'smile-arc',
+    motionVariant: 'sweep',
+    detailedDesc:
+      'Modern cosmetic dentistry blends medical precision with artistic facial harmony, and our 3D Digital Smile Design protocol lets you visualize your future smile before any enamel is touched. Using mess-free optical 3D intraoral scanners instead of uncomfortable putty impressions, we capture micron-accurate digital models of your teeth, gum contours, and natural bite dynamics in minutes. Combined with high-resolution studio facial photography, our cosmetic team maps tooth proportions, midline symmetry, smile arc curvature, and natural enamel translucency customized specifically to your lip movement and facial features. Whether your goals involve ultra-thin porcelain veneers, subtle composite edge bonding, laser gum depigmentation, invisible clear aligners, or full smile makeovers, digital mock-ups allow you to preview and refine the final outcome collaboratively. Computer-aided CAD/CAM ceramic milling crafts restorations with natural lifelike shade gradients and seamless margins that resist staining and blend effortlessly alongside neighboring teeth. By replacing trial-and-error guesswork with repeatable digital engineering, 3D Digital Smile Design gives patients genuine confidence, natural aesthetics, and balanced bite function that looks effortless in person and in photographs.'
+  },
+  {
+    id: 'guided-implantology',
+    title: 'Guided Dental Implantology',
+    shortDesc: '3D CBCT-guided titanium implants and natural ceramic crowns for permanent missing-tooth restoration.',
+    icon: Microscope,
+    imageUrl: '/images/hero/hero-tpl-5.jpg',
+    canvasVariant: 'implant-spiral',
+    motionVariant: 'dolly',
+    detailedDesc:
+      'Missing teeth affect far more than your smile—they gradually compromise chewing efficiency, speech clarity, jawbone volume, and neighboring tooth stability. Our Guided Dental Implantology unit restores permanent fixed teeth with surgical precision, safety, and natural aesthetics. Using preoperative 3D CBCT bone scans merged with digital intraoral impressions, our implantologist maps exact bone density, nerve pathways, and sinus boundaries virtually before your procedure day. Custom 3D-printed surgical guides allow biocompatible medical-grade titanium implants to be placed gently at the ideal angle and depth through tiny minimally invasive openings, significantly reducing discomfort, sutures, and healing time compared to traditional freehand surgery. Depending on bone health and clinical stability, patients benefit from single-tooth ceramic implant crowns, multi-tooth fixed bridges, or full-arch All-on-4 and All-on-6 rehabilitations—including immediate-load options where clinically suitable. Each implant prosthetic is precision-milled from high-strength zirconia or layered porcelain so chewing force feels solid and natural like real roots. Supported by structured follow-up checks and digital X-ray verification, our implant solutions protect jawbone health and restore lifelong confidence while eating and smiling.'
+  }
+];
+
 function getInitials(name) {
   const parts = String(name || 'P').trim().split(/\s+/).filter(Boolean);
   if (parts.length === 0) return 'P';
@@ -182,6 +262,16 @@ export default function HomePage() {
   const [reviewForm, setReviewForm] = useState({ fullName: '', treatment: '', rating: 5, message: '' });
   const [reviewSubmitting, setReviewSubmitting] = useState(false);
   const [reviewFeedback, setReviewFeedback] = useState({ type: '', text: '' });
+  const [activeExcellence, setActiveExcellence] = useState(null);
+
+  useEffect(() => {
+    if (!activeExcellence) return undefined;
+    const handleEsc = (e) => {
+      if (e.key === 'Escape') setActiveExcellence(null);
+    };
+    window.addEventListener('keydown', handleEsc);
+    return () => window.removeEventListener('keydown', handleEsc);
+  }, [activeExcellence]);
 
   useEffect(() => {
     async function loadData() {
@@ -292,48 +382,42 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 2. Clinic Values & Overview (3D Dental Suite Container) */}
+      {/* 2. Clinic Values & Overview (3D Dental Suite Container — Distinct Dolly Wave Motion) */}
       <section className="section-padding bg-subtle" style={{ paddingTop: '2rem', paddingBottom: '2.5rem' }}>
         <div className="container">
-          <Clinic3DBox imageUrl="/images/hero/dental-comfort-3d.jpg" className="clinical-excellence-3d-box">
+          <Clinic3DBox
+            imageUrl="/images/hero/dental-comfort-3d.jpg"
+            canvasVariant="comfort-helix"
+            motionVariant="dolly"
+            className="clinical-excellence-3d-box"
+          >
             <div className="section-header">
               <span className="section-tag">Clinical Excellence</span>
               <h2 className="section-title">Designed Around Patient Comfort</h2>
-              <p>We believe going to the dentist should be reassuring, gentle, and transparent from first consultation to final restoration.</p>
+              <p>We believe going to the dentist should be reassuring, gentle, and transparent from first consultation to final restoration. Click any card below to read complete clinical details.</p>
             </div>
 
-            <div className="grid-4 mobile-horizontal-row" role="region" aria-label="Clinical excellence highlights" tabIndex={0}>
-              <div className="card feature-card">
-                <div className="feature-icon-box">
-                  <Activity size={24} color="var(--color-accent-hover)" />
-                </div>
-                <h3 className="feature-title">Digital Diagnostics</h3>
-                <p className="feature-desc">Ultra-low-dose full mouth digital OPG and high-resolution intraoral cameras for accurate diagnosis.</p>
-              </div>
-
-              <div className="card feature-card">
-                <div className="feature-icon-box">
-                  <Sparkles size={24} color="var(--color-accent-hover)" />
-                </div>
-                <h3 className="feature-title">Painless Procedures</h3>
-                <p className="feature-desc">Computerized local anesthesia and laser soft-tissue treatments minimize discomfort and accelerate healing.</p>
-              </div>
-
-              <div className="card feature-card">
-                <div className="feature-icon-box">
-                  <Award size={24} color="var(--color-accent-hover)" />
-                </div>
-                <h3 className="feature-title">Certified Specialists</h3>
-                <p className="feature-desc">Every procedure is carried out by MDS specialists holding advanced prosthodontic and endodontic credentials.</p>
-              </div>
-
-              <div className="card feature-card">
-                <div className="feature-icon-box">
-                  <Clock size={24} color="var(--color-accent-hover)" />
-                </div>
-                <h3 className="feature-title">Punctual Scheduling</h3>
-                <p className="feature-desc">Real-time automated slot reservation ensures you are attended on time with zero crowded waiting room delays.</p>
-              </div>
+            <div className="clinical-excellence-grid mobile-horizontal-row" role="region" aria-label="Clinical excellence highlights" tabIndex={0}>
+              {CLINICAL_EXCELLENCE_ITEMS.map((item) => {
+                const IconComp = item.icon;
+                return (
+                  <button
+                    key={item.id}
+                    type="button"
+                    className="card feature-card feature-card-interactive"
+                    onClick={() => setActiveExcellence(item)}
+                  >
+                    <div className="feature-icon-box">
+                      <IconComp size={24} color="var(--color-accent-hover)" />
+                    </div>
+                    <h3 className="feature-title">{item.title}</h3>
+                    <p className="feature-desc">{item.shortDesc}</p>
+                    <span className="feature-read-more">
+                      Read Details <ArrowRight size={14} />
+                    </span>
+                  </button>
+                );
+              })}
             </div>
           </Clinic3DBox>
         </div>
@@ -417,67 +501,74 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 4. Specialist Doctors Showcase */}
+      {/* 4. Specialist Doctors Showcase (With Unique 3D Hex-Lattice Animation Background) */}
       <section className="section-padding bg-subtle" style={{ paddingTop: '2.25rem', paddingBottom: '2.5rem' }}>
         <div className="container">
-          <div className="section-header">
-            <span className="section-tag">Medical Team</span>
-            <h2 className="section-title">Meet Our Dedicated Dentists</h2>
-            <p>Our team comprises senior dental consultants, prosthodontists, and orthodontists who prioritize gentle care and long-term oral health.</p>
-          </div>
+          <Clinic3DBox
+            imageUrl="/images/hero/hero-tpl-3.jpg"
+            canvasVariant="medical-dna"
+            motionVariant="glide"
+            className="medical-team-3d-box"
+          >
+            <div className="section-header">
+              <span className="section-tag">Medical Team</span>
+              <h2 className="section-title">Meet Our Dedicated Dentists</h2>
+              <p>Our team comprises senior dental consultants, prosthodontists, and orthodontists who prioritize gentle care and long-term oral health.</p>
+            </div>
 
-          <div className={featuredDoctors.length === 1 ? 'doctor-single-showcase' : 'grid-4 mobile-horizontal-row'} role="region" aria-label="Meet our dental team" tabIndex={0}>
-            {featuredDoctors.map((doc) => {
-              const docName = doc.fullName || doc.name || 'Doctor';
-              const docSpec = doc.specialization || 'Dental Specialist';
-              const docQual = doc.qualification || 'BDS, MDS';
-              const docExp = doc.experienceYears || doc.experience_years || 5;
-              const docFee = doc.consultationFee !== undefined ? doc.consultationFee : (doc.consultation_fee || 500);
-              const docImg = doc.imageUrl || doc.image_url || '';
+            <div className={featuredDoctors.length === 1 ? 'doctor-single-showcase' : 'grid-4 mobile-horizontal-row'} role="region" aria-label="Meet our dental team" tabIndex={0}>
+              {featuredDoctors.map((doc) => {
+                const docName = doc.fullName || doc.name || 'Doctor';
+                const docSpec = doc.specialization || 'Dental Specialist';
+                const docQual = doc.qualification || 'BDS, MDS';
+                const docExp = doc.experienceYears || doc.experience_years || 5;
+                const docFee = doc.consultationFee !== undefined ? doc.consultationFee : (doc.consultation_fee || 500);
+                const docImg = doc.imageUrl || doc.image_url || '';
 
-              return (
-                <div key={doc.id} className="card doctor-card">
-                  <div className="doctor-img-box">
-                    {docImg ? (
-                      <img src={docImg} alt={docName} className="doctor-img" style={{ objectPosition: 'top center' }} loading="lazy" />
-                    ) : (
-                      <div className="doctor-img-placeholder" aria-label={`${docName} photo unavailable`}>
-                        <User size={48} />
-                        <span>{docName}</span>
+                return (
+                  <div key={doc.id} className="card doctor-card">
+                    <div className="doctor-img-box">
+                      {docImg ? (
+                        <img src={docImg} alt={docName} className="doctor-img" style={{ objectPosition: 'top center' }} loading="lazy" />
+                      ) : (
+                        <div className="doctor-img-placeholder" aria-label={`${docName} photo unavailable`}>
+                          <User size={48} />
+                          <span>{docName}</span>
+                        </div>
+                      )}
+                    </div>
+                    <div className="doctor-info-box">
+                      <div className="doctor-specialization">{docSpec}</div>
+                      <h3 className="doctor-name">{docName}</h3>
+                      <div className="doctor-qualification">{docQual} • {docExp} Yrs Exp</div>
+                      <p style={{ fontSize: '0.8rem', color: 'var(--color-text-muted)', marginBottom: '1.25rem', lineClamp: 3, display: '-webkit-box', WebkitLineClamp: 3, WebkitBoxOrient: 'vertical', overflow: 'hidden' }}>
+                        {doc.bio || 'Compassionate oral healthcare specialist dedicated to clinical excellence.'}
+                      </p>
+                      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', paddingTop: '0.75rem', borderTop: '1px solid var(--color-border)' }}>
+                        <span style={{ fontSize: '0.85rem', fontWeight: 700, color: 'var(--color-primary)' }}>Fee: ₹{docFee}</span>
+                        <Link
+                          to={`/doctors#doctor-${doc.id}`}
+                          className="btn btn-accent btn-sm"
+                          style={{ display: 'inline-flex', alignItems: 'center', gap: '0.35rem' }}
+                          title={`View ${docName} full profile, schedule and OPD timings`}
+                        >
+                          <User size={14} />
+                          View Profile
+                        </Link>
                       </div>
-                    )}
-                  </div>
-                  <div className="doctor-info-box">
-                    <div className="doctor-specialization">{docSpec}</div>
-                    <h3 className="doctor-name">{docName}</h3>
-                    <div className="doctor-qualification">{docQual} • {docExp} Yrs Exp</div>
-                    <p style={{ fontSize: '0.8rem', color: 'var(--color-text-muted)', marginBottom: '1.25rem', lineClamp: 3, display: '-webkit-box', WebkitLineClamp: 3, WebkitBoxOrient: 'vertical', overflow: 'hidden' }}>
-                      {doc.bio || 'Compassionate oral healthcare specialist dedicated to clinical excellence.'}
-                    </p>
-                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', paddingTop: '0.75rem', borderTop: '1px solid var(--color-border)' }}>
-                      <span style={{ fontSize: '0.85rem', fontWeight: 700, color: 'var(--color-primary)' }}>Fee: ₹{docFee}</span>
-                      <Link
-                        to={`/doctors#doctor-${doc.id}`}
-                        className="btn btn-accent btn-sm"
-                        style={{ display: 'inline-flex', alignItems: 'center', gap: '0.35rem' }}
-                        title={`View ${docName} full profile, schedule and OPD timings`}
-                      >
-                        <User size={14} />
-                        View Profile
-                      </Link>
                     </div>
                   </div>
-                </div>
-              );
-            })}
-          </div>
+                );
+              })}
+            </div>
 
-          <div style={{ textAlign: 'center', marginTop: '1.75rem' }}>
-            <Link to="/doctors" className="btn btn-outline">
-              View Doctor Schedules & Qualifications
-              <ArrowRight size={16} />
-            </Link>
-          </div>
+            <div style={{ textAlign: 'center', marginTop: '1.75rem' }}>
+              <Link to="/doctors" className="btn btn-outline medical-team-cta">
+                View Doctor Schedules & Qualifications
+                <ArrowRight size={16} />
+              </Link>
+            </div>
+          </Clinic3DBox>
         </div>
       </section>
 
@@ -722,6 +813,70 @@ export default function HomePage() {
           </div>
         </div>
       </section>
+
+      {/* Clinical Excellence Pop-up Detail Modal with Dedicated 3D Moving Background */}
+      {activeExcellence && (
+        <div
+          className="excellence-modal-backdrop"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="excellence-modal-title"
+          onClick={() => setActiveExcellence(null)}
+        >
+          <div className="excellence-modal-shell" onClick={(e) => e.stopPropagation()}>
+            <Clinic3DBox
+              imageUrl={activeExcellence.imageUrl}
+              canvasVariant={activeExcellence.canvasVariant}
+              motionVariant={activeExcellence.motionVariant}
+              className="excellence-modal-3d-box"
+            >
+              <div className="excellence-modal-header">
+                <div className="excellence-modal-title-row">
+                  <div className="excellence-modal-icon">
+                    {React.createElement(activeExcellence.icon, { size: 24, color: '#0A2540' })}
+                  </div>
+                  <div>
+                    <span className="excellence-modal-tag">Clinical Excellence Standard</span>
+                    <h3 id="excellence-modal-title" className="excellence-modal-title">
+                      {activeExcellence.title}
+                    </h3>
+                  </div>
+                </div>
+                <button
+                  type="button"
+                  className="excellence-modal-close"
+                  aria-label="Close clinical details"
+                  onClick={() => setActiveExcellence(null)}
+                >
+                  <X size={20} />
+                </button>
+              </div>
+
+              <div className="excellence-modal-body">
+                <p>{activeExcellence.detailedDesc}</p>
+              </div>
+
+              <div className="excellence-modal-footer">
+                <Link
+                  to="/book-appointment"
+                  className="btn btn-accent"
+                  onClick={() => setActiveExcellence(null)}
+                >
+                  <Calendar size={17} />
+                  <span>Book Consultation</span>
+                </Link>
+                <button
+                  type="button"
+                  className="btn btn-outline"
+                  onClick={() => setActiveExcellence(null)}
+                >
+                  Close Window
+                </button>
+              </div>
+            </Clinic3DBox>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

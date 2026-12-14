@@ -168,6 +168,46 @@
   will-change: transform;
 }
 
+.hero-bg-3d-clinic.motion-orbit {
+  animation: hero3dClinicMotion 9s ease-in-out infinite;
+}
+
+.hero-bg-3d-clinic.motion-dolly {
+  animation: motion3dDolly 11s ease-in-out infinite alternate;
+}
+
+.hero-bg-3d-clinic.motion-glide {
+  animation: motion3dGlide 12s ease-in-out infinite alternate;
+}
+
+.hero-bg-3d-clinic.motion-pendulum {
+  animation: motion3dPendulum 10s ease-in-out infinite;
+}
+
+.hero-bg-3d-clinic.motion-gyro {
+  animation: motion3dGyro 13s ease-in-out infinite alternate;
+}
+
+.hero-bg-3d-clinic.motion-tilt-wave {
+  animation: motion3dTiltWave 8.5s ease-in-out infinite;
+}
+
+.hero-bg-3d-clinic.motion-float-zoom {
+  animation: motion3dFloatZoom 9.5s ease-in-out infinite alternate;
+}
+
+.hero-bg-3d-clinic.motion-spiral {
+  animation: motion3dSpiral 10.5s ease-in-out infinite;
+}
+
+.hero-bg-3d-clinic.motion-vortex {
+  animation: motion3dVortex 11.5s ease-in-out infinite alternate;
+}
+
+.hero-bg-3d-clinic.motion-sweep {
+  animation: motion3dSweep 9s ease-in-out infinite alternate;
+}
+
 @keyframes hero3dClinicMotion {
   0% {
     transform: perspective(850px) rotateX(2.5deg) rotateY(-4.5deg) translate3d(2%, 1%, 10px) scale(1.03);
@@ -183,6 +223,93 @@
   }
   100% {
     transform: perspective(850px) rotateX(2.5deg) rotateY(-4.5deg) translate3d(2%, 1%, 10px) scale(1.03);
+  }
+}
+
+@keyframes motion3dDolly {
+  0% {
+    transform: perspective(900px) translate3d(-2.2%, 0.8%, -15px) rotateY(3deg) scale(1.02);
+  }
+  100% {
+    transform: perspective(900px) translate3d(2%, -1%, 48px) rotateY(-3.5deg) scale(1.12);
+  }
+}
+
+@keyframes motion3dGlide {
+  0% {
+    transform: perspective(880px) translate3d(-3%, -1.2%, 12px) rotateX(2deg) rotateZ(-0.6deg) scale(1.05);
+  }
+  100% {
+    transform: perspective(880px) translate3d(3%, 1.2%, 34px) rotateX(-2deg) rotateZ(0.6deg) scale(1.09);
+  }
+}
+
+@keyframes motion3dPendulum {
+  0% {
+    transform: perspective(920px) rotateY(-5deg) rotateX(1.5deg) translate3d(2%, 0, 14px) scale(1.04);
+  }
+  50% {
+    transform: perspective(920px) rotateY(5deg) rotateX(-1.5deg) translate3d(-2%, 1%, 34px) scale(1.09);
+  }
+  100% {
+    transform: perspective(920px) rotateY(-5deg) rotateX(1.5deg) translate3d(2%, 0, 14px) scale(1.04);
+  }
+}
+
+@keyframes motion3dGyro {
+  0% {
+    transform: perspective(960px) rotateX(-2.4deg) rotateY(-3.2deg) translate3d(1.5%, 2%, 8px) scale(1.03);
+  }
+  100% {
+    transform: perspective(960px) rotateX(2.6deg) rotateY(3.4deg) translate3d(-1.5%, -2%, 38px) scale(1.10);
+  }
+}
+
+@keyframes motion3dTiltWave {
+  0%, 100% {
+    transform: perspective(820px) rotateX(3.5deg) translate3d(0, 1.5%, 10px) scale(1.05);
+  }
+  50% {
+    transform: perspective(820px) rotateX(-3.2deg) translate3d(-1.5%, -1.5%, 36px) scale(1.11);
+  }
+}
+
+@keyframes motion3dFloatZoom {
+  0% {
+    transform: perspective(840px) translate3d(0, 2%, 0) rotateY(-2deg) scale(1.02);
+  }
+  100% {
+    transform: perspective(840px) translate3d(0, -2%, 45px) rotateY(2.5deg) scale(1.11);
+  }
+}
+
+@keyframes motion3dSpiral {
+  0% {
+    transform: perspective(860px) rotateZ(-0.9deg) rotateY(-3.5deg) scale(1.04);
+  }
+  50% {
+    transform: perspective(860px) rotateZ(0.9deg) rotateY(3.5deg) scale(1.10);
+  }
+  100% {
+    transform: perspective(860px) rotateZ(-0.9deg) rotateY(-3.5deg) scale(1.04);
+  }
+}
+
+@keyframes motion3dVortex {
+  0% {
+    transform: perspective(800px) rotateX(2.2deg) rotateY(4deg) translate3d(2%, -1%, 15px) scale(1.04);
+  }
+  100% {
+    transform: perspective(800px) rotateX(-2.6deg) rotateY(-4deg) translate3d(-2%, 1.5%, 42px) scale(1.12);
+  }
+}
+
+@keyframes motion3dSweep {
+  0% {
+    transform: perspective(850px) translate3d(-2.5%, 0.5%, 8px) rotateY(4deg) scale(1.04);
+  }
+  100% {
+    transform: perspective(850px) translate3d(2.5%, -0.8%, 36px) rotateY(-4deg) scale(1.10);
   }
 }
 
@@ -3215,7 +3342,9 @@ a[href^="tel:"]:active {
 
 @media (max-width: 768px) {
   .clinical-excellence-3d-box,
-  .about-philosophy-3d-box {
+  .about-philosophy-3d-box,
+  .medical-team-3d-box,
+  .doctors-page-3d-box {
     padding: 1.5rem 1rem;
   }
 
@@ -3226,5 +3355,219 @@ a[href^="tel:"]:active {
   .sterility-template-card {
     min-height: 240px;
   }
+
+  .excellence-modal-shell {
+    max-height: 90dvh;
+  }
+
+  .excellence-modal-3d-box {
+    padding: 1.35rem 1.05rem;
+  }
+}
+
+/* Clinical Excellence 7-Card Grid & Interactive Pop-Up Modal */
+.clinical-excellence-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(235px, 1fr));
+  gap: 1.35rem;
+}
+
+.feature-card-interactive {
+  font-family: inherit;
+  cursor: pointer;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+  text-align: center;
+}
+
+.feature-card-interactive:hover {
+  transform: translateY(-6px);
+  border-color: #00d4b2 !important;
+  box-shadow: 0 20px 38px rgba(6, 22, 40, 0.34) !important;
+}
+
+.feature-read-more {
+  margin-top: auto;
+  padding-top: 0.75rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #0D766E;
+}
+
+.excellence-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: rgba(6, 22, 40, 0.78);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  animation: fadeIn 0.2s ease-out;
+}
+
+.excellence-modal-shell {
+  width: 100%;
+  max-width: 720px;
+  max-height: 88vh;
+  overflow-y: auto;
+  border-radius: 24px;
+  animation: excellenceModalPop 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes excellenceModalPop {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.94);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.excellence-modal-3d-box {
+  padding: 2rem;
+  box-shadow: 0 28px 65px rgba(6, 22, 40, 0.55);
+}
+
+.excellence-modal-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+}
+
+.excellence-modal-title-row {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+}
+
+.excellence-modal-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.95);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 6px 18px rgba(6, 22, 40, 0.3);
+}
+
+.excellence-modal-tag {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #38F2D1;
+  margin-bottom: 0.2rem;
+}
+
+.excellence-modal-title {
+  margin: 0;
+  font-size: 1.55rem;
+  color: #FFFFFF;
+  text-shadow: 0 2px 12px rgba(6, 22, 40, 0.65);
+}
+
+.excellence-modal-close {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  background: rgba(6, 22, 40, 0.55);
+  color: #FFFFFF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.excellence-modal-body {
+  background: rgba(6, 22, 40, 0.58);
+  border: 1px solid rgba(56, 242, 209, 0.28);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border-radius: 16px;
+  padding: 1.25rem 1.35rem;
+  margin-bottom: 1.35rem;
+}
+
+.excellence-modal-body p {
+  margin: 0;
+  color: #F8FAFC;
+  font-size: 0.96rem;
+  line-height: 1.78;
+}
+
+.excellence-modal-footer {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.85rem;
+  flex-wrap: wrap;
+}
+
+.excellence-modal-footer .btn-outline {
+  background: rgba(255, 255, 255, 0.92);
+  color: #0A2540;
+  border-color: rgba(255, 255, 255, 0.8);
+}
+
+/* Medical Team 3D Box (HomePage) & Doctors Directory 3D Box (DoctorsPage) */
+.medical-team-3d-box,
+.doctors-page-3d-box {
+  padding: 2.5rem 2rem;
+}
+
+.medical-team-3d-box .section-header .section-tag {
+  color: #38F2D1;
+  background: rgba(6, 22, 40, 0.58);
+  border: 1px solid rgba(56, 242, 209, 0.45);
+  padding: 0.35rem 0.9rem;
+  border-radius: var(--radius-full);
+  display: inline-block;
+  margin-bottom: 0.65rem;
+}
+
+.medical-team-3d-box .section-header .section-title {
+  color: #FFFFFF;
+  text-shadow: 0 2px 14px rgba(6, 22, 40, 0.65);
+}
+
+.medical-team-3d-box .section-header p {
+  color: #F1F5F9;
+  text-shadow: 0 1px 10px rgba(6, 22, 40, 0.6);
+}
+
+.medical-team-3d-box .doctor-card,
+.doctors-page-3d-box .doctor-profile-card {
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(56, 242, 209, 0.35);
+  box-shadow: 0 18px 40px rgba(6, 22, 40, 0.28);
+}
+
+.medical-team-cta {
+  background: rgba(255, 255, 255, 0.94);
+  color: #0A2540;
+  border-color: rgba(255, 255, 255, 0.85);
+}
+
+/* About Page 5-Card Sterility Grid */
+.sterility-grid-5 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1.5rem;
 }
 

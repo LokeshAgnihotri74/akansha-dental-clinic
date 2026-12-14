@@ -16,6 +16,7 @@ import {
 } from 'lucide-react';
 import doctorService from '../../services/doctorService';
 import Spinner from '../../components/Spinner';
+import Clinic3DBox from '../../components/Clinic3DBox';
 
 const DEFAULT_DOCTORS = [
   {
@@ -274,13 +275,19 @@ export default function DoctorsPage() {
         </div>
       </section>
 
-      {/* Main Directory */}
+      {/* Main Directory with Unique 3D Gyroscope Studio Background */}
       <section className="section-padding" style={{ backgroundColor: '#f8fafc' }}>
         <div className="container">
-          {loading ? (
-            <Spinner message="Loading dental specialist profiles & clinical schedules..." />
-          ) : (
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '3rem' }}>
+          <Clinic3DBox
+            imageUrl="/images/about/digital-opg-radiography.jpg"
+            canvasVariant="doctors-atom"
+            motionVariant="gyro"
+            className="doctors-page-3d-box"
+          >
+            {loading ? (
+              <Spinner message="Loading dental specialist profiles & clinical schedules..." />
+            ) : (
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '3rem' }}>
               {doctors && doctors.filter(Boolean).map((doctor) => {
                 const docName = String(doctor?.fullName || doctor?.name || 'Doctor');
                 const docSpecialization = doctor?.specialization || 'Dental Specialist';
@@ -490,8 +497,9 @@ export default function DoctorsPage() {
                   </div>
                 );
               })}
-            </div>
-          )}
+              </div>
+            )}
+          </Clinic3DBox>
         </div>
       </section>
 

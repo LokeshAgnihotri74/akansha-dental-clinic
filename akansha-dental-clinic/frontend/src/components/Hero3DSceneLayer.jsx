@@ -1,19 +1,13 @@
 import React, { useEffect, useRef } from 'react';
 
-/**
- * Generates clean 3D wireframe rings representing a stylized molar tooth
- * (crown cusps, body, and dual tapered roots) for real-time 3D projection.
- */
 function buildToothMesh() {
   const vertices = [];
   const edges = [];
-
   const slices = [
-    // { y, rx, rz, cuspAmp, rootSplit }
-    { y: -1.15, rx: 0.56, rz: 0.46, cuspAmp: 0.14, split: 0 },
-    { y: -0.82, rx: 0.78, rz: 0.62, cuspAmp: 0.08, split: 0 },
-    { y: -0.35, rx: 0.84, rz: 0.66, cuspAmp: 0.02, split: 0 },
-    { y: 0.10, rx: 0.72, rz: 0.56, cuspAmp: 0, split: 0 },
+    { y: -1.15, rx: 0.56, rz: 0.46, cuspAmp: 0.14 },
+    { y: -0.82, rx: 0.78, rz: 0.62, cuspAmp: 0.08 },
+    { y: -0.35, rx: 0.84, rz: 0.66, cuspAmp: 0.02 },
+    { y: 0.10, rx: 0.72, rz: 0.56, cuspAmp: 0 },
     { y: 0.50, rx: 0.34, rz: 0.30, cuspAmp: 0, split: 0.32 },
     { y: 0.95, rx: 0.22, rz: 0.20, cuspAmp: 0, split: 0.44 },
     { y: 1.32, rx: 0.09, rz: 0.09, cuspAmp: 0, split: 0.52 }
@@ -21,63 +15,65 @@ function buildToothMesh() {
 
   const segs = 16;
   const ringStarts = [];
-
-  // Upper crown & neck rings
   for (let s = 0; s < 4; s++) {
     const sl = slices[s];
     ringStarts.push(vertices.length);
     for (let i = 0; i < segs; i++) {
       const a = (i / segs) * Math.PI * 2;
       const cuspOffset = sl.cuspAmp * Math.cos(a * 4);
-      const x = Math.cos(a) * sl.rx;
-      const z = Math.sin(a) * sl.rz;
-      vertices.push([x, sl.y - cuspOffset, z]);
-      const next = (i + 1) % segs;
-      edges.push([ringStarts[s] + i, ringStarts[s] + next]);
-      if (s > 0) {
-        edges.push([ringStarts[s - 1] + i, ringStarts[s] + i]);
-      }
+      vertices.push([Math.cos(a) * sl.rx, sl.y - cuspOffset, Math.sin(a) * sl.rz]);
+      edges.push([ringStarts[s] + i, ringStarts[s] + ((i + 1) % segs)]);
+      if (s > 0) edges.push([ringStarts[s - 1] + i, ringStarts[s] + i]);
     }
   }
+  edges.push([ringStarts[0], ringStarts[0] + 8]);
+  edges.push([ringStarts[0] + 4, ringStarts[0] + 12]);
 
-  // Occlusal top cross-ridges for 3D depth clarity
-  const topStart = ringStarts[0];
-  edges.push([topStart, topStart + 8]);
-  edges.push([topStart + 4, topStart + 12]);
-
-  // Dual tapered root branches (left and right roots)
   const rootSegs = 10;
-  const rootSets = [[], []];
-  [-1, 1].forEach((dir, rIdx) => {
+  [-1, 1].forEach((dir) => {
+    const rootSets = [];
     for (let s = 4; s < slices.length; s++) {
       const sl = slices[s];
       const start = vertices.length;
-      rootSets[rIdx].push(start);
+      rootSets.push(start);
       for (let i = 0; i < rootSegs; i++) {
         const a = (i / rootSegs) * Math.PI * 2;
-        const x = dir * sl.split + Math.cos(a) * sl.rx;
-        const z = Math.sin(a) * sl.rz;
-        vertices.push([x, sl.y, z]);
-        const next = (i + 1) % rootSegs;
-        edges.push([start + i, start + next]);
-        if (s > 4) {
-          edges.push([rootSets[rIdx][s - 5] + i, start + i]);
-        }
+        vertices.push([dir * sl.split + Math.cos(a) * sl.rx, sl.y, Math.sin(a) * sl.rz]);
+        edges.push([start + i, start + ((i + 1) % rootSegs)]);
+        if (s > 4) edges.push([rootSets[s - 5] + i, start + i]);
       }
     }
-    // Connect neck ring to root top ring
-    const neckStart = ringStarts[3];
-    const rootTop = rootSets[rIdx][0];
     for (let i = 0; i < rootSegs; i++) {
       const mappedNeck = dir < 0 ? (4 + i) % segs : (12 + i) % segs;
-      edges.push([neckStart + mappedNeck, rootTop + i]);
+      edges.push([ringStarts[3] + mappedNeck, rootSets[0] + i]);
     }
   });
 
   return { vertices, edges };
 }
 
-export default function Hero3DSceneLayer({ pointerRef }) {
+function rotatePoint(px, py, pz, rx, ry, rz) {
+  const cosY = Math.cos(ry);
+  const sinY = Math.sin(ry);
+  const x1 = px * cosY - pz * sinY;
+  const z1 = px * sinY + pz * cosY;
+
+  const cosX = Math.cos(rx);
+  const sinX = Math.sin(rx);
+  const y2 = py * cosX - z1 * sinX;
+  const z2 = py * sinX + z1 * cosX;
+
+  const cosZ = Math.cos(rz);
+  const sinZ = Math.sin(rz);
+  return [x1 * cosZ - y2 * sinZ, x1 * sinZ + y2 * cosZ, z2];
+}
+
+function project(x, y, z, cx, cy, scale, fov = 4.2) {
+  const factor = fov / Math.max(0.8, fov + z);
+  return { x: cx + x * scale * factor, y: cy + y * scale * factor, depth: factor };
+}
+
+export default function Hero3DSceneLayer({ pointerRef, variant = 'hero-tooth' }) {
   const canvasRef = useRef(null);
 
   useEffect(() => {
@@ -90,13 +86,12 @@ export default function Hero3DSceneLayer({ pointerRef }) {
       typeof window !== 'undefined' &&
       window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    const { vertices, edges } = buildToothMesh();
+    const toothMesh = variant === 'hero-tooth' ? buildToothMesh() : null;
 
-    // 3D floating hologram dust particles
-    const particles = Array.from({ length: 28 }, (_, i) => ({
-      x: (Math.sin(i * 1.93) * 2.8),
-      y: (Math.cos(i * 2.47) * 1.6),
-      z: (Math.sin(i * 0.71) * 1.8),
+    const particles = Array.from({ length: 26 }, (_, i) => ({
+      x: Math.sin(i * 1.93) * 2.8,
+      y: Math.cos(i * 2.47) * 1.6,
+      z: Math.sin(i * 0.71) * 1.8,
       r: 1.2 + (i % 3) * 0.9,
       speed: 0.35 + (i % 5) * 0.14,
       phase: i * 0.85
@@ -126,38 +121,58 @@ export default function Hero3DSceneLayer({ pointerRef }) {
       window.addEventListener('resize', resize);
     }
 
-    const project = (x, y, z, cx, cy, scale, fov = 4.2) => {
-      const factor = fov / (fov + z);
-      return {
-        x: cx + x * scale * factor,
-        y: cy + y * scale * factor,
-        depth: factor
-      };
-    };
-
-    const rotatePoint = (px, py, pz, rx, ry, rz) => {
-      // Rotate Y
-      const cosY = Math.cos(ry);
-      const sinY = Math.sin(ry);
-      const x1 = px * cosY - pz * sinY;
-      const z1 = px * sinY + pz * cosY;
-
-      // Rotate X
-      const cosX = Math.cos(rx);
-      const sinX = Math.sin(rx);
-      const y2 = py * cosX - z1 * sinX;
-      const z2 = py * sinX + z1 * cosX;
-
-      // Rotate Z
-      const cosZ = Math.cos(rz);
-      const sinZ = Math.sin(rz);
-      const x3 = x1 * cosZ - y2 * sinZ;
-      const y3 = x1 * sinZ + y2 * cosZ;
-
-      return [x3, y3, z2];
-    };
-
     const startTime = performance.now();
+
+    const drawParticles = (elapsed, px, py, colorRgb = '120, 248, 226') => {
+      particles.forEach((p) => {
+        const orbitAngle = elapsed * p.speed + p.phase;
+        const px3 = p.x + Math.sin(orbitAngle) * 0.45;
+        const py3 = p.y + Math.cos(orbitAngle * 0.7) * 0.35;
+        const pz3 = p.z + Math.cos(orbitAngle) * 0.65;
+        const [rx1, ry1, rz1] = rotatePoint(px3, py3, pz3, -py * 0.25, px * 0.35, 0);
+        const pt = project(rx1, ry1, rz1, width * 0.5, height * 0.5, Math.min(width, height) * 0.25);
+        const alpha = Math.max(0.12, Math.min(0.55, pt.depth * 0.4));
+        ctx.fillStyle = `rgba(${colorRgb}, ${alpha.toFixed(2)})`;
+        ctx.beginPath();
+        ctx.arc(pt.x, pt.y, p.r * pt.depth, 0, Math.PI * 2);
+        ctx.fill();
+      });
+    };
+
+    const drawRing3D = (cx, cy, scale, radius, tiltX, tiltY, tiltZ, spin, stroke, lw = 1.3) => {
+      const steps = 42;
+      ctx.beginPath();
+      for (let i = 0; i <= steps; i++) {
+        const a = (i / steps) * Math.PI * 2 + spin;
+        const [rx1, ry1, rz1] = rotatePoint(Math.cos(a) * radius, 0, Math.sin(a) * radius, tiltX, tiltY, tiltZ);
+        const pt = project(rx1, ry1, rz1, cx, cy, scale);
+        if (i === 0) ctx.moveTo(pt.x, pt.y);
+        else ctx.lineTo(pt.x, pt.y);
+      }
+      ctx.strokeStyle = stroke;
+      ctx.lineWidth = lw;
+      ctx.stroke();
+    };
+
+    const drawPolyhedron = (verts, edgePairs, cx, cy, scale, rx, ry, rz, strokeRgb, lw = 1.2) => {
+      const proj = verts.map(([x, y, z]) => {
+        const [rx1, ry1, rz1] = rotatePoint(x, y, z, rx, ry, rz);
+        return project(rx1, ry1, rz1, cx, cy, scale);
+      });
+      ctx.lineWidth = lw;
+      edgePairs.forEach(([a, b]) => {
+        const p1 = proj[a];
+        const p2 = proj[b];
+        const avgD = (p1.depth + p2.depth) * 0.5;
+        const alpha = Math.max(0.18, Math.min(0.75, (avgD - 0.65) * 1.15));
+        ctx.strokeStyle = `rgba(${strokeRgb}, ${alpha.toFixed(2)})`;
+        ctx.beginPath();
+        ctx.moveTo(p1.x, p1.y);
+        ctx.lineTo(p2.x, p2.y);
+        ctx.stroke();
+      });
+      return proj;
+    };
 
     const draw = (now) => {
       if (!width || !height) {
@@ -168,107 +183,263 @@ export default function Hero3DSceneLayer({ pointerRef }) {
       const elapsed = prefersReducedMotion ? 0.6 : (now - startTime) * 0.001;
       const px = pointerRef?.current?.x || 0;
       const py = pointerRef?.current?.y || 0;
+      const isCompact = width < 520;
+      const minDim = Math.min(width, height);
 
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.clearRect(0, 0, width, height);
 
-      // Position hologram cleanly toward upper-right on desktop, balanced center-right on mobile
-      const isCompact = width < 520;
-      const cx = width * (isCompact ? 0.72 : 0.79) + px * 18;
-      const cy = height * (isCompact ? 0.30 : 0.38) + py * 14;
-      const baseScale = Math.min(width, height) * (isCompact ? 0.16 : 0.18);
+      if (variant === 'hero-tooth' && toothMesh) {
+        // Variant 1: Rotating 3D Wireframe Tooth + Dual Scanner Rings
+        const cx = width * (isCompact ? 0.72 : 0.79) + px * 18;
+        const cy = height * (isCompact ? 0.30 : 0.38) + py * 14;
+        const scale = minDim * (isCompact ? 0.16 : 0.18);
+        const rotY = elapsed * 0.65 + px * 0.45;
+        const rotX = Math.sin(elapsed * 0.8) * 0.22 + 0.18 - py * 0.35;
+        const rotZ = Math.sin(elapsed * 0.45) * 0.08;
 
-      const rotY = elapsed * 0.65 + px * 0.45;
-      const rotX = Math.sin(elapsed * 0.8) * 0.22 + 0.18 - py * 0.35;
-      const rotZ = Math.sin(elapsed * 0.45) * 0.08;
+        drawRing3D(cx, cy, scale, 1.48, 1.12 + py * 0.25, rotY * 0.4, 0.28, elapsed * 0.9, 'rgba(56, 242, 209, 0.42)');
+        drawRing3D(cx, cy, scale, 1.72, -0.95 + py * 0.25, rotY * 0.4, -0.35, -elapsed * 0.65, 'rgba(56, 242, 209, 0.26)');
 
-      // Soft volumetric radial hologram glow behind the 3D mesh
-      const glow = ctx.createRadialGradient(cx, cy, 4, cx, cy, baseScale * 2.1);
-      glow.addColorStop(0, 'rgba(56, 242, 209, 0.24)');
-      glow.addColorStop(0.55, 'rgba(0, 212, 178, 0.09)');
-      glow.addColorStop(1, 'rgba(0, 212, 178, 0)');
-      ctx.fillStyle = glow;
-      ctx.beginPath();
-      ctx.arc(cx, cy, baseScale * 2.1, 0, Math.PI * 2);
-      ctx.fill();
-
-      // Draw two 3D orbital scanner rings
-      [
-        { radius: 1.48, tiltX: 1.12, tiltZ: 0.28, speed: 0.9, alpha: 0.42 },
-        { radius: 1.72, tiltX: -0.95, tiltZ: -0.35, speed: -0.65, alpha: 0.26 }
-      ].forEach((ring) => {
-        const ringPts = [];
-        const steps = 40;
-        for (let i = 0; i <= steps; i++) {
-          const a = (i / steps) * Math.PI * 2 + elapsed * ring.speed;
-          const rx0 = Math.cos(a) * ring.radius;
-          const rz0 = Math.sin(a) * ring.radius;
-          const [rx1, ry1, rz1] = rotatePoint(
-            rx0,
-            0,
-            rz0,
-            ring.tiltX + py * 0.25,
-            rotY * 0.4,
-            ring.tiltZ
-          );
-          ringPts.push(project(rx1, ry1, rz1, cx, cy, baseScale));
+        const proj = drawPolyhedron(toothMesh.vertices, toothMesh.edges, cx, cy, scale, rotX, rotY, rotZ, '110, 247, 224', 1.1);
+        for (let i = 0; i < 16; i++) {
+          const pt = proj[i];
+          if (pt && pt.depth >= 0.92) {
+            ctx.fillStyle = 'rgba(224, 255, 249, 0.72)';
+            ctx.beginPath();
+            ctx.arc(pt.x, pt.y, 1.5, 0, Math.PI * 2);
+            ctx.fill();
+          }
         }
-        ctx.beginPath();
-        ringPts.forEach((pt, idx) => {
-          if (idx === 0) ctx.moveTo(pt.x, pt.y);
-          else ctx.lineTo(pt.x, pt.y);
+        drawParticles(elapsed, px, py);
+      } else if (variant === 'comfort-helix') {
+        // Variant 2 (Clinical Excellence): 3D Bio-Smile Wave Helix & Concentric Depth Spheres
+        const scale = minDim * 0.24;
+        const cx = width * 0.5 + px * 16;
+        const cy = height * 0.5 + py * 12;
+        const steps = 32;
+        const strandA = [];
+        const strandB = [];
+
+        for (let i = 0; i <= steps; i++) {
+          const t = (i / steps) * 4.8 - 2.4;
+          const phase = t * 2.1 - elapsed * 1.45;
+          const [ax, ay, az] = rotatePoint(t * 1.35, Math.sin(phase) * 0.65, Math.cos(phase) * 0.65, 0.25 - py * 0.3, px * 0.35, 0.08);
+          const [bx, by, bz] = rotatePoint(t * 1.35, Math.sin(phase + Math.PI) * 0.65, Math.cos(phase + Math.PI) * 0.65, 0.25 - py * 0.3, px * 0.35, 0.08);
+          strandA.push(project(ax, ay, az, cx, cy, scale));
+          strandB.push(project(bx, by, bz, cx, cy, scale));
+        }
+
+        [strandA, strandB].forEach((strand, idx) => {
+          ctx.beginPath();
+          strand.forEach((pt, i) => (i === 0 ? ctx.moveTo(pt.x, pt.y) : ctx.lineTo(pt.x, pt.y)));
+          ctx.strokeStyle = idx === 0 ? 'rgba(56, 242, 209, 0.45)' : 'rgba(125, 211, 252, 0.38)';
+          ctx.lineWidth = 1.6;
+          ctx.stroke();
         });
-        ctx.strokeStyle = `rgba(56, 242, 209, ${ring.alpha})`;
-        ctx.lineWidth = 1.25;
+
+        for (let i = 0; i <= steps; i += 2) {
+          ctx.strokeStyle = 'rgba(167, 243, 208, 0.24)';
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          ctx.moveTo(strandA[i].x, strandA[i].y);
+          ctx.lineTo(strandB[i].x, strandB[i].y);
+          ctx.stroke();
+
+          ctx.fillStyle = 'rgba(224, 255, 249, 0.58)';
+          ctx.beginPath();
+          ctx.arc(strandA[i].x, strandA[i].y, 2.1 * strandA[i].depth, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        drawParticles(elapsed, px, py, '147, 197, 253');
+      } else if (variant === 'philosophy-prism') {
+        // Variant 3 (About Philosophy): Nested Rotating 3D Octahedron Crystals & Perspective Grid
+        const cx = width * (isCompact ? 0.5 : 0.32) + px * 16;
+        const cy = height * 0.48 + py * 12;
+        const scale = minDim * 0.22;
+        const octVerts = [[0, -1.35, 0], [1.1, 0, 0], [0, 0, 1.1], [-1.1, 0, 0], [0, 0, -1.1], [0, 1.35, 0]];
+        const octEdges = [
+          [0, 1], [0, 2], [0, 3], [0, 4],
+          [5, 1], [5, 2], [5, 3], [5, 4],
+          [1, 2], [2, 3], [3, 4], [4, 1]
+        ];
+        drawPolyhedron(octVerts, octEdges, cx, cy, scale, 0.32 - py * 0.3, elapsed * 0.55 + px * 0.4, elapsed * 0.2, '56, 242, 209', 1.35);
+        const innerVerts = octVerts.map(([x, y, z]) => [x * 0.56, y * 0.56, z * 0.56]);
+        drawPolyhedron(innerVerts, octEdges, cx, cy, scale, -0.4 + py * 0.2, -elapsed * 0.85, 0.3, '255, 255, 255', 1.1);
+
+        // 3D Perspective floor grid lines
+        ctx.strokeStyle = 'rgba(56, 242, 209, 0.16)';
+        ctx.lineWidth = 1;
+        for (let g = -4; g <= 4; g++) {
+          const zShift = ((elapsed * 0.6) % 1) * 0.6;
+          const p1 = project(g * 0.9, 1.65, -2.5 + zShift, width * 0.5, height * 0.52, minDim * 0.24);
+          const p2 = project(g * 0.9, 1.65, 2.5 + zShift, width * 0.5, height * 0.52, minDim * 0.24);
+          ctx.beginPath();
+          ctx.moveTo(p1.x, p1.y);
+          ctx.lineTo(p2.x, p2.y);
+          ctx.stroke();
+        }
+        drawParticles(elapsed, px, py);
+      } else if (variant === 'doctors-atom') {
+        // Variant 4 (Doctors Directory): 3D Gyroscope Atom Orbitals + Rotating Cube Nucleus
+        const cx = width * 0.82 + px * 20;
+        const cy = height * 0.18 + py * 14;
+        const scale = Math.min(width * 0.16, 125);
+        const cubeVerts = [
+          [-0.55, -0.55, -0.55], [0.55, -0.55, -0.55], [0.55, 0.55, -0.55], [-0.55, 0.55, -0.55],
+          [-0.55, -0.55, 0.55], [0.55, -0.55, 0.55], [0.55, 0.55, 0.55], [-0.55, 0.55, 0.55]
+        ];
+        const cubeEdges = [
+          [0, 1], [1, 2], [2, 3], [3, 0], [4, 5], [5, 6], [6, 7], [7, 4], [0, 4], [1, 5], [2, 6], [3, 7]
+        ];
+        drawPolyhedron(cubeVerts, cubeEdges, cx, cy, scale, elapsed * 0.5 - py * 0.4, elapsed * 0.75 + px * 0.4, 0.2, '56, 242, 209', 1.25);
+
+        [
+          { tiltX: 1.05, tiltZ: 0.45, speed: 1.15, color: 'rgba(56, 242, 209, 0.46)' },
+          { tiltX: -1.05, tiltZ: -0.45, speed: -0.95, color: 'rgba(125, 211, 252, 0.42)' },
+          { tiltX: 0.35, tiltZ: 1.35, speed: 0.8, color: 'rgba(255, 255, 255, 0.32)' }
+        ].forEach((orb, idx) => {
+          drawRing3D(cx, cy, scale, 1.55, orb.tiltX + py * 0.25, elapsed * 0.35 + px * 0.3, orb.tiltZ, elapsed * orb.speed, orb.color, 1.35);
+          const a = elapsed * orb.speed + idx * 2.1;
+          const [ex, ey, ez] = rotatePoint(Math.cos(a) * 1.55, 0, Math.sin(a) * 1.55, orb.tiltX + py * 0.25, elapsed * 0.35 + px * 0.3, orb.tiltZ);
+          const ept = project(ex, ey, ez, cx, cy, scale);
+          ctx.fillStyle = 'rgba(224, 255, 249, 0.88)';
+          ctx.beginPath();
+          ctx.arc(ept.x, ept.y, 3.2 * ept.depth, 0, Math.PI * 2);
+          ctx.fill();
+        });
+        drawParticles(elapsed, px, py, '125, 211, 252');
+      } else if (variant === 'medical-dna') {
+        // Variant 5 (Home Medical Team): 3D Hexagonal Prism Lattice + Twin Vertical Orbitals
+        const cx = width * 0.16 + px * 16;
+        const cy = height * 0.42 + py * 12;
+        const scale = minDim * 0.22;
+        const hexVerts = [];
+        const hexEdges = [];
+        for (let ring = 0; ring < 2; ring++) {
+          const y = ring === 0 ? -0.95 : 0.95;
+          for (let i = 0; i < 6; i++) {
+            const a = (i / 6) * Math.PI * 2;
+            hexVerts.push([Math.cos(a) * 0.95, y, Math.sin(a) * 0.95]);
+            hexEdges.push([ring * 6 + i, ring * 6 + ((i + 1) % 6)]);
+            if (ring === 1) hexEdges.push([i, 6 + i]);
+          }
+        }
+        drawPolyhedron(hexVerts, hexEdges, cx, cy, scale, 0.35 - py * 0.3, elapsed * 0.55 + px * 0.4, elapsed * 0.18, '56, 242, 209', 1.3);
+        drawRing3D(cx, cy, scale, 1.55, 0.65 + py * 0.2, elapsed * 0.6, 1.15, elapsed * 0.85, 'rgba(255, 255, 255, 0.36)', 1.25);
+        drawRing3D(cx, cy, scale, 1.35, -0.75 + py * 0.2, -elapsed * 0.5, 0.45, -elapsed * 0.7, 'rgba(56, 242, 209, 0.42)', 1.25);
+        drawParticles(elapsed, px, py, '167, 243, 208');
+      } else if (variant === 'smile-arc') {
+        // Modal Variant: Flowing 3D Parabolic Smile Arch + Floating Lattice Nodes
+        const cx = width * 0.74 + px * 14;
+        const cy = height * 0.5 + py * 10;
+        const scale = minDim * 0.25;
+        for (let layer = -2; layer <= 2; layer++) {
+          ctx.beginPath();
+          for (let s = 0; s <= 28; s++) {
+            const x0 = (s / 28) * 2.8 - 1.4;
+            const y0 = 0.48 * x0 * x0 - 0.55 + layer * 0.22 + Math.sin(elapsed * 2 + x0 * 2.5 + layer) * 0.1;
+            const z0 = Math.cos(elapsed * 1.4 + s * 0.3) * 0.35 + layer * 0.25;
+            const [rx1, ry1, rz1] = rotatePoint(x0, y0, z0, 0.2 - py * 0.3, Math.sin(elapsed * 0.5) * 0.45 + px * 0.4, 0.08);
+            const pt = project(rx1, ry1, rz1, cx, cy, scale);
+            if (s === 0) ctx.moveTo(pt.x, pt.y);
+            else ctx.lineTo(pt.x, pt.y);
+          }
+          ctx.strokeStyle = layer === 0 ? 'rgba(56, 242, 209, 0.68)' : 'rgba(125, 211, 252, 0.34)';
+          ctx.lineWidth = layer === 0 ? 1.8 : 1.1;
+          ctx.stroke();
+        }
+        drawParticles(elapsed, px, py);
+      } else if (variant === 'chrono-rings') {
+        // Modal Variant: 3D Concentric Gimbal Precision Rings
+        const cx = width * 0.75 + px * 14;
+        const cy = height * 0.5 + py * 12;
+        const scale = minDim * 0.24;
+        for (let g = 0; g < 3; g++) {
+          drawRing3D(
+            cx,
+            cy,
+            scale,
+            0.75 + g * 0.36,
+            elapsed * (0.45 - g * 0.12) - py * 0.25,
+            elapsed * (0.35 + g * 0.15) + px * 0.3,
+            g * 0.7,
+            elapsed * (0.9 - g * 0.25),
+            g === 1 ? 'rgba(255, 255, 255, 0.48)' : 'rgba(56, 242, 209, 0.46)',
+            1.4
+          );
+        }
+        drawParticles(elapsed, px, py, '147, 197, 253');
+      } else if (variant === 'scanner-grid') {
+        // Modal Variant A: 3D Sweeping Volumetric Scan Plane & Ribbed Arcs
+        const cx = width * 0.72 + px * 14;
+        const cy = height * 0.48 + py * 10;
+        const scale = minDim * 0.26;
+        for (let r = -2; r <= 2; r++) {
+          drawRing3D(cx, cy + r * 22, scale * 0.9, 1.25 - Math.abs(r) * 0.14, 1.18 - py * 0.25, px * 0.35, elapsed * 0.25, elapsed * (0.7 + r * 0.15), 'rgba(56, 242, 209, 0.38)', 1.3);
+        }
+        const scanY = Math.sin(elapsed * 2.1) * 0.9;
+        drawRing3D(cx, cy + scanY * scale * 0.75, scale, 1.38, 1.25, 0, 0, elapsed * 1.4, 'rgba(255, 255, 255, 0.7)', 1.8);
+        drawParticles(elapsed, px, py);
+      } else if (variant === 'laser-pulse') {
+        // Modal Variant B: Concentric 3D Expanding Pulse Waves & Tilted Torus Rings
+        const cx = width * 0.7 + px * 14;
+        const cy = height * 0.48 + py * 12;
+        const scale = minDim * 0.25;
+        for (let i = 0; i < 4; i++) {
+          const phase = ((elapsed * 0.65 + i * 0.25) % 1);
+          const rad = 0.45 + phase * 1.45;
+          const alpha = (1 - phase) * 0.65;
+          drawRing3D(cx, cy, scale, rad, 1.05 - py * 0.3, elapsed * 0.4 + px * 0.3, 0.3 * i, elapsed * 0.8, `rgba(56, 242, 209, ${alpha.toFixed(2)})`, 1.6);
+        }
+        drawParticles(elapsed, px, py, '167, 243, 208');
+      } else if (variant === 'implant-spiral') {
+        // Modal Variant C: 3D Rotating Titanium Helix Cylinder
+        const cx = width * 0.76 + px * 14;
+        const cy = height * 0.5 + py * 12;
+        const scale = minDim * 0.24;
+        ctx.beginPath();
+        const pts = 56;
+        for (let i = 0; i <= pts; i++) {
+          const t = i / pts;
+          const a = t * Math.PI * 10 + elapsed * 1.8;
+          const rad = 0.68 - t * 0.22;
+          const y3 = (t - 0.5) * 2.3;
+          const [rx1, ry1, rz1] = rotatePoint(Math.cos(a) * rad, y3, Math.sin(a) * rad, 0.35 - py * 0.3, elapsed * 0.4 + px * 0.4, 0.2);
+          const pt = project(rx1, ry1, rz1, cx, cy, scale);
+          if (i === 0) ctx.moveTo(pt.x, pt.y);
+          else ctx.lineTo(pt.x, pt.y);
+        }
+        ctx.strokeStyle = 'rgba(56, 242, 209, 0.65)';
+        ctx.lineWidth = 1.75;
         ctx.stroke();
-      });
-
-      // Project 3D tooth vertices
-      const projected = vertices.map(([vx, vy, vz]) => {
-        const [rx1, ry1, rz1] = rotatePoint(vx, vy, vz, rotX, rotY, rotZ);
-        return project(rx1, ry1, rz1, cx, cy, baseScale);
-      });
-
-      // Draw 3D wireframe edges with depth-aware brightness
-      ctx.lineWidth = 1.1;
-      for (let i = 0; i < edges.length; i++) {
-        const [a, b] = edges[i];
-        const p1 = projected[a];
-        const p2 = projected[b];
-        if (!p1 || !p2) continue;
-        const avgDepth = (p1.depth + p2.depth) * 0.5;
-        const alpha = Math.max(0.14, Math.min(0.62, (avgDepth - 0.68) * 1.15));
-        ctx.strokeStyle = `rgba(110, 247, 224, ${alpha.toFixed(2)})`;
-        ctx.beginPath();
-        ctx.moveTo(p1.x, p1.y);
-        ctx.lineTo(p2.x, p2.y);
-        ctx.stroke();
+        drawRing3D(cx, cy - scale * 0.65, scale, 0.9, 1.1, 0, 0, -elapsed * 1.2, 'rgba(255, 255, 255, 0.45)', 1.2);
+        drawParticles(elapsed, px, py);
+      } else if (variant === 'air-vortex') {
+        // Modal Variant D: Ascending 3D Spiraling Air Vortex + UV Rings
+        const cx = width * 0.73 + px * 14;
+        const cy = height * 0.5 + py * 10;
+        const scale = minDim * 0.24;
+        for (let ring = 0; ring < 5; ring++) {
+          const lift = ((elapsed * 0.45 + ring * 0.2) % 1);
+          const yOff = (0.5 - lift) * height * 0.55;
+          const alpha = Math.sin(lift * Math.PI) * 0.6;
+          drawRing3D(cx, cy + yOff, scale, 0.75 + lift * 0.85, 1.22 - py * 0.2, 0, 0.15, elapsed * 1.5 + ring, `rgba(125, 211, 252, ${alpha.toFixed(2)})`, 1.45);
+        }
+        drawParticles(elapsed, px, py, '125, 211, 252');
+      } else {
+        // Modal Variant E (Chrono / Award / Sterile Lattice): Dual Counter-Rotating 3D Diamond Lattice
+        const cx = width * 0.74 + px * 14;
+        const cy = height * 0.48 + py * 12;
+        const scale = minDim * 0.24;
+        const verts = [
+          [0, -1.2, 0], [1, 0, 0], [0, 0, 1], [-1, 0, 0], [0, 0, -1], [0, 1.2, 0]
+        ];
+        const edgePairs = [[0, 1], [0, 2], [0, 3], [0, 4], [5, 1], [5, 2], [5, 3], [5, 4], [1, 2], [2, 3], [3, 4], [4, 1]];
+        drawPolyhedron(verts, edgePairs, cx, cy, scale, 0.4 - py * 0.35, elapsed * 0.9 + px * 0.45, elapsed * 0.3, '56, 242, 209', 1.5);
+        drawRing3D(cx, cy, scale, 1.45, 0.85, elapsed * 0.5, -0.4, -elapsed * 1.1, 'rgba(255, 255, 255, 0.4)', 1.25);
+        drawParticles(elapsed, px, py);
       }
-
-      // Glowing vertex nodes on front-facing cusps
-      for (let i = 0; i < 16; i++) {
-        const pt = projected[i];
-        if (!pt || pt.depth < 0.92) continue;
-        ctx.fillStyle = 'rgba(224, 255, 249, 0.72)';
-        ctx.beginPath();
-        ctx.arc(pt.x, pt.y, 1.5, 0, Math.PI * 2);
-        ctx.fill();
-      }
-
-      // Drifting 3D ambient light particles across entire hero frame
-      particles.forEach((p) => {
-        const orbitAngle = elapsed * p.speed + p.phase;
-        const px3 = p.x + Math.sin(orbitAngle) * 0.45;
-        const py3 = p.y + Math.cos(orbitAngle * 0.7) * 0.35;
-        const pz3 = p.z + Math.cos(orbitAngle) * 0.65;
-        const [rx1, ry1, rz1] = rotatePoint(px3, py3, pz3, -py * 0.25, px * 0.35, 0);
-        const pt = project(rx1, ry1, rz1, width * 0.5, height * 0.5, Math.min(width, height) * 0.25);
-        const alpha = Math.max(0.12, Math.min(0.55, pt.depth * 0.42));
-        ctx.fillStyle = `rgba(120, 248, 226, ${alpha.toFixed(2)})`;
-        ctx.beginPath();
-        ctx.arc(pt.x, pt.y, p.r * pt.depth, 0, Math.PI * 2);
-        ctx.fill();
-      });
 
       if (!prefersReducedMotion) {
         rafId = requestAnimationFrame(draw);
@@ -282,7 +453,7 @@ export default function Hero3DSceneLayer({ pointerRef }) {
       if (ro) ro.disconnect();
       else window.removeEventListener('resize', resize);
     };
-  }, [pointerRef]);
+  }, [pointerRef, variant]);
 
   return <canvas ref={canvasRef} className="hero-3d-canvas" aria-hidden="true" />;
 }

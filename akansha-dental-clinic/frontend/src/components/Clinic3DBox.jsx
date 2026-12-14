@@ -4,6 +4,8 @@ import Hero3DSceneLayer from './Hero3DSceneLayer';
 export default function Clinic3DBox({
   imageUrl = '/images/hero/dental-clinic-3d.jpg',
   className = '',
+  canvasVariant = 'hero-tooth',
+  motionVariant = 'orbit',
   children
 }) {
   const boxRef = useRef(null);
@@ -44,12 +46,12 @@ export default function Clinic3DBox({
           <img
             src={imageUrl}
             alt=""
-            className="hero-bg-3d-clinic"
+            className={`hero-bg-3d-clinic motion-${motionVariant}`}
           />
         </div>
         <div className="hero-bg-scrim" />
         <div className="hero-3d-sweep-glow" />
-        <Hero3DSceneLayer pointerRef={pointerRef} />
+        <Hero3DSceneLayer pointerRef={pointerRef} variant={canvasVariant} />
       </div>
 
       <div className="hero-text-foreground">

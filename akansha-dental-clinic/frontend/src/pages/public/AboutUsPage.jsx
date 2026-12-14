@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { ShieldCheck, Heart, CheckCircle2, Calendar, Sparkles } from 'lucide-react';
+import { ShieldCheck, Heart, CheckCircle2, Calendar, Sparkles, Wind, PackageCheck } from 'lucide-react';
 import Clinic3DBox from '../../components/Clinic3DBox';
 
 export default function AboutUsPage() {
@@ -21,10 +21,15 @@ export default function AboutUsPage() {
         </div>
       </section>
 
-      {/* Founder & Clinic Story (With 3D Clinic Animation Background) */}
+      {/* Founder & Clinic Story (With Unique 3D Prism Animation Background) */}
       <section className="section-padding">
         <div className="container">
-          <Clinic3DBox imageUrl="/images/hero/dental-clinic-3d.jpg" className="about-philosophy-3d-box">
+          <Clinic3DBox
+            imageUrl="/images/hero/hero-tpl-1.jpg"
+            canvasVariant="philosophy-prism"
+            motionVariant="pendulum"
+            className="about-philosophy-3d-box"
+          >
             <div className="about-story-grid" style={{ display: 'grid', gridTemplateColumns: '1.1fr 0.9fr', gap: '3.5rem', alignItems: 'center' }}>
               <div>
                 <span className="section-tag">Our Philosophy</span>
@@ -83,7 +88,7 @@ export default function AboutUsPage() {
             <p>Your health and peace of mind are non-negotiable. We adhere to multi-barrier infection control protocols.</p>
           </div>
 
-          <div className="grid-3">
+          <div className="grid-3 sterility-grid-5">
             <div
               className="card sterility-template-card"
               style={{ '--card-bg': 'url(/images/about/autoclave-sterility.jpg)' }}
@@ -125,6 +130,36 @@ export default function AboutUsPage() {
                 <h3>Comfort Sedation & Anesthesia</h3>
                 <p>
                   For anxious patients or lengthy procedures, we offer computerized needle-free topical analgesia and mild nitrous oxide sedation to guarantee an anxiety-free visit.
+                </p>
+              </div>
+            </div>
+
+            <div
+              className="card sterility-template-card"
+              style={{ '--card-bg': 'url(/images/about/hepa-uvc-sterilization.jpg)' }}
+            >
+              <div className="sterility-template-content">
+                <div className="sterility-template-icon">
+                  <Wind size={26} color="#0D766E" />
+                </div>
+                <h3>HEPA-14 Air & UV-C Sterilization</h3>
+                <p>
+                  Medical-grade HEPA-14 filtration paired with sealed UV-C instrument storage cabinets continuously purifies operatory air and eliminates airborne aerosols between patient appointments.
+                </p>
+              </div>
+            </div>
+
+            <div
+              className="card sterility-template-card"
+              style={{ '--card-bg': 'url(/images/hero/hero-tpl-3.jpg)' }}
+            >
+              <div className="sterility-template-content">
+                <div className="sterility-template-icon">
+                  <PackageCheck size={26} color="#0D766E" />
+                </div>
+                <h3>100% Sealed Disposable Barriers</h3>
+                <p>
+                  Single-use gloves, bibs, suction tips, syringes, and chair surface barriers are unsealed fresh in front of every patient and disposed of strictly under biomedical safety norms.
                 </p>
               </div>
             </div>
