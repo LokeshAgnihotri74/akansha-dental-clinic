@@ -1,9 +1,10 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Calendar, Shield, Sparkles, Award, Clock, ArrowRight, Star, CheckCircle2, Phone, MapPin, UserCheck, Activity, Smile, User, ShieldCheck, Microscope } from 'lucide-react';
 import doctorService from '../../services/doctorService';
 import catalogService from '../../services/catalogService';
 import HeroFeatureCarousel from '../../components/HeroFeatureCarousel';
+import Hero3DSceneLayer from '../../components/Hero3DSceneLayer';
 import { getTreatmentImage } from '../../utils/treatmentImages';
 
 function ToothIcon({ size = 24, color = "currentColor" }) {
@@ -167,6 +168,31 @@ export default function HomePage() {
   const [featuredDoctors, setFeaturedDoctors] = useState(DEFAULT_DOCTORS);
   const [featuredServices, setFeaturedServices] = useState(DEFAULT_SERVICES.slice(0, 6));
   const [loading, setLoading] = useState(true);
+  const heroBoxRef = useRef(null);
+  const pointerRef = useRef({ x: 0, y: 0 });
+
+  const handleHeroPointerMove = (e) => {
+    const el = heroBoxRef.current;
+    if (!el) return;
+    const rect = el.getBoundingClientRect();
+    if (!rect.width || !rect.height) return;
+    const nx = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+    const ny = ((e.clientY - rect.top) / rect.height) * 2 - 1;
+    const clampedX = Math.max(-1, Math.min(1, nx));
+    const clampedY = Math.max(-1, Math.min(1, ny));
+    pointerRef.current = { x: clampedX, y: clampedY };
+    el.style.setProperty('--hero-tilt-x', clampedX.toFixed(3));
+    el.style.setProperty('--hero-tilt-y', clampedY.toFixed(3));
+  };
+
+  const handleHeroPointerLeave = () => {
+    const el = heroBoxRef.current;
+    pointerRef.current = { x: 0, y: 0 };
+    if (el) {
+      el.style.setProperty('--hero-tilt-x', '0');
+      el.style.setProperty('--hero-tilt-y', '0');
+    }
+  };
 
   useEffect(() => {
     async function loadData() {
@@ -196,15 +222,24 @@ export default function HomePage() {
       <section className="hero-section">
         <div className="container">
           <div className="hero-grid">
-            <div className="hero-text-content hero-animated-box">
-              {/* Vivid 3D Dental Clinic Interior Background */}
+            <div
+              ref={heroBoxRef}
+              className="hero-text-content hero-animated-box"
+              onPointerMove={handleHeroPointerMove}
+              onPointerLeave={handleHeroPointerLeave}
+            >
+              {/* Vivid 3D Dental Clinic Interior Background with Real 3D Motion */}
               <div className="hero-bg-templates" aria-hidden="true">
-                <img
-                  src="/images/hero/dental-clinic-3d.jpg"
-                  alt=""
-                  className="hero-bg-3d-clinic"
-                />
+                <div className="hero-3d-tilt-layer">
+                  <img
+                    src="/images/hero/dental-clinic-3d.jpg"
+                    alt=""
+                    className="hero-bg-3d-clinic"
+                  />
+                </div>
                 <div className="hero-bg-scrim" />
+                <div className="hero-3d-sweep-glow" />
+                <Hero3DSceneLayer pointerRef={pointerRef} />
               </div>
 
               <div className="hero-text-foreground">
