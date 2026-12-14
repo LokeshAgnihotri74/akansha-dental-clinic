@@ -73,6 +73,74 @@ function project(x, y, z, cx, cy, scale, fov = 4.2) {
   return { x: cx + x * scale * factor, y: cy + y * scale * factor, depth: factor };
 }
 
+function buildGrandToothMesh() {
+  const vertices = [];
+  const edges = [];
+  const crownSlices = [
+    { y: -1.32, rx: 0.44, rz: 0.36, cusp: 0.16 },
+    { y: -1.04, rx: 0.72, rz: 0.58, cusp: 0.13 },
+    { y: -0.68, rx: 0.88, rz: 0.70, cusp: 0.06 },
+    { y: -0.30, rx: 0.86, rz: 0.68, cusp: 0.02 },
+    { y: 0.08, rx: 0.70, rz: 0.56, cusp: 0 }
+  ];
+
+  const segs = 24;
+  const ringStarts = [];
+
+  for (let s = 0; s < crownSlices.length; s++) {
+    const sl = crownSlices[s];
+    ringStarts.push(vertices.length);
+    for (let i = 0; i < segs; i++) {
+      const a = (i / segs) * Math.PI * 2;
+      const cuspWave = sl.cusp * (Math.cos(a * 4) * 0.7 + Math.sin(a * 2) * 0.3);
+      vertices.push([Math.cos(a) * sl.rx, sl.y - cuspWave, Math.sin(a) * sl.rz]);
+      edges.push([ringStarts[s] + i, ringStarts[s] + ((i + 1) % segs)]);
+      if (s > 0) {
+        edges.push([ringStarts[s - 1] + i, ringStarts[s] + i]);
+        if (i % 2 === 0) {
+          edges.push([ringStarts[s - 1] + i, ringStarts[s] + ((i + 1) % segs)]);
+        }
+      }
+    }
+  }
+
+  // Occlusal top crown cross-mesh
+  const topStart = ringStarts[0];
+  for (let k = 0; k < 4; k++) {
+    edges.push([topStart + k * 3, topStart + k * 3 + 12]);
+  }
+
+  const rootSlices = [
+    { y: 0.45, rx: 0.35, rz: 0.31, split: 0.33 },
+    { y: 0.86, rx: 0.24, rz: 0.21, split: 0.44 },
+    { y: 1.24, rx: 0.13, rz: 0.12, split: 0.51 },
+    { y: 1.52, rx: 0.05, rz: 0.05, split: 0.54 }
+  ];
+
+  const rootSegs = 12;
+  [-1, 1].forEach((dir) => {
+    const rootSets = [];
+    for (let s = 0; s < rootSlices.length; s++) {
+      const sl = rootSlices[s];
+      const start = vertices.length;
+      rootSets.push(start);
+      for (let i = 0; i < rootSegs; i++) {
+        const a = (i / rootSegs) * Math.PI * 2;
+        vertices.push([dir * sl.split + Math.cos(a) * sl.rx, sl.y, Math.sin(a) * sl.rz]);
+        edges.push([start + i, start + ((i + 1) % rootSegs)]);
+        if (s > 0) edges.push([rootSets[s - 1] + i, start + i]);
+      }
+    }
+    const neckStart = ringStarts[ringStarts.length - 1];
+    for (let i = 0; i < rootSegs; i++) {
+      const mapped = dir < 0 ? (6 + i) % segs : (18 + i) % segs;
+      edges.push([neckStart + mapped, rootSets[0] + i]);
+    }
+  });
+
+  return { vertices, edges };
+}
+
 export default function Hero3DSceneLayer({ pointerRef, variant = 'hero-tooth' }) {
   const canvasRef = useRef(null);
 
@@ -87,13 +155,15 @@ export default function Hero3DSceneLayer({ pointerRef, variant = 'hero-tooth' })
       window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     const toothMesh = variant === 'hero-tooth' ? buildToothMesh() : null;
+    const grandMesh = variant === 'grand-dental-3d' ? buildGrandToothMesh() : null;
 
-    const particles = Array.from({ length: 26 }, (_, i) => ({
-      x: Math.sin(i * 1.93) * 2.8,
-      y: Math.cos(i * 2.47) * 1.6,
-      z: Math.sin(i * 0.71) * 1.8,
-      r: 1.2 + (i % 3) * 0.9,
-      speed: 0.35 + (i % 5) * 0.14,
+    const particleCount = variant === 'grand-dental-3d' ? 44 : 26;
+    const particles = Array.from({ length: particleCount }, (_, i) => ({
+      x: Math.sin(i * 1.93) * 3.4,
+      y: Math.cos(i * 2.47) * 1.9,
+      z: Math.sin(i * 0.71) * 2.1,
+      r: 1.2 + (i % 3) * 1.0,
+      speed: 0.32 + (i % 5) * 0.13,
       phase: i * 0.85
     }));
 
@@ -189,7 +259,88 @@ export default function Hero3DSceneLayer({ pointerRef, variant = 'hero-tooth' })
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.clearRect(0, 0, width, height);
 
-      if (variant === 'hero-tooth' && toothMesh) {
+      if (variant === 'grand-dental-3d' && grandMesh) {
+        // Flagship Grand HomePage 3D Animation: Large Sculpted 3D Molar + Laser Scan + Triple Gyro Rings + Perspective Floor Matrix
+        const cx = width * (isCompact ? 0.54 : 0.64) + px * 28;
+        const cy = height * (isCompact ? 0.44 : 0.47) + py * 20;
+        const scale = minDim * (isCompact ? 0.28 : 0.30);
+
+        const rotY = elapsed * 0.52 + px * 0.55;
+        const rotX = Math.sin(elapsed * 0.6) * 0.18 + 0.16 - py * 0.35;
+        const rotZ = Math.sin(elapsed * 0.35) * 0.08;
+
+        // Volumetric radial core aura
+        const aura = ctx.createRadialGradient(cx, cy, 8, cx, cy, scale * 2.4);
+        aura.addColorStop(0, 'rgba(56, 242, 209, 0.28)');
+        aura.addColorStop(0.42, 'rgba(14, 165, 233, 0.11)');
+        aura.addColorStop(1, 'rgba(6, 22, 40, 0)');
+        ctx.fillStyle = aura;
+        ctx.beginPath();
+        ctx.arc(cx, cy, scale * 2.4, 0, Math.PI * 2);
+        ctx.fill();
+
+        // 3D Perspective Hologram Floor Grid below the scene
+        const floorCenterX = width * 0.52 + px * 16;
+        const floorCenterY = height * 0.56 + py * 10;
+        const floorScale = minDim * 0.34;
+        ctx.lineWidth = 1;
+        for (let gx = -6; gx <= 6; gx++) {
+          ctx.strokeStyle = 'rgba(56, 242, 209, 0.13)';
+          const pA = project(gx * 0.72, 1.55, -2.2, floorCenterX, floorCenterY, floorScale);
+          const pB = project(gx * 0.72, 1.55, 2.8, floorCenterX, floorCenterY, floorScale);
+          ctx.beginPath();
+          ctx.moveTo(pA.x, pA.y);
+          ctx.lineTo(pB.x, pB.y);
+          ctx.stroke();
+        }
+        for (let gz = 0; gz < 7; gz++) {
+          const zVal = -2.2 + ((gz + ((elapsed * 0.55) % 1)) / 7) * 5.0;
+          const fade = Math.max(0.04, Math.min(0.22, (2.8 - zVal) * 0.06));
+          ctx.strokeStyle = `rgba(56, 242, 209, ${fade.toFixed(2)})`;
+          const pL = project(-4.32, 1.55, zVal, floorCenterX, floorCenterY, floorScale);
+          const pR = project(4.32, 1.55, zVal, floorCenterX, floorCenterY, floorScale);
+          ctx.beginPath();
+          ctx.moveTo(pL.x, pL.y);
+          ctx.lineTo(pR.x, pR.y);
+          ctx.stroke();
+        }
+
+        // Triple Gyroscopic Precision Rings with orbiting plasma beacons
+        [
+          { rad: 1.62, tx: 1.15, tz: 0.25, spd: 0.75, col: 'rgba(56, 242, 209, 0.48)' },
+          { rad: 1.92, tx: -0.95, tz: -0.38, spd: -0.58, col: 'rgba(125, 211, 252, 0.42)' },
+          { rad: 2.22, tx: 0.42, tz: 1.18, spd: 0.42, col: 'rgba(255, 255, 255, 0.26)' }
+        ].forEach((orb, idx) => {
+          drawRing3D(cx, cy, scale, orb.rad, orb.tx + py * 0.25, rotY * 0.45, orb.tz, elapsed * orb.spd, orb.col, 1.45);
+          const bAngle = elapsed * orb.spd + idx * 2.1;
+          const [bx, by, bz] = rotatePoint(Math.cos(bAngle) * orb.rad, 0, Math.sin(bAngle) * orb.rad, orb.tx + py * 0.25, rotY * 0.45, orb.tz);
+          const bpt = project(bx, by, bz, cx, cy, scale);
+          ctx.fillStyle = 'rgba(224, 255, 249, 0.92)';
+          ctx.beginPath();
+          ctx.arc(bpt.x, bpt.y, 3.6 * bpt.depth, 0, Math.PI * 2);
+          ctx.fill();
+        });
+
+        // Sculpted 3D Molar Tooth Wireframe
+        const proj = drawPolyhedron(grandMesh.vertices, grandMesh.edges, cx, cy, scale, rotX, rotY, rotZ, '94, 244, 218', 1.25);
+
+        // Luminous Crown Cusp Nodes
+        for (let i = 0; i < 48; i++) {
+          const pt = proj[i];
+          if (!pt || pt.depth < 0.88) continue;
+          ctx.fillStyle = 'rgba(224, 255, 249, 0.75)';
+          ctx.beginPath();
+          ctx.arc(pt.x, pt.y, 1.65 * pt.depth, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        // Active Vertical 3D Laser Scan Ring sweeping across tooth
+        const scanY = Math.sin(elapsed * 1.15) * 1.15;
+        const scanRad = 1.15 - Math.abs(scanY) * 0.22;
+        drawRing3D(cx, cy + scanY * scale * 0.9, scale, scanRad, 1.22, 0, 0, elapsed * 1.6, 'rgba(56, 242, 209, 0.82)', 2.1);
+
+        drawParticles(elapsed, px, py);
+      } else if (variant === 'hero-tooth' && toothMesh) {
         // Variant 1: Rotating 3D Wireframe Tooth + Dual Scanner Rings
         const cx = width * (isCompact ? 0.72 : 0.79) + px * 18;
         const cy = height * (isCompact ? 0.30 : 0.38) + py * 14;

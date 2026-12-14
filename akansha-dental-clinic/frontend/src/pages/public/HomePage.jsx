@@ -1,10 +1,11 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Calendar, Shield, Sparkles, Award, Clock, ArrowRight, Star, CheckCircle2, Phone, MapPin, UserCheck, Activity, Smile, User, ShieldCheck, Microscope, Send, X } from 'lucide-react';
 import doctorService from '../../services/doctorService';
 import catalogService from '../../services/catalogService';
 import inquiryService from '../../services/inquiryService';
 import HeroFeatureCarousel from '../../components/HeroFeatureCarousel';
+import Hero3DSceneLayer from '../../components/Hero3DSceneLayer';
 import Clinic3DBox from '../../components/Clinic3DBox';
 import { getTreatmentImage } from '../../utils/treatmentImages';
 
@@ -263,6 +264,31 @@ export default function HomePage() {
   const [reviewSubmitting, setReviewSubmitting] = useState(false);
   const [reviewFeedback, setReviewFeedback] = useState({ type: '', text: '' });
   const [activeExcellence, setActiveExcellence] = useState(null);
+  const grandStageRef = useRef(null);
+  const grandPointerRef = useRef({ x: 0, y: 0 });
+
+  const handleGrandPointerMove = (e) => {
+    const el = grandStageRef.current;
+    if (!el) return;
+    const rect = el.getBoundingClientRect();
+    if (!rect.width) return;
+    const nx = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+    const ny = ((e.clientY - rect.top) / Math.max(window.innerHeight || 800, 1)) * 2 - 1;
+    const clampedX = Math.max(-1, Math.min(1, nx));
+    const clampedY = Math.max(-1, Math.min(1, ny));
+    grandPointerRef.current = { x: clampedX, y: clampedY };
+    el.style.setProperty('--hero-tilt-x', clampedX.toFixed(3));
+    el.style.setProperty('--hero-tilt-y', clampedY.toFixed(3));
+  };
+
+  const handleGrandPointerLeave = () => {
+    const el = grandStageRef.current;
+    grandPointerRef.current = { x: 0, y: 0 };
+    if (el) {
+      el.style.setProperty('--hero-tilt-x', '0');
+      el.style.setProperty('--hero-tilt-y', '0');
+    }
+  };
 
   useEffect(() => {
     if (!activeExcellence) return undefined;
@@ -325,248 +351,256 @@ export default function HomePage() {
 
   return (
     <div>
-      {/* 1. Hero Section (Full-Bleed 3D Architectural Canvas — Zero Nested Boxes) */}
-      <Clinic3DBox
-        fullBleed
-        imageUrl="/images/hero/dental-clinic-3d.jpg"
-        canvasVariant="hero-tooth"
-        motionVariant="orbit"
-        className="hero-section hero-fullbleed"
+      {/* Single Unified Grand 3D Stage Spanning Hero, Clinical Excellence, Treatments & Medical Team */}
+      <div
+        ref={grandStageRef}
+        className="home-grand-3d-stage"
+        onPointerMove={handleGrandPointerMove}
+        onPointerLeave={handleGrandPointerLeave}
       >
-        <div className="hero-grid">
-          <div className="hero-text-content hero-editorial-left">
-            <div className="hero-badge" style={{ marginBottom: '1.1rem' }}>
-              <Sparkles size={14} color="var(--color-accent-hover)" />
-              <span>Next-Generation Digital Dental Care</span>
+        <div className="home-grand-3d-clip" aria-hidden="true">
+          <div className="home-grand-3d-sticky">
+            <div className="hero-3d-tilt-layer">
+              <img
+                src="/images/hero/dental-clinic-3d.jpg"
+                alt=""
+                className="hero-bg-3d-clinic motion-orbit"
+              />
             </div>
-            <h1 className="hero-title">
-              Exceptional Smiles Crafted with <span className="text-teal">Gentle Precision</span>.
-            </h1>
-            <p className="hero-subtitle">
-              At Akansha Dental Clinic, we merge certified specialist expertise with microscopic endodontics, painless laser dentistry, and 3D digital smile design in a tranquil, sterile setting.
-            </p>
-
-            <div className="hero-actions" style={{ display: 'flex', alignItems: 'center', gap: '1.15rem', flexWrap: 'wrap' }}>
-              {/* 100% Hospital Sterility */}
-              <div className="hero-sterility-left-card" style={{ margin: 0 }}>
-                <div className="sterility-icon-box">
-                  <Shield size={18} />
-                </div>
-                <div>
-                  <div className="sterility-title">100% Hospital Sterility</div>
-                  <div className="sterility-sub">Class-B Autoclave & UV Sanitized Protocol</div>
-                </div>
-              </div>
-
-              <Link to="/services" className="btn btn-outline btn-lg hero-explore-btn">
-                Explore Treatments
-                <ArrowRight size={18} />
-              </Link>
-            </div>
-
-            <div className="hero-stats-ribbon">
-              <div className="stat-item">
-                <h4>12+</h4>
-                <p>Years Clinical Mastery</p>
-              </div>
-              <div className="stat-item">
-                <h4>15,000+</h4>
-                <p>Patients Restored</p>
-              </div>
-              <div className="stat-item">
-                <h4>99.4%</h4>
-                <p>Clinical Satisfaction</p>
-              </div>
-            </div>
-          </div>
-
-          <div className="hero-image-wrapper">
-            <HeroFeatureCarousel />
+            <div className="hero-bg-scrim home-grand-3d-scrim" />
+            <div className="hero-3d-sweep-glow" />
+            <Hero3DSceneLayer pointerRef={grandPointerRef} variant="grand-dental-3d" />
           </div>
         </div>
-      </Clinic3DBox>
 
-      {/* 2. Clinic Values & Overview (Full-Bleed 3D Dental Suite Band) */}
-      <Clinic3DBox
-        fullBleed
-        imageUrl="/images/hero/dental-comfort-3d.jpg"
-        canvasVariant="comfort-helix"
-        motionVariant="dolly"
-        className="section-padding clinical-excellence-3d-section"
-      >
-        <div className="section-header">
-          <span className="section-tag">Clinical Excellence</span>
-          <h2 className="section-title">Designed Around Patient Comfort</h2>
-          <p>We believe going to the dentist should be reassuring, gentle, and transparent from first consultation to final restoration. Click any card below to read complete clinical details.</p>
-        </div>
-
-        <div className="clinical-excellence-grid mobile-horizontal-row" role="region" aria-label="Clinical excellence highlights" tabIndex={0}>
-          {CLINICAL_EXCELLENCE_ITEMS.map((item) => {
-            const IconComp = item.icon;
-            return (
-              <button
-                key={item.id}
-                type="button"
-                className="card feature-card feature-card-interactive"
-                onClick={() => setActiveExcellence(item)}
-              >
-                <div className="feature-icon-box">
-                  <IconComp size={24} color="var(--color-accent-hover)" />
-                </div>
-                <h3 className="feature-title">{item.title}</h3>
-                <p className="feature-desc">{item.shortDesc}</p>
-                <span className="feature-read-more">
-                  Read Details <ArrowRight size={14} />
-                </span>
-              </button>
-            );
-          })}
-        </div>
-      </Clinic3DBox>
-
-      {/* 3. Featured Dental Services (Full-Bleed Pearl Light Canvas + Subtle 3D Prism) */}
-      <Clinic3DBox
-        fullBleed
-        scrimVariant="light"
-        imageUrl="/images/hero/hero-tpl-4.jpg"
-        canvasVariant="treatments-cube"
-        motionVariant="spiral"
-        className="section-padding treatments-3d-section"
-      >
-        <div className="section-top-split">
-          <div>
-            <span className="section-tag">Comprehensive Care</span>
-            <h2 className="section-title" style={{ marginBottom: 0 }}>Specialized Treatments</h2>
-          </div>
-          <Link to="/services" className="btn-view-all-green" title="Explore all dental treatments">
-            <span>View All Treatments</span>
-            <ArrowRight size={17} />
-          </Link>
-        </div>
-
-        <div className="grid-3 mobile-horizontal-row" role="region" aria-label="Specialized dental treatments" tabIndex={0}>
-          {featuredServices.map((service, index) => {
-            const serviceImg = getTreatmentImage(service, index);
-            return (
-            <div
-              key={service.id}
-              className="service-image-card"
-            >
-              <div className="service-card-media">
-                <img
-                  src={serviceImg}
-                  alt={service.name}
-                  className="service-card-img"
-                  loading="lazy"
-                />
-              </div>
-              <div className="service-card-body">
-                <div className="service-card-num">
-                  {String(index + 1).padStart(2, '0')}
-                </div>
-                <h3 className="service-card-title">{service.name}</h3>
-                <p className="service-card-desc">{service.description}</p>
-                <div className="service-card-footer">
-                  <div className="service-price-block">
-                    <span className="service-price-label">STARTS FROM*</span>
-                    <span className="service-price-value">
-                      ₹{service.price?.toLocaleString('en-IN')}
-                    </span>
+        <div className="home-grand-3d-content">
+          {/* 1. Hero Section */}
+          <section className="hero-section hero-fullbleed">
+            <div className="container">
+              <div className="hero-grid">
+                <div className="hero-text-content hero-editorial-left">
+                  <div className="hero-badge" style={{ marginBottom: '1.1rem' }}>
+                    <Sparkles size={14} color="var(--color-accent-hover)" />
+                    <span>Next-Generation Digital Dental Care</span>
                   </div>
-                  <Link
-                    to={`/book-appointment?serviceId=${service.id}`}
-                    className="btn-book-treatment"
-                    title={`Book ${service.name} appointment`}
-                  >
-                    <Calendar size={15} />
-                    <span>Book Appointment</span>
-                  </Link>
-                </div>
-              </div>
-            </div>
-            );
-          })}
-        </div>
-
-        <div style={{ marginTop: '2rem', textAlign: 'center' }}>
-          <Link
-            to="/services"
-            className="btn-view-all-green"
-            title="View all 12 specialized dental treatments"
-          >
-            <span>Explore All 12 Dental Specializations</span>
-            <ArrowRight size={18} />
-          </Link>
-        </div>
-      </Clinic3DBox>
-
-      {/* 4. Specialist Doctors Showcase (Full-Bleed 3D Hex-Lattice Section) */}
-      <Clinic3DBox
-        fullBleed
-        imageUrl="/images/hero/hero-tpl-3.jpg"
-        canvasVariant="medical-dna"
-        motionVariant="glide"
-        className="section-padding medical-team-3d-section"
-      >
-        <div className="section-header">
-          <span className="section-tag">Medical Team</span>
-          <h2 className="section-title">Meet Our Dedicated Dentists</h2>
-          <p>Our team comprises senior dental consultants, prosthodontists, and orthodontists who prioritize gentle care and long-term oral health.</p>
-        </div>
-
-        <div className={featuredDoctors.length === 1 ? 'doctor-single-showcase' : 'grid-4 mobile-horizontal-row'} role="region" aria-label="Meet our dental team" tabIndex={0}>
-          {featuredDoctors.map((doc) => {
-            const docName = doc.fullName || doc.name || 'Doctor';
-            const docSpec = doc.specialization || 'Dental Specialist';
-            const docQual = doc.qualification || 'BDS, MDS';
-            const docExp = doc.experienceYears || doc.experience_years || 5;
-            const docFee = doc.consultationFee !== undefined ? doc.consultationFee : (doc.consultation_fee || 500);
-            const docImg = doc.imageUrl || doc.image_url || '';
-
-            return (
-              <div key={doc.id} className={`card doctor-card ${featuredDoctors.length === 1 ? 'doctor-spotlight-card' : ''}`}>
-                <div className="doctor-img-box">
-                  {docImg ? (
-                    <img src={docImg} alt={docName} className="doctor-img" style={{ objectPosition: 'top center' }} loading="lazy" />
-                  ) : (
-                    <div className="doctor-img-placeholder" aria-label={`${docName} photo unavailable`}>
-                      <User size={48} />
-                      <span>{docName}</span>
-                    </div>
-                  )}
-                </div>
-                <div className="doctor-info-box">
-                  <div className="doctor-specialization">{docSpec}</div>
-                  <h3 className="doctor-name">{docName}</h3>
-                  <div className="doctor-qualification">{docQual} • {docExp} Yrs Exp</div>
-                  <p className="doctor-bio-snippet">
-                    {doc.bio || 'Compassionate oral healthcare specialist dedicated to clinical excellence.'}
+                  <h1 className="hero-title">
+                    Exceptional Smiles Crafted with <span className="text-teal">Gentle Precision</span>.
+                  </h1>
+                  <p className="hero-subtitle">
+                    At Akansha Dental Clinic, we merge certified specialist expertise with microscopic endodontics, painless laser dentistry, and 3D digital smile design in a tranquil, sterile setting.
                   </p>
-                  <div className="doctor-card-bottom-row">
-                    <span style={{ fontSize: '0.9rem', fontWeight: 700, color: 'var(--color-primary)' }}>Fee: ₹{docFee}</span>
-                    <Link
-                      to={`/doctors#doctor-${doc.id}`}
-                      className="btn btn-accent btn-sm"
-                      style={{ display: 'inline-flex', alignItems: 'center', gap: '0.35rem' }}
-                      title={`View ${docName} full profile, schedule and OPD timings`}
-                    >
-                      <User size={14} />
-                      View Profile
+
+                  <div className="hero-actions" style={{ display: 'flex', alignItems: 'center', gap: '1.15rem', flexWrap: 'wrap' }}>
+                    {/* 100% Hospital Sterility */}
+                    <div className="hero-sterility-left-card" style={{ margin: 0 }}>
+                      <div className="sterility-icon-box">
+                        <Shield size={18} />
+                      </div>
+                      <div>
+                        <div className="sterility-title">100% Hospital Sterility</div>
+                        <div className="sterility-sub">Class-B Autoclave &amp; UV Sanitized Protocol</div>
+                      </div>
+                    </div>
+
+                    <Link to="/services" className="btn btn-outline btn-lg hero-explore-btn">
+                      Explore Treatments
+                      <ArrowRight size={18} />
                     </Link>
                   </div>
+
+                  <div className="hero-stats-ribbon">
+                    <div className="stat-item">
+                      <h4>12+</h4>
+                      <p>Years Clinical Mastery</p>
+                    </div>
+                    <div className="stat-item">
+                      <h4>15,000+</h4>
+                      <p>Patients Restored</p>
+                    </div>
+                    <div className="stat-item">
+                      <h4>99.4%</h4>
+                      <p>Clinical Satisfaction</p>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="hero-image-wrapper">
+                  <HeroFeatureCarousel />
                 </div>
               </div>
-            );
-          })}
-        </div>
+            </div>
+          </section>
 
-        <div style={{ textAlign: 'center', marginTop: '2rem' }}>
-          <Link to="/doctors" className="btn btn-outline medical-team-cta">
-            View Doctor Schedules & Qualifications
-            <ArrowRight size={16} />
-          </Link>
+          {/* 2. Clinic Values & Overview */}
+          <section className="section-padding home-grand-band clinical-excellence-3d-section">
+            <div className="container">
+              <div className="section-header">
+                <span className="section-tag">Clinical Excellence</span>
+                <h2 className="section-title">Designed Around Patient Comfort</h2>
+                <p>We believe going to the dentist should be reassuring, gentle, and transparent from first consultation to final restoration. Click any card below to read complete clinical details.</p>
+              </div>
+
+              <div className="clinical-excellence-grid mobile-horizontal-row" role="region" aria-label="Clinical excellence highlights" tabIndex={0}>
+                {CLINICAL_EXCELLENCE_ITEMS.map((item) => {
+                  const IconComp = item.icon;
+                  return (
+                    <button
+                      key={item.id}
+                      type="button"
+                      className="card feature-card feature-card-interactive"
+                      onClick={() => setActiveExcellence(item)}
+                    >
+                      <div className="feature-icon-box">
+                        <IconComp size={24} color="var(--color-accent-hover)" />
+                      </div>
+                      <h3 className="feature-title">{item.title}</h3>
+                      <p className="feature-desc">{item.shortDesc}</p>
+                      <span className="feature-read-more">
+                        Read Details <ArrowRight size={14} />
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+          </section>
+
+          {/* 3. Featured Dental Services */}
+          <section className="section-padding home-grand-band treatments-grand-section">
+            <div className="container">
+              <div className="section-top-split">
+                <div>
+                  <span className="section-tag">Comprehensive Care</span>
+                  <h2 className="section-title" style={{ marginBottom: 0 }}>Specialized Treatments</h2>
+                </div>
+                <Link to="/services" className="btn-view-all-green" title="Explore all dental treatments">
+                  <span>View All Treatments</span>
+                  <ArrowRight size={17} />
+                </Link>
+              </div>
+
+              <div className="grid-3 mobile-horizontal-row" role="region" aria-label="Specialized dental treatments" tabIndex={0}>
+                {featuredServices.map((service, index) => {
+                  const serviceImg = getTreatmentImage(service, index);
+                  return (
+                  <div
+                    key={service.id}
+                    className="service-image-card"
+                  >
+                    <div className="service-card-media">
+                      <img
+                        src={serviceImg}
+                        alt={service.name}
+                        className="service-card-img"
+                        loading="lazy"
+                      />
+                    </div>
+                    <div className="service-card-body">
+                      <div className="service-card-num">
+                        {String(index + 1).padStart(2, '0')}
+                      </div>
+                      <h3 className="service-card-title">{service.name}</h3>
+                      <p className="service-card-desc">{service.description}</p>
+                      <div className="service-card-footer">
+                        <div className="service-price-block">
+                          <span className="service-price-label">STARTS FROM*</span>
+                          <span className="service-price-value">
+                            ₹{service.price?.toLocaleString('en-IN')}
+                          </span>
+                        </div>
+                        <Link
+                          to={`/book-appointment?serviceId=${service.id}`}
+                          className="btn-book-treatment"
+                          title={`Book ${service.name} appointment`}
+                        >
+                          <Calendar size={15} />
+                          <span>Book Appointment</span>
+                        </Link>
+                      </div>
+                    </div>
+                  </div>
+                  );
+                })}
+              </div>
+
+              <div style={{ marginTop: '2rem', textAlign: 'center' }}>
+                <Link
+                  to="/services"
+                  className="btn-view-all-green"
+                  title="View all 12 specialized dental treatments"
+                >
+                  <span>Explore All 12 Dental Specializations</span>
+                  <ArrowRight size={18} />
+                </Link>
+              </div>
+            </div>
+          </section>
+
+          {/* 4. Specialist Doctors Showcase */}
+          <section className="section-padding home-grand-band medical-team-3d-section">
+            <div className="container">
+              <div className="section-header">
+                <span className="section-tag">Medical Team</span>
+                <h2 className="section-title">Meet Our Dedicated Dentists</h2>
+                <p>Our team comprises senior dental consultants, prosthodontists, and orthodontists who prioritize gentle care and long-term oral health.</p>
+              </div>
+
+              <div className={featuredDoctors.length === 1 ? 'doctor-single-showcase' : 'grid-4 mobile-horizontal-row'} role="region" aria-label="Meet our dental team" tabIndex={0}>
+                {featuredDoctors.map((doc) => {
+                  const docName = doc.fullName || doc.name || 'Doctor';
+                  const docSpec = doc.specialization || 'Dental Specialist';
+                  const docQual = doc.qualification || 'BDS, MDS';
+                  const docExp = doc.experienceYears || doc.experience_years || 5;
+                  const docFee = doc.consultationFee !== undefined ? doc.consultationFee : (doc.consultation_fee || 500);
+                  const docImg = doc.imageUrl || doc.image_url || '';
+
+                  return (
+                    <div key={doc.id} className={`card doctor-card ${featuredDoctors.length === 1 ? 'doctor-spotlight-card' : ''}`}>
+                      <div className="doctor-img-box">
+                        {docImg ? (
+                          <img src={docImg} alt={docName} className="doctor-img" style={{ objectPosition: 'top center' }} loading="lazy" />
+                        ) : (
+                          <div className="doctor-img-placeholder" aria-label={`${docName} photo unavailable`}>
+                            <User size={48} />
+                            <span>{docName}</span>
+                          </div>
+                        )}
+                      </div>
+                      <div className="doctor-info-box">
+                        <div className="doctor-specialization">{docSpec}</div>
+                        <h3 className="doctor-name">{docName}</h3>
+                        <div className="doctor-qualification">{docQual} • {docExp} Yrs Exp</div>
+                        <p className="doctor-bio-snippet">
+                          {doc.bio || 'Compassionate oral healthcare specialist dedicated to clinical excellence.'}
+                        </p>
+                        <div className="doctor-card-bottom-row">
+                          <span style={{ fontSize: '0.9rem', fontWeight: 700, color: 'var(--color-primary)' }}>Fee: ₹{docFee}</span>
+                          <Link
+                            to={`/doctors#doctor-${doc.id}`}
+                            className="btn btn-accent btn-sm"
+                            style={{ display: 'inline-flex', alignItems: 'center', gap: '0.35rem' }}
+                            title={`View ${docName} full profile, schedule and OPD timings`}
+                          >
+                            <User size={14} />
+                            View Profile
+                          </Link>
+                        </div>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+
+              <div style={{ textAlign: 'center', marginTop: '2rem' }}>
+                <Link to="/doctors" className="btn btn-outline medical-team-cta">
+                  View Doctor Schedules &amp; Qualifications
+                  <ArrowRight size={16} />
+                </Link>
+              </div>
+            </div>
+          </section>
         </div>
-      </Clinic3DBox>
+      </div>
 
       {/* 5. Live Patient Experiences (Zero Dummy Data — Real Patient Submissions Only) */}
       <section className="section-padding" style={{ paddingTop: '2.25rem', paddingBottom: '2.5rem' }}>
